@@ -86,6 +86,7 @@ result:
     - {label: "final_blind (blind family, after checkpoint choice) pass@1 %, B1 3 seeds, base 1 seed", baseline: 0.0, value: 0.0}
     - {label: "eval_final_600 mean grade, 3 seeds", baseline: 0.0078, value: 0.4586}
     - {label: "eval_final_600 pass@1 %, independent retrain of the same recipe, 3 seeds", baseline: 0.06, value: 30.61}
+    - {label: "eval_final_600 mean grade, independent retrain of the same recipe, 3 seeds", baseline: 0.0078, value: 0.4334}
   # points_format: - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------

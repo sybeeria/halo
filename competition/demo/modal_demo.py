@@ -194,8 +194,10 @@ class Model:
         cold = self.requests == 0
         self.requests += 1
         started = time.monotonic()
+        # Training programs are at most 270 tokens; the cap keeps a runaway reply inside the request timeout.
         body = {
             **DECODING,
+            "max_tokens": 1024,
             "model": MODEL_NAME,
             "messages": build_messages({"spec": spec}),
             "chat_template_kwargs": {"enable_thinking": False},

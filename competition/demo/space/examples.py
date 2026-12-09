@@ -16,7 +16,7 @@ EXAMPLES = {
     "with 22 mm between neighbours.\n"
     "- In the upright, drill 2 Y-through holes of diameter 7 mm at Z=29 mm, centred across X "
     "with 22 mm between neighbours.",
-    "Heat sink (unseen family, fails at the fixed seed)": "Make a heat sink with an XY base 76 mm along X, 45 mm along Y, and 6 mm thick. Include all of the "
+    "Heat sink (unseen family, often fails)": "Make a heat sink with an XY base 76 mm along X, 45 mm along Y, and 6 mm thick. Include all of the "
     "following machining and construction details: On top place 5 parallel fins running the full Y "
     "length, each 2 mm thick along X and 9 mm high above the base. Centre the array along X with 9 mm "
     "pitch. Machine a 11 mm wide transverse gap centred at Y=0 relative to the base centre, across all "
