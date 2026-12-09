@@ -2,8 +2,9 @@ import os
 from decimal import Decimal
 
 import pytest
-from cad_eval import read_items
-from general_screen import arc_result, final_number, instruction_passes, tool_result
+
+from competition.eval.cad_eval import read_items
+from competition.eval.general_screen import arc_result, final_number, instruction_passes, messages_for, tool_result
 
 
 @pytest.mark.parametrize(
@@ -115,3 +116,13 @@ def test_pinned_cad_eval_file_preserves_both_splits(tmp_path, monkeypatch):
     monkeypatch.setattr(hf, "hf_hub_download", download)
     rows = read_items(f"hf://datasets/org/repo@{revision}/v2/final.jsonl")
     assert [(row["id"], row["split"]) for row in rows] == [("seen", "final"), ("unseen", "final_unseen")]
+
+
+def test_general_screen_omits_only_the_system_message():
+    row = {"question": "What is 2 + 2?"}
+    user = {"role": "user", "content": row["question"]}
+    assert messages_for("gsm8k", row) == [
+        {"role": "system", "content": "Solve the math problem and end your response with 'Answer: ' followed by a number."},
+        user,
+    ]
+    assert messages_for("gsm8k", row, no_system_prompt=True) == [user]

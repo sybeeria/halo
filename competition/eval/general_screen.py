@@ -7,12 +7,11 @@ import json
 import math
 import random
 import re
+import sys
 import time
 from collections import Counter
 from decimal import Decimal, DecimalException
 from pathlib import Path
-
-from cad_eval import DECODING, decode, server
 
 SAMPLE_SEED = 1
 SOURCES = {
@@ -141,7 +140,7 @@ def load_samples(arc_path=None):
     return rows
 
 
-def messages_for(category, row):
+def messages_for(category, row, *, no_system_prompt=False):
     system = "You are a helpful assistant."
     if category == "arc_challenge":
         system = "Answer multiple-choice science questions."
@@ -159,7 +158,8 @@ def messages_for(category, row):
         prompt = row["prompt"]
         if category == "tool_calling":
             system = "Use the provided tool to fulfill the user's request."
-    return [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    messages = [] if no_system_prompt else [{"role": "system", "content": system}]
+    return [*messages, {"role": "user", "content": prompt}]
 
 
 def arc_result(row, text):
@@ -297,12 +297,15 @@ def score(category, row, reply):
 
 
 def main():
+    from competition.eval.cad_eval import DECODING, decode, server  # noqa: PLC0415
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--base-model")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--eval-data", type=Path, help="Optional original ARC sample to cross-check")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--no-system-prompt", action="store_true", help="Omit the explicit system message")
     args = parser.parse_args()
     args.base_url = None
     args.server_model = None
@@ -321,7 +324,7 @@ def main():
 
             replies, finish = decode(
                 rows,
-                lambda row, category=category: messages_for(category, row),
+                lambda row, category=category: messages_for(category, row, no_system_prompt=args.no_system_prompt),
                 args,
                 url,
                 identity["id"],
@@ -355,6 +358,7 @@ def main():
         "base_model": args.base_model,
         "seed": args.seed,
         "sample_seed": SAMPLE_SEED,
+        "no_system_prompt": args.no_system_prompt,
         "served": identity,
         "decoding": {**DECODING, "enable_thinking": False},
         "wall_seconds": {"startup": generation - began, "total": time.monotonic() - began},
@@ -373,4 +377,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if __package__ is None:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     main()

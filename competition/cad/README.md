@@ -42,8 +42,6 @@ python -m competition.cad.grade --items items.jsonl --completions completions.js
 
 The completions file contains one `{"id", "reply"}` record per reply. If a reply includes several fences, the last Python or unlabelled fence supplies the program. The grader preserves input order, including repeated IDs, and reports overall and per-family counts, pass rates, and mean scores.
 
-To build a bundle for the current Halo image and Python ABI, run `bash competition/cad/build_bundle.sh /tmp/cad-runtime.tar.gz`. It also writes `cad-runtime.tar.gz.sha256`. Pass the archive location and digest through `CAD_BUNDLE_URL` and `CAD_BUNDLE_SHA256`, or use `bootstrap.sh --bundle-url URL --sha256 SHA256`. The installer verifies the archive before extracting it and caches the result by Python ABI, architecture, and digest.
-
 ## Compare solids
 
 Each candidate runs in its own isolated Python process with a fresh working directory and resource limits. On Linux it uses a seccomp allowlist after loading CAD, drops root to `nobody` when applicable, and enters a network namespace if the host permits it. macOS uses `sandbox-exec` and monitors process RSS. In Linux batches a supervisor preloads CAD once and forks one child per reply. The supervisor receives candidate source only. A separate comparison supervisor forks a disposable, CPU- and memory-limited child for each exported BREP and its one reference. The grader enforces a wall timeout, validates the returned metrics, and awards zero on comparison failure. The items file must come from a trusted generator because the comparison child executes its reference source.

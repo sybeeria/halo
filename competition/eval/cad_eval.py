@@ -12,21 +12,24 @@ import secrets
 import shlex
 import shutil
 import signal
+import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CAD = ROOT / "competition/cad"
 DECODING = {"temperature": 0.7, "top_p": 0.95, "top_k": 0, "max_tokens": 1536}
+SERVER_READY_SECONDS = 30 * 60
 REVISIONS = {
     "mistralai/Ministral-3-8B-Instruct-2512-BF16": "fb3313d27dd71163eb24636a1845883489b542f2",
-    "Qwen/Qwen3-4B-Instruct-2507": "cdbee75f17c01a7cc42f958dc650907174af0554",
 }
 
 
@@ -37,7 +40,7 @@ def args_for_eval():
         "--eval-data", required=True, help="Local JSONL or hf://datasets/org/repo@<40-character commit>/file.jsonl"
     )
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--out", type=Path, default=Path("cad-eval"))
+    parser.add_argument("--out", type=Path, help="Output directory (default: a new temp directory named for the seed)")
     parser.add_argument("--n-samples", type=int, default=1)
     parser.add_argument("--base-model", help="Tokenizer or LoRA base directory, or Hub repo[@revision]")
     parser.add_argument(
@@ -84,7 +87,7 @@ def read_items(source):
 
 
 def write_jsonl(path, rows):
-    with path.open("w") as stream:
+    with path.open("w", encoding="utf-8", errors="backslashreplace") as stream:
         for row in rows:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -191,7 +194,11 @@ def launch_command(args):
     nonce = secrets.token_hex(8)
     base_name = f"cad-model-{nonce}"
     name = f"cad-adapter-{nonce}" if adapter else base_name
-    port = os.environ.get("CAD_VLLM_PORT", "8000")
+    port = os.environ.get("CAD_VLLM_PORT")
+    if port is None:
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            port = str(listener.getsockname()[1])
     command = [
         "vllm",
         "serve",
@@ -277,7 +284,7 @@ def listed_model(url, name, api_key):
 
 
 def wait_for_model(url, name, api_key, process):
-    deadline = time.monotonic() + 900
+    deadline = time.monotonic() + SERVER_READY_SECONDS
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"vLLM exited with status {process.returncode}; see vllm.log")
@@ -287,7 +294,7 @@ def wait_for_model(url, name, api_key, process):
             if isinstance(error, urllib.error.HTTPError) and error.code in {401, 403, 404}:
                 raise
             time.sleep(1)
-    raise TimeoutError(f"Server at {url} did not become ready within 900 seconds")
+    raise TimeoutError(f"Server at {url} did not become ready within {SERVER_READY_SECONDS} seconds")
 
 
 def external_identity(args, url, api_key):
@@ -375,7 +382,11 @@ def decode(items, messages_for, args, url, name, key, *, tools_for=None):
         }
         if tools:
             payload.update(tools=tools, tool_choice="auto")
-        response = request_json(f"{url}/chat/completions", key, payload)
+        endpoint = f"{url}/chat/completions"
+        try:
+            response = request_json(endpoint, key, payload)
+        except (OSError, HTTPException, ValueError):
+            response = request_json(endpoint, key, payload)
         if response.get("model") != name:
             raise RuntimeError(f"Completion response model {response.get('model')!r} did not match {name!r}")
         choice = response["choices"][0]
@@ -475,10 +486,16 @@ def summarize(items, grades, samples):
 def main():
     started = time.monotonic()
     args = args_for_eval()
+    if args.out is None:
+        temp_root = Path(tempfile.gettempdir()).resolve()
+        if temp_root.is_relative_to(ROOT):
+            temp_root = ROOT.parent
+        args.out = Path(tempfile.mkdtemp(prefix=f"cad-eval-seed{args.seed}-", dir=temp_root))
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
+    print(f"CAD eval output: {args.out}", flush=True)
     sys.path.insert(0, str(ROOT))
-    from competition.cad.prompt import build_messages  # noqa: PLC0415
+    from competition.cad.prompt import build_messages, fenced  # noqa: PLC0415
 
     items = read_items(args.eval_data)
     os.environ.pop("HF_TOKEN", None)
@@ -489,6 +506,17 @@ def main():
     bootstrap_start = time.monotonic()
     env = bootstrap_env()
     bootstrap_seconds = time.monotonic() - bootstrap_start
+    item = items[0]
+    with tempfile.TemporaryDirectory(prefix="sandbox-check-", dir=args.out) as directory:
+        check_dir = Path(directory)
+        check_items = check_dir / "items.jsonl"
+        check_replies = check_dir / "completions.jsonl"
+        write_jsonl(check_items, [item])
+        write_jsonl(check_replies, [{"id": item["id"], "reply": fenced(item["reference_code"])}])
+        [self_check] = grade(check_items, check_replies, check_dir / "grades.json", env)
+    if not self_check["passed"]:
+        raise RuntimeError(f"CAD sandbox self-check failed for {item['id']}: {self_check['error_class']}")
+    print(f"CAD sandbox self-check passed for {item['id']}", flush=True)
     startup = time.monotonic()
     with server(args) as (url, key, identity):
         generation = time.monotonic()
@@ -518,6 +546,7 @@ def main():
         },
         "outputs_per_minute": 60 * len(completions) / decode_seconds,
         "grading": "cad",
+        "sandbox_self_check": self_check,
         **summarize(items, grades, args.n_samples),
     }
     report_path = args.out / "report.json"

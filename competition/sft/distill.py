@@ -4,12 +4,13 @@ import argparse
 import hashlib
 import json
 import random
-import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import median
 
+from competition.eval.cad_eval import REVISIONS, request_json, server
+from competition.eval.general_screen import final_number
 from competition.sft.render import DISTILLED_ROWS, GENERAL_SYSTEM, GSM8K, GSM8K_REVISION
 
 BATCH_SIZE = 32
@@ -19,10 +20,6 @@ DECODING = {"temperature": 0.7, "top_p": 0.95, "max_tokens": 1024}
 def generate(args):
     from huggingface_hub import hf_hub_download  # noqa: PLC0415
     from pyarrow.parquet import read_table  # noqa: PLC0415
-
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
-    from cad_eval import REVISIONS, request_json, server  # noqa: PLC0415
-    from general_screen import final_number  # noqa: PLC0415
 
     args.model = args.base_model = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
     args.model = args.base_model = f"{args.model}@{REVISIONS[args.model]}"

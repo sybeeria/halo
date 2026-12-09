@@ -18,11 +18,21 @@ PILOT_SEED = 42
 GSM8K = "openai/gsm8k"
 GSM8K_REVISION = "740312add88f781978c0658806c59bc2815b9866"
 MATH_ROWS = 600
+GOLD_MATH_DATASET = (
+    "hf://datasets/sybeeria/halo-cad-sft@e9de33ddbda53c65c66a5150859fed798c8c3dec"
+    "/ablation-mix1/train_messages.jsonl"
+)
 DISTILLED_ROWS = 1000
 TOOL_ROWS = {"single_call": 800, "multi_call": 150, "no_call": 16}
 
 
-def render(source, output, recipe, *, distilled=b""):
+def render(source, output, recipe, *, distilled=b"", allow_gold_math=False):
+    uses_tools = recipe.get("tools_field") == "tools"
+    if allow_gold_math and recipe["dataset"] != GOLD_MATH_DATASET:
+        raise ValueError("--allow-gold-math is only available for the Mix 1 and Mix 2 ablations")
+    if uses_tools and not distilled and not allow_gold_math:
+        raise ValueError("This recipe requires a GSM8K distillation receipt (--distill-data)")
+
     from datasets import load_dataset  # noqa: PLC0415
     from huggingface_hub import hf_hub_download  # noqa: PLC0415
     from transformers import AutoTokenizer  # noqa: PLC0415
@@ -82,7 +92,7 @@ def render(source, output, recipe, *, distilled=b""):
         selected.append(row)
 
     mix = {}
-    if recipe.get("tools_field") == "tools":
+    if uses_tools:
         if distilled:
             receipt = json.loads(distilled)["receipt"]
             expected = {
@@ -266,8 +276,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train-data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--config", type=Path, default=Path("competition/configs/cad-sft-ministral3-8b-lora.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("competition/configs/cad-sft-ministral3-8b-lora-v3b.yaml"))
     parser.add_argument("--distill-data", type=Path)
+    parser.add_argument("--allow-gold-math", action="store_true", help="Use gold GSM8K for the Mix 1 and Mix 2 ablations")
     args = parser.parse_args()
     print(  # noqa: T201
         json.dumps(
@@ -276,6 +287,7 @@ def main():
                 args.out,
                 yaml.safe_load(args.config.read_text()),
                 distilled=args.distill_data.read_bytes() if args.distill_data else b"",
+                allow_gold_math=args.allow_gold_math,
             )
         )
     )
