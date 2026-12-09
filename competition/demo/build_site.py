@@ -80,12 +80,11 @@ def build_site(writeup, gallery, output, ui_url, latency, embed):
     else:
         article += try_it
 
-    images = sorted(gallery.glob("*.png"))
-    if not images:
+    if not any(gallery.glob("*.png")):
         raise ValueError(f"No PNGs found in {gallery}")
     (output / "gallery").mkdir(parents=True, exist_ok=True)
-    for image in images:
-        copyfile(image, output / "gallery" / image.name)
+    for media in sorted([*gallery.glob("*.png"), *gallery.glob("*.mp4")]):
+        copyfile(media, output / "gallery" / media.name)
     copyfile(README, output / "README.md")
     (output / "index.html").write_text(PAGE.replace("ARTICLE", article), encoding="utf-8")
 

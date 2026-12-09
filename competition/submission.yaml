@@ -129,7 +129,7 @@ finetune:
 partner:
   used: "Modal: every GPU job (LoRA training on H200 in the stock Halo image, base-model GSM8K self-distillation, all CAD and general evaluations, data rendering) and the public demo (scale-to-zero A100 endpoint plus a Gradio UI on Modal); about 8.6 GPU-hours and $48 through Dec 9"          # which partner platforms you used, and for what
   url: "https://sybeeria--halo-cad-demo-ui.us-east.modal.run/"           # where to look at what you built, for example a demo
-  video: ""
+  video: "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
