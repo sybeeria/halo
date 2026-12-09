@@ -1,15 +1,20 @@
-"""Gradio client and isometric mesh preview for the Halo CAD demo."""
+"""Gradio interface, scripted client and isometric preview for the Halo CAD demo."""
 
+import asyncio
 import base64
 import os
+from pathlib import Path
 
 import gradio as gr
 import numpy as np
 import requests
 from gradio.processing_utils import save_bytes_to_cache
+from gradio.utils import get_upload_folder
 from PIL import Image
 
-from examples import EXAMPLES
+from competition.demo.protocol import MAX_SPEC_CHARS
+
+from .examples import EXAMPLES
 
 EXAMPLE_SEED = 42
 COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "178")
@@ -84,7 +89,7 @@ def format_result(result):
         return code, None, None, None, BUILD_ERRORS.get(error, error)
     preview = render_isometric(result["mesh"])
     step = base64.b64decode(result["step"], validate=True)
-    target = save_bytes_to_cache(step, "part.step", DOWNLOADS.GRADIO_CACHE)
+    target = save_bytes_to_cache(step, "part.step", Path(get_upload_folder()))
     metrics = result["metrics"]
     dimensions = " × ".join(f"{value:,.3f}" for value in metrics["bbox"])
     measurements = (
@@ -95,38 +100,32 @@ def format_result(result):
     return code, preview, target, measurements, "Part built successfully."
 
 
-def generate(spec):
-    try:
-        seed = EXAMPLE_SEED if spec.strip() in EXAMPLES.values() else None
-        return format_result(request_part(spec, seed))
-    except (KeyError, OSError, ValueError, requests.RequestException):
-        return "", None, None, None, "The CAD service is temporarily unavailable. Please try again."
+def create_demo(run_part):
+    async def generate(spec):
+        seed = EXAMPLE_SEED if isinstance(spec, str) and spec.strip() in EXAMPLES.values() else None
+        result = await run_part(spec, seed)
+        return await asyncio.to_thread(format_result, result)
 
-
-with gr.Blocks(title="Halo CAD", delete_cache=(600, 3600)) as demo:
-    gr.Markdown("# Halo CAD\nDescribe a mechanical part to generate build123d code and a STEP file.")
-    with gr.Tab("Try it"):
+    with gr.Blocks(title="Halo CAD", delete_cache=(600, 3600), analytics_enabled=False) as demo:
+        gr.Markdown("# Halo CAD\nDescribe a mechanical part to generate build123d code and a STEP file.")
         gr.Markdown(f"The first request may take ~{COLD_SECONDS} s while the GPU starts.")
         example = gr.Dropdown(list(EXAMPLES), label="Example", value=None)
-        spec_input = gr.Textbox(label="Part specification", lines=5, max_lines=12, max_length=2_000)
+        spec_input = gr.Textbox(label="Part specification", lines=5, max_lines=12, max_length=MAX_SPEC_CHARS)
         submit = gr.Button("Generate", variant="primary")
         status = gr.Textbox(label="Status", interactive=False)
         with gr.Row():
             image_output = gr.Image(label="Isometric preview", format="png", interactive=False)
             with gr.Column():
                 measurements_output = gr.Textbox(label="Measurements", lines=3, interactive=False)
-                DOWNLOADS = gr.File(label="Download STEP", interactive=False)
+                downloads = gr.File(label="Download STEP", interactive=False)
         code_output = gr.Code(label="build123d code", language="python", interactive=False)
-        example.change(EXAMPLES.get, inputs=example, outputs=spec_input, queue=False, api_name=False)
+        example.change(EXAMPLES.get, inputs=example, outputs=spec_input, queue=False, api_visibility="private")
         submit.click(
             generate,
             inputs=spec_input,
-            outputs=[code_output, image_output, DOWNLOADS, measurements_output, status],
+            outputs=[code_output, image_output, downloads, measurements_output, status],
             api_name="generate",
+            api_visibility="undocumented",
             concurrency_limit=1,
         )
-    with gr.Tab("Writeup"):
-        gr.Markdown("Competition writeup coming soon.")
-
-if __name__ == "__main__":
-    demo.queue(max_size=8).launch(show_error=False)
+    return demo.queue(max_size=8, api_open=False)

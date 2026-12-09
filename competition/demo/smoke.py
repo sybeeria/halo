@@ -8,10 +8,9 @@ import sys
 import time
 from pathlib import Path
 
-SPACE = Path(__file__).resolve().with_name("space")
-sys.path.insert(0, str(SPACE))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from app import EXAMPLE_SEED, EXAMPLES, format_result, request_part  # noqa: E402
+from competition.demo.space.app import EXAMPLE_SEED, EXAMPLES, format_result, request_part  # noqa: E402
 
 FAILURE = (
     "For a CAD validation dry run, make a rectangular solid 20 mm on each axis, "

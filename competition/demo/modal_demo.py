@@ -36,7 +36,9 @@ demo_secret = modal.Secret.from_name(APP_NAME, required_keys=["HALO_CAD_DEMO_KEY
 quota = modal.Dict.from_name(f"{APP_NAME}-quota", create_if_missing=True)
 
 cpu_image = modal.Image.debian_slim(python_version="3.12")
+worker_image = cpu_image
 gateway_image = cpu_image.pip_install("fastapi==0.115.14")
+ui_image = cpu_image.pip_install("gradio==6.15.1").env({"GRADIO_ANALYTICS_ENABLED": "False"})
 cad_image = modal.Image.from_registry("ubuntu:24.04", add_python="3.12").apt_install(
     "curl", "util-linux", "libexpat1", "libseccomp2", "libstdc++6", "libgomp1", "libglib2.0-0t64", "libgl1"
 )
@@ -59,9 +61,12 @@ gpu_image = (
 )
 if modal.is_local():
     ROOT = Path(__file__).resolve().parents[2]
-    gateway_image = gateway_image.add_local_file(
-        ROOT / "competition/demo/protocol.py", str(CODE / "competition/demo/protocol.py")
-    )
+    protocol_path = "competition/demo/protocol.py"
+    worker_image = cpu_image.add_local_file(ROOT / protocol_path, str(CODE / protocol_path))
+    gateway_image = gateway_image.add_local_file(ROOT / protocol_path, str(CODE / protocol_path))
+    ui_image = ui_image.pip_install_from_requirements(ROOT / "competition/demo/space/requirements.txt")
+    for path in (protocol_path, "competition/demo/space/app.py", "competition/demo/space/examples.py"):
+        ui_image = ui_image.add_local_file(ROOT / path, str(CODE / path))
     cad_image = (
         cad_image.add_local_dir(ROOT / "competition/cad", CODE / "competition/cad", ignore=["__pycache__"], copy=True)
         .run_commands(
@@ -249,6 +254,37 @@ def build_cad(code):
         return json.load(output)
 
 
+# One container with Modal's default of one input at a time owns all quota writes
+# and serializes GPU plus CAD work across the scripted endpoint and Gradio.
+@app.function(image=worker_image, cpu=0.125, memory=256, max_containers=1, timeout=290, retries=0)
+def generate_part(payload):
+    sys.path.insert(0, str(CODE))
+    from competition.demo.protocol import reserve_request, validate_request  # noqa: PLC0415
+
+    try:
+        spec, seed = validate_request(payload)
+    except ValueError as error:
+        return 422, {"error": str(error)}
+
+    if not reserve_request(quota, datetime.now(UTC).date().isoformat()):
+        return 429, {"error": "The daily request limit has been reached. Try again after midnight UTC."}
+    result = Model().complete.remote(spec, seed)
+    if result["code"] is None:
+        return 200, {**result, "error": "no_code"}
+    started = time.monotonic()
+    artifacts = build_cad.remote(result["code"])
+    result["timing"]["cad_s"] = round(time.monotonic() - started, 3)
+    return 200, {**result, **artifacts}
+
+
+async def run_part(payload):
+    try:
+        return await generate_part.remote.aio(payload)
+    except Exception as error:
+        print(f"Demo service error: {type(error).__name__}", flush=True)
+        return 503, {"error": "The CAD service is temporarily unavailable. Please try again."}
+
+
 @app.function(image=gateway_image, secrets=[demo_secret], cpu=0.125, memory=256, max_containers=1, timeout=295)
 @modal.asgi_app()
 def gateway():
@@ -256,7 +292,7 @@ def gateway():
     from fastapi.responses import JSONResponse  # noqa: PLC0415
 
     sys.path.insert(0, str(CODE))
-    from competition.demo.protocol import MAX_BODY_BYTES, reserve_request, validate_request  # noqa: PLC0415
+    from competition.demo.protocol import MAX_BODY_BYTES  # noqa: PLC0415
 
     web = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     expected = f"Bearer {os.environ['HALO_CAD_DEMO_KEY']}".encode()
@@ -272,30 +308,42 @@ def gateway():
                 if len(body) + len(chunk) > MAX_BODY_BYTES:
                     return JSONResponse({"error": "Request body is too large."}, status_code=413)
                 body.extend(chunk)
-            spec, seed = validate_request(json.loads(body))
-        except (ValueError, RecursionError) as error:
-            message = (
-                "Send a valid JSON request."
-                if isinstance(error, (json.JSONDecodeError, RecursionError))
-                else str(error)
-            )
-            return JSONResponse({"error": message}, status_code=422)
+            payload = json.loads(body)
+        except (ValueError, RecursionError):
+            return JSONResponse({"error": "Send a valid JSON request."}, status_code=422)
 
-        if not reserve_request(quota, datetime.now(UTC).date().isoformat()):
-            return JSONResponse(
-                {"error": "The daily request limit has been reached. Try again after midnight UTC."}, 429
-            )
-
-        try:
-            result = await Model().complete.remote.aio(spec, seed)
-            if result["code"] is None:
-                return {**result, "error": "no_code"}
-            started = time.monotonic()
-            artifacts = await build_cad.remote.aio(result["code"])
-            result["timing"]["cad_s"] = round(time.monotonic() - started, 3)
-            return {**result, **artifacts}
-        except Exception as error:
-            print(f"Demo service error: {type(error).__name__}", flush=True)
-            return JSONResponse({"error": "The CAD service is temporarily unavailable. Please try again."}, 503)
+        status, result = await run_part(payload)
+        return JSONResponse(result, status_code=status)
 
     return web
+
+
+@app.function(image=ui_image, cpu=0.25, memory=768, max_containers=1, timeout=295)
+@modal.concurrent(max_inputs=16)
+@modal.asgi_app()
+def ui():
+    import gradio as gr  # noqa: PLC0415
+    from fastapi import FastAPI  # noqa: PLC0415
+
+    sys.path.insert(0, str(CODE))
+    from competition.demo.protocol import MAX_BODY_BYTES  # noqa: PLC0415
+    from competition.demo.space.app import create_demo  # noqa: PLC0415
+
+    async def request_part(spec, seed):
+        _, result = await run_part({"spec": spec, "seed": seed})
+        return result
+
+    web = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    # Gradio uses separate HTTP requests for queue events, file downloads and assets.
+    # Generation is serialized by the Gradio queue and the shared Modal worker.
+    return gr.mount_gradio_app(
+        web,
+        create_demo(request_part),
+        path="/",
+        show_error=False,
+        ssr_mode=False,
+        footer_links=[],
+        enable_monitoring=False,
+        max_file_size=MAX_BODY_BYTES,
+        mcp_server=False,
+    )

@@ -1,4 +1,4 @@
-"""Validation and admission for the demo's single CPU gateway."""
+"""Validation and admission for the demo's shared CPU worker."""
 
 MAX_SPEC_CHARS = 2_000
 MAX_BODY_BYTES = 32_768
@@ -22,7 +22,7 @@ def validate_request(payload):
 
 
 def reserve_request(counter, day, limit=DAILY_LIMIT):
-    # The gateway has one container with one input at a time. Only it writes this Dict.
+    # The worker has one container with one input at a time. Only it writes this Dict.
     state = counter.get("usage")
     used = state["used"] if state and state["day"] == day else 0
     if used >= limit:
