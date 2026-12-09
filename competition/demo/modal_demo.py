@@ -31,7 +31,6 @@ CAD_RUNTIME = "/opt/halo-cad"
 
 app = modal.App(APP_NAME)
 volume = modal.Volume.from_name("halo-hf-cache", version=2).with_mount_options(read_only=True)
-hf_secret = modal.Secret.from_name("halo-hf", required_keys=["HF_TOKEN"])
 demo_secret = modal.Secret.from_name(APP_NAME, required_keys=["HALO_CAD_DEMO_KEY"])
 quota = modal.Dict.from_name(f"{APP_NAME}-quota", create_if_missing=True)
 
@@ -85,7 +84,6 @@ if modal.is_local():
     cpu=4,
     memory=16_384,
     volumes={str(CACHE): volume},
-    secrets=[hf_secret],
     min_containers=0,
     max_containers=1,
     scaledown_window=IDLE_SECONDS,
@@ -112,7 +110,7 @@ class Model:
             adapter = snapshot_download(
                 repo,
                 revision=revision,
-                token=os.environ["HF_TOKEN"],
+                token=False,
                 allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
             )
         if not (Path(adapter) / "adapter_model.safetensors").is_file():

@@ -96,6 +96,9 @@ def model_spec(value):
     path = Path(value)
     if path.is_dir():
         return str(path.resolve()), None
+    hub_url = re.fullmatch(r"https://huggingface\.co/([^/@]+/[^/@]+?)(?:/tree/([^/]+))?/?", value)
+    if hub_url:
+        return hub_url[1], hub_url[2]
     model, separator, revision = value.partition("@")
     if separator and not revision:
         raise ValueError(f"Missing Hub revision in {value!r}")

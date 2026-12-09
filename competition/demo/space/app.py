@@ -17,7 +17,7 @@ from competition.demo.protocol import MAX_SPEC_CHARS
 from .examples import EXAMPLES
 
 EXAMPLE_SEED = 42
-COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "178")
+COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "125")
 BUILD_ERRORS = {
     "no_code": "The model did not return a complete Python code block.",
     "import_error": "The code could not import a supported CAD module.",

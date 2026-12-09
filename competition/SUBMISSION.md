@@ -53,7 +53,9 @@ bash competition/eval/eval.sh --model "$MODEL" \
   --seed "$SEED"
 ```
 
-Run it in `halo:vllm-0.32.0-1.3.0`, for seeds 1, 2 and 3.
+Run it in `halo:vllm-0.32.0-1.3.0`, for seeds 1, 2 and 3, with `MODEL` set to
+`mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2` for the baseline and to
+`sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f` for the adapter.
 
 ## What it builds on
 

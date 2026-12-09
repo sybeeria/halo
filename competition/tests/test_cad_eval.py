@@ -167,3 +167,23 @@ def test_jsonl_preserves_valid_utf8_and_escapes_unpaired_surrogates(tmp_path):
     raw = output.read_text(encoding="utf-8")
     assert raw == '{"reply": "±\\ud800"}\n'
     assert json.loads(raw) == row
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("org/repo", ("org/repo", None)),
+        ("org/repo@" + "a" * 40, ("org/repo", "a" * 40)),
+        ("https://huggingface.co/org/repo", ("org/repo", None)),
+        ("https://huggingface.co/org/repo/", ("org/repo", None)),
+        ("https://huggingface.co/org/repo/tree/" + "b" * 40, ("org/repo", "b" * 40)),
+        ("https://huggingface.co/org/repo/tree/main/", ("org/repo", "main")),
+    ],
+)
+def test_model_spec_accepts_hub_ids_and_urls(value, expected):
+    assert cad_eval.model_spec(value) == expected
+
+
+def test_model_spec_rejects_empty_revision():
+    with pytest.raises(ValueError, match="Missing Hub revision"):
+        cad_eval.model_spec("org/repo@")
