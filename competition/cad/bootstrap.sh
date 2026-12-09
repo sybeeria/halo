@@ -30,6 +30,12 @@ fi
 
 mkdir -p -- "$root"
 root=$(cd -- "$root" && pwd -P)
+# The default path sits in a shared /tmp: refuse a directory another user created or can write into,
+# since its .complete marker and site-packages would be trusted below.
+if [[ ! -O "$root" ]] || [[ -n $(find "$root" -maxdepth 0 \( -perm -g+w -o -perm -o+w \) -print) ]]; then
+    echo "CAD runtime directory $root must be owned by uid $(id -u) and not group- or world-writable" >&2
+    exit 2
+fi
 exec 9>"$root/.lock"
 flock 9
 abi=$("$python" -c 'import sys; print(sys.implementation.cache_tag)')
