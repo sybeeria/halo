@@ -1,4 +1,6 @@
-"""Validation and admission for the demo's shared CPU worker."""
+"""Validation, admission and code diagnostics for the demo's shared CPU worker."""
+
+import ast
 
 MAX_SPEC_CHARS = 2_000
 MAX_BODY_BYTES = 32_768
@@ -29,3 +31,32 @@ def reserve_request(counter, day, limit=DAILY_LIMIT):
         return False
     counter["usage"] = {"day": day, "used": used + 1}
     return True
+
+
+def _numeric_names(target, value):
+    if isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, (ast.Tuple, ast.List)):
+        if len(target.elts) == len(value.elts):
+            for name, item in zip(target.elts, value.elts, strict=True):
+                yield from _numeric_names(name, item)
+    elif isinstance(target, ast.Name):
+        if isinstance(value, ast.UnaryOp) and isinstance(value.op, (ast.UAdd, ast.USub)):
+            value = value.operand
+        if isinstance(value, ast.Constant) and type(value.value) in (int, float):
+            yield target.id
+
+
+def unused_dimensions(code: str) -> list[str]:
+    """List top-level numeric bindings without a name read anywhere in the generated program."""
+    try:
+        tree = ast.parse(code)
+    except (SyntaxError, ValueError, RecursionError):
+        return []
+    reads = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)}
+    assigned = set()
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                assigned.update(_numeric_names(target, node.value))
+        elif isinstance(node, ast.AnnAssign):
+            assigned.update(_numeric_names(node.target, node.value))
+    return sorted(assigned - reads)

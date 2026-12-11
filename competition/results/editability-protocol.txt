@@ -1,0 +1,16 @@
+Frozen before examining replies or scores. Seed 1 archives of base, shipped B1 and retrain on eval_final_600. Take the first three IDs in lexicographic ID order per family and variant (hash IDs) among trusted input items. Same IDs for each model. No substitutions. Add 2 mm to a single family-specific dimension, applying exactly the following key to both variants where present.
+boss_plate height
+channel y
+enclosure x
+flange pcd
+gusset run
+heat_sink height
+hole_plate pitch
+l_bracket t
+plate t
+pocket_block depth
+shaft h1
+slotted_plate pitch
+spacer height
+washer t
+Require an originally correct archived solid. Require one direct top-level named numeric literal assignment of the original requested value (allow aligned tuple unpacking), unique among the spec parameters and among the candidate bindings, no reassignment, with a read. Names arbitrary. Reject missing, ambiguous and unused. No fallback to alternate dimensions, literals inside calls or synonyms. Change only the literal. Require sandbox grade against an independently regenerated reference with that one parameter changed. Validate that each target differs from the original. Count every failure. Report successful edit count over all and over originally correct, plus separate STEP export, reimport and grade for successful edits where feasible. Pilot, equal variant weights, no model ranking claim.

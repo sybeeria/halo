@@ -1,8 +1,13 @@
-"""Authenticated, scale-to-zero inference and sandboxed CAD for the demo."""
+"""Authenticated, scale-to-zero inference and sandboxed CAD for the demo.
+
+Deploy with the pinned public Hub snapshots or set CAD_DEMO_SOURCE=volume
+to use the read-only training cache. Only the gateway needs the halo-cad-demo secret.
+"""
 
 # ruff: noqa: T201
 
 import contextlib
+import hashlib
 import json
 import os
 import secrets
@@ -20,8 +25,13 @@ APP_NAME = "halo-cad-demo"
 BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
 BASE_REVISION = "fb3313d27dd71163eb24636a1845883489b542f2"
 CACHE = Path("/mnt/halo-hf")
-HUB_ADAPTER = "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f"
-ADAPTER = str(CACHE / "cad-runs/hub-4dda596506/checkpoints/cad-sft-ministral3-8b-lora-v3b/checkpoint-1267")
+BASE_PATH = CACHE / "hub" / f"models--{BASE.replace('/', '--')}" / "snapshots" / BASE_REVISION
+ADAPTER = "sybeeria/halo-cad-ministral3-8b-lora"
+ADAPTER_REVISION = "1f0f0c54ced318eb021be5c35f878bbd27689a1f"
+ADAPTER_SHA256 = "1e8b7eac3f7fb3d5abf83a512f4a7261681269373aa5d24a8a7064b25ddf1002"
+VOLUME_ADAPTER = CACHE / "cad-runs/hub-4dda596506/checkpoints/cad-sft-ministral3-8b-lora-v3b/checkpoint-1267"
+HUB_ADAPTER = CACHE / "adapter" / ADAPTER_REVISION
+MODEL_SOURCE = os.getenv("CAD_DEMO_SOURCE", "hub")
 GPU = "A100-40GB"
 IDLE_SECONDS = 120
 MODEL_NAME = "halo-cad-lora"
@@ -30,9 +40,31 @@ CODE = Path("/code")
 CAD_RUNTIME = "/opt/halo-cad"
 
 app = modal.App(APP_NAME)
-volume = modal.Volume.from_name("halo-hf-cache", version=2).with_mount_options(read_only=True)
 demo_secret = modal.Secret.from_name(APP_NAME, required_keys=["HALO_CAD_DEMO_KEY"])
 quota = modal.Dict.from_name(f"{APP_NAME}-quota", create_if_missing=True)
+
+
+def cache_public_models():
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    snapshot_download(
+        ADAPTER,
+        revision=ADAPTER_REVISION,
+        token=False,
+        local_dir=HUB_ADAPTER,
+        allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
+    )
+    snapshot_download(BASE, revision=BASE_REVISION, token=False, local_dir=BASE_PATH)
+
+
+def verify_adapter(path):
+    with (path / "adapter_model.safetensors").open("rb") as weights:
+        digest = hashlib.file_digest(weights, "sha256").hexdigest()
+    if digest != ADAPTER_SHA256:
+        raise RuntimeError(
+            f"Adapter SHA-256 {digest} differs from the pinned release. Restore {ADAPTER}@{ADAPTER_REVISION}."
+        )
+
 
 cpu_image = modal.Image.debian_slim(python_version="3.12")
 worker_image = cpu_image
@@ -50,6 +82,7 @@ gpu_image = (
     )
     .env(
         {
+            "CAD_DEMO_SOURCE": MODEL_SOURCE,
             "HF_HOME": "/tmp/halo-demo-hf",
             "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
             "VLLM_SERVER_DEV_MODE": "0",
@@ -58,6 +91,18 @@ gpu_image = (
         }
     )
 )
+if MODEL_SOURCE == "volume":
+    volume = modal.Volume.from_name("halo-hf-cache", version=2).with_mount_options(read_only=True)
+    model_volumes = {str(CACHE): volume}
+    adapter_path = VOLUME_ADAPTER
+elif MODEL_SOURCE == "hub":
+    # Download once at image build time, outside the cold request timeout.
+    gpu_image = gpu_image.run_function(cache_public_models)
+    model_volumes = {}
+    adapter_path = HUB_ADAPTER
+else:
+    raise ValueError("Set CAD_DEMO_SOURCE to hub or volume.")
+
 if modal.is_local():
     ROOT = Path(__file__).resolve().parents[2]
     protocol_path = "competition/demo/protocol.py"
@@ -83,7 +128,7 @@ if modal.is_local():
     gpu=GPU,
     cpu=4,
     memory=16_384,
-    volumes={str(CACHE): volume},
+    volumes=model_volumes,
     min_containers=0,
     max_containers=1,
     scaledown_window=IDLE_SECONDS,
@@ -94,31 +139,20 @@ if modal.is_local():
 class Model:
     @modal.enter()
     def start(self):
-        from huggingface_hub import snapshot_download  # noqa: PLC0415
-
         sys.path.insert(0, str(CODE))
         from competition.eval.cad_eval import wait_for_model, write_chat_template  # noqa: PLC0415
 
         started = time.monotonic()
         self.requests = 0
-        base = CACHE / "hub" / f"models--{BASE.replace('/', '--')}" / "snapshots" / BASE_REVISION
+        base = BASE_PATH
         if not (base / "model.safetensors.index.json").is_file():
-            raise RuntimeError("The pinned base-model snapshot is missing from halo-hf-cache.")
-        adapter = ADAPTER
-        if not adapter.startswith("/"):
-            repo, _, revision = adapter.partition("@")
-            adapter = snapshot_download(
-                repo,
-                revision=revision,
-                token=False,
-                allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
-            )
-        if not (Path(adapter) / "adapter_model.safetensors").is_file():
-            raise RuntimeError("The LoRA adapter weights are missing.")
+            raise RuntimeError(f"Restore the pinned base snapshot {BASE}@{BASE_REVISION}.")
+        verify_adapter(adapter_path)
+        print(f"Verified {MODEL_SOURCE} adapter sha256={ADAPTER_SHA256}", flush=True)
 
         template = Path("/tmp/halo-demo-chat-template.jinja")
         template_digest = write_chat_template(base, None, template)
-        config = json.loads((Path(adapter) / "adapter_config.json").read_text())
+        config = json.loads((adapter_path / "adapter_config.json").read_text())
         command = [
             "vllm",
             "serve",
@@ -156,7 +190,7 @@ class Model:
             "--max-lora-rank",
             str(max(8, config["r"])),
             "--lora-modules",
-            json.dumps({"name": MODEL_NAME, "path": adapter, "base_model_name": "halo-cad-base"}),
+            json.dumps({"name": MODEL_NAME, "path": str(adapter_path), "base_model_name": "halo-cad-base"}),
         ]
         env = {key: value for key, value in os.environ.items() if key != "HF_TOKEN"}
         self.process = subprocess.Popen(command, env=env, start_new_session=True)
@@ -259,7 +293,7 @@ def build_cad(code):
 @app.function(image=worker_image, cpu=0.125, memory=256, max_containers=1, timeout=290, retries=0)
 def generate_part(payload):
     sys.path.insert(0, str(CODE))
-    from competition.demo.protocol import reserve_request, validate_request  # noqa: PLC0415
+    from competition.demo.protocol import reserve_request, unused_dimensions, validate_request  # noqa: PLC0415
 
     try:
         spec, seed = validate_request(payload)
@@ -267,13 +301,15 @@ def generate_part(payload):
         return 422, {"error": str(error)}
 
     if not reserve_request(quota, datetime.now(UTC).date().isoformat()):
-        return 429, {"error": "The daily request limit has been reached. Try again after midnight UTC."}
+        return 429, {"error": "Daily limit reached. Watch the recorded example or try again after midnight UTC."}
     result = Model().complete.remote(spec, seed)
     if result["code"] is None:
         return 200, {**result, "error": "no_code"}
     started = time.monotonic()
     artifacts = build_cad.remote(result["code"])
     result["timing"]["cad_s"] = round(time.monotonic() - started, 3)
+    if "error" not in artifacts:
+        result["unused_dimensions"] = unused_dimensions(result["code"])
     return 200, {**result, **artifacts}
 
 

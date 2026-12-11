@@ -12,11 +12,12 @@ from gradio.processing_utils import save_bytes_to_cache
 from gradio.utils import get_upload_folder
 from PIL import Image
 
-from competition.demo.protocol import MAX_SPEC_CHARS
+from competition.demo.protocol import DAILY_LIMIT, MAX_SPEC_CHARS
 
 from .examples import EXAMPLES
 
 EXAMPLE_SEED = 42
+RECORDING = "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
 COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "125")
 BUILD_ERRORS = {
     "no_code": "The model did not return a complete Python code block.",
@@ -97,7 +98,10 @@ def format_result(result):
         f"Volume  {metrics['volume']:,.3f} mm³\n"
         f"Solid count  {metrics['solid_count']}"
     )
-    return code, preview, target, measurements, "Part built successfully."
+    status = "Solid built. We haven’t checked whether it matches your specification."
+    if unused := result.get("unused_dimensions"):
+        status += f"\nWarning — the code never reads {', '.join(unused)}. Check for missing features."
+    return code, preview, target, measurements, status
 
 
 def create_demo(run_part):
@@ -108,11 +112,16 @@ def create_demo(run_part):
 
     with gr.Blocks(title="Halo CAD", delete_cache=(600, 3600), analytics_enabled=False) as demo:
         gr.Markdown("# Halo CAD\nDescribe a mechanical part to generate build123d code and a STEP file.")
-        gr.Markdown(f"The first request may take ~{COLD_SECONDS} s while the GPU starts.")
+        gr.Markdown(
+            f"Unedited examples use seed {EXAMPLE_SEED}. A cold request can take about {COLD_SECONDS} s. "
+            f"The demo shares {DAILY_LIMIT} requests per UTC day, including failed builds. "
+            "A solid can build even if its dimensions are wrong."
+        )
         example = gr.Dropdown(list(EXAMPLES), label="Example", value=None)
         spec_input = gr.Textbox(label="Part specification", lines=5, max_lines=12, max_length=MAX_SPEC_CHARS)
         submit = gr.Button("Generate", variant="primary")
         status = gr.Textbox(label="Status", interactive=False)
+        gr.Markdown(f"[Watch the recorded example]({RECORDING}) without using a request.")
         with gr.Row():
             image_output = gr.Image(label="Isometric preview", format="png", interactive=False)
             with gr.Column():

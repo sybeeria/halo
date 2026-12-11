@@ -1,0 +1,34 @@
+# Composition ablation. The general replay rows are identical to v3b.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+dataset: hf://datasets/sybeeria/halo-cad-sft@a1b2672d972f3d92a6d6baf2046fe52b041701ab/composition/train_messages.jsonl
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: .*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 2
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 0.00005
+lr_scheduler_type: cosine
+warmup_steps: 32
+max_length: 4096
+packing: false
+output_dir: checkpoints/cad-sft-ministral3-8b-lora-compose
+eval_strategy: 'no'
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4
+assistant_message_template: '[/INST]'
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+seed: 42

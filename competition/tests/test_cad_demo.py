@@ -1,8 +1,18 @@
-from datetime import date
+import base64
+import hashlib
+import json
+import sys
+from collections import Counter
+from datetime import UTC, date, datetime
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, call
 
 import pytest
 
-from competition.demo.protocol import reserve_request, validate_request
+from competition.cad.prompt import extract_code
+from competition.demo.protocol import reserve_request, unused_dimensions, validate_request
+from competition.demo.space.examples import EXAMPLES
 
 
 @pytest.mark.parametrize(
@@ -50,10 +60,6 @@ def test_daily_cap():
 
 
 def test_gateway_and_gradio_share_daily_cap(monkeypatch):
-    import json  # noqa: PLC0415
-    from datetime import UTC, datetime  # noqa: PLC0415
-    from types import SimpleNamespace  # noqa: PLC0415
-
     pytest.importorskip("modal")
     pytest.importorskip("gradio", minversion="6.15.1")
     from fastapi.testclient import TestClient  # noqa: PLC0415
@@ -62,12 +68,27 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
 
     now = datetime(2026, 12, 9, tzinfo=UTC)
     today = now.date().isoformat()
-    counter = {"usage": {"day": today, "used": 38}}
+    counter = {"usage": {"day": today, "used": 36}}
+    example = EXAMPLES["Counterbored washer"]
+    code = "x, offset = 2, -3\nresult = Box(x, x, x)"
+    step = b"ISO-10303-21;\nEND-ISO-10303-21;"
     completions = []
 
     def complete(spec, seed):
         completions.append((spec, seed))
+        if spec == example:
+            return {"code": code, "timing": {}}
+        if spec == "Custom":
+            return {"code": "result = Box(2, 2, 2)", "timing": {}}
         return {"code": None}
+
+    def build(source):
+        assert source in {code, "result = Box(2, 2, 2)"}
+        return {
+            "step": base64.b64encode(step).decode(),
+            "metrics": {"bbox": [2, 2, 2], "volume": 8, "solid_count": 1},
+            "mesh": {"vertices": [[0, 0, 0], [2, 0, 0], [0, 2, 0]], "faces": [[0, 1, 2]]},
+        }
 
     generate_part = modal_demo.generate_part.local
 
@@ -78,6 +99,7 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
     monkeypatch.setattr(modal_demo, "quota", counter)
     monkeypatch.setattr(modal_demo, "generate_part", SimpleNamespace(remote=SimpleNamespace(aio=generate_locally)))
     monkeypatch.setattr(modal_demo, "Model", lambda: SimpleNamespace(complete=SimpleNamespace(remote=complete)))
+    monkeypatch.setattr(modal_demo, "build_cad", SimpleNamespace(remote=build))
     monkeypatch.setenv("HALO_CAD_DEMO_KEY", "demo-test-only")
 
     def generate_in_gradio(client, spec):
@@ -106,11 +128,92 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
             None,
             "The model did not return a complete Python code block.",
         ]
-        limit_message = "The daily request limit has been reached. Try again after midnight UTC."
+        markdown = "\n".join(
+            c["props"]["value"] for c in ui.get("/config").json()["components"] if c["type"] == "markdown"
+        )
+        assert "A cold request can take about" in markdown
+        assert "Unedited examples use seed 42." in markdown and "40 requests per UTC day" in markdown
+        assert "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4" in markdown
+        status = "Solid built. We haven’t checked whether it matches your specification."
+        assert generate_in_gradio(ui, "Custom")[-1] == status
+        source, preview, download, measurements, warning = generate_in_gradio(ui, example)
+        assert source == code
+        assert ui.get(preview["url"]).content.startswith(b"\x89PNG")
+        assert ui.get(download["url"]).content == step
+        assert measurements == "Bounding box (X × Y × Z)  2.000 × 2.000 × 2.000 mm\nVolume  8.000 mm³\nSolid count  1"
+        assert warning == status + "\nWarning — the code never reads offset. Check for missing features."
+        limit_message = "Daily limit reached. Watch the recorded example or try again after midnight UTC."
         assert generate_in_gradio(ui, "Another browser part") == ["", None, None, None, limit_message]
         denied = gateway.post("/", headers=auth, json={"spec": "Another scripted part"})
         assert denied.status_code == 429
         assert denied.json() == {"error": limit_message}
 
-    assert completions == [("Scripted part", 7), ("Browser part", None)]
+    assert completions == [("Scripted part", 7), ("Browser part", None), ("Custom", None), (example, 42)]
     assert counter == {"usage": {"day": today, "used": 40}}
+
+
+@pytest.mark.parametrize(
+    ("program", "names"),
+    [
+        ("diameter, (x, y) = 20, (-4, +3.5)\nresult = Circle(diameter)", ["x", "y"]),
+        ("a = b = 2\nz: float = -1.5\nresult = Box(a, a, a)", ["b", "z"]),
+        ("visible = True\nlabel = 'abc'\narea = 2 * 3\nwith BuildPart():\n    local = 1", []),
+        ("height = 1\nwith BuildPart():\n    Box(height, 1, 1)", []),
+        ("a, b = ", []),
+    ],
+)
+def test_unused_dimensions(program, names):
+    assert unused_dimensions(program) == names
+
+
+def test_archived_dimension_warnings():
+    shipped = Path(__file__).resolve().parents[1] / "results/shipped"
+    total, flagged = Counter(), Counter()
+    for seed in (1, 2, 3):
+        run = json.loads((shipped / f"b1-eval_final_600-seed{seed}.json").read_text())["evaluation"]
+        assert run["report"]["seed"] == seed
+        grades = {r["id"]: r["error_class"] for r in run["grades"]["results"]}
+        assert len(grades) == len(run["grades"]["results"]) == 600
+        for line in run["completions"].splitlines():
+            sample = json.loads(line)
+            outcome = grades.pop(sample["id"])
+            total[outcome] += 1
+            code = extract_code(sample["reply"])
+            assert code
+            if unused_dimensions(code):
+                flagged[outcome] += 1
+        assert not grades
+    assert (flagged["wrong_shape"], total["wrong_shape"]) == (129, 811)
+    assert (flagged["ok"], total["ok"]) == (13, 655)
+
+
+def test_demo_model_pins(monkeypatch, tmp_path):
+    pytest.importorskip("modal")
+    from competition.demo import modal_demo  # noqa: PLC0415
+
+    download = Mock()
+    monkeypatch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(snapshot_download=download))
+    modal_demo.cache_public_models()
+    assert download.call_args_list == [
+        call(
+            "sybeeria/halo-cad-ministral3-8b-lora",
+            revision="1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+            token=False,
+            local_dir=modal_demo.HUB_ADAPTER,
+            allow_patterns=["adapter_config.json", "adapter_model.safetensors"],
+        ),
+        call(
+            "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+            revision="fb3313d27dd71163eb24636a1845883489b542f2",
+            token=False,
+            local_dir=modal_demo.BASE_PATH,
+        ),
+    ]
+    assert modal_demo.ADAPTER_SHA256 == "1e8b7eac3f7fb3d5abf83a512f4a7261681269373aa5d24a8a7064b25ddf1002"
+    weights = tmp_path / "adapter_model.safetensors"
+    weights.write_bytes(b"adapter")
+    monkeypatch.setattr(modal_demo, "ADAPTER_SHA256", hashlib.sha256(b"adapter").hexdigest())
+    modal_demo.verify_adapter(tmp_path)
+    weights.write_bytes(b"changed")
+    with pytest.raises(RuntimeError, match="Adapter SHA-256"):
+        modal_demo.verify_adapter(tmp_path)
