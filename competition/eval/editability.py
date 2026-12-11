@@ -155,26 +155,28 @@ def _brep(shape):
     return data.getvalue()
 
 
+def _step_round_trip(directory):
+    preload()
+    limits(30)
+    work = Path(directory)
+    path = work / "edited.step"
+    if not export_step(read_brep((work / "input.brep").read_bytes()), path):
+        raise ValueError("STEP export failed")
+    solid = single_solid(import_step(path))
+    (work / "output.brep").write_bytes(_brep(solid))
+
+
 def step_grade(data, target, compare):
-    # Like the grader, parse a model's BREP only in a disposable, limited child.
-    with tempfile.TemporaryDirectory() as work, tempfile.TemporaryFile() as output:
-        pid = os.fork()
-        if not pid:
-            try:
-                limits(30)
-                path = Path(work) / "edited.step"
-                if not export_step(read_brep(data), path):
-                    raise ValueError("STEP export failed")
-                solid = single_solid(import_step(path))
-                output.write(_brep(solid))
-                output.flush()
-            except BaseException:
-                os._exit(1)
-            os._exit(0)
+    # A fresh interpreter avoids forking the parent after OCCT has started threads.
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        (work / "input.brep").write_bytes(data)
+        script = "import sys; from competition.eval.editability import _step_round_trip; _step_round_trip(sys.argv[1])"
+        args = [sys.executable, "-B", "-c", script, directory]
+        pid = os.posix_spawn(sys.executable, args, os.environ)
         if wait_for(pid, 30, monitor_memory=sys.platform == "darwin"):
             return {"passed": False, "error_class": "step_roundtrip_failed"}
-        output.seek(0)
-        return compare(output.read(), target, 60)
+        return compare((work / "output.brep").read_bytes(), target, 60)
 
 
 def run(items_path, results):
