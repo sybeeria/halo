@@ -166,11 +166,15 @@ def test_unused_dimensions(program, names):
     assert unused_dimensions(program) == names
 
 
-def test_archived_dimension_warnings():
-    shipped = Path(__file__).resolve().parents[1] / "results/shipped"
+@pytest.mark.parametrize(
+    ("prefix", "wrong", "correct"),
+    [("shipped/b1", (129, 811), (13, 655)), ("retrain/rerun", (109, 1036), (2, 551))],
+)
+def test_archived_dimension_warnings(prefix, wrong, correct):
+    results = Path(__file__).resolve().parents[1] / "results"
     total, flagged = Counter(), Counter()
     for seed in (1, 2, 3):
-        run = json.loads((shipped / f"b1-eval_final_600-seed{seed}.json").read_text())["evaluation"]
+        run = json.loads((results / f"{prefix}-eval_final_600-seed{seed}.json").read_text())["evaluation"]
         assert run["report"]["seed"] == seed
         grades = {r["id"]: r["error_class"] for r in run["grades"]["results"]}
         assert len(grades) == len(run["grades"]["results"]) == 600
@@ -183,8 +187,8 @@ def test_archived_dimension_warnings():
             if unused_dimensions(code):
                 flagged[outcome] += 1
         assert not grades
-    assert (flagged["wrong_shape"], total["wrong_shape"]) == (129, 811)
-    assert (flagged["ok"], total["ok"]) == (13, 655)
+    assert (flagged["wrong_shape"], total["wrong_shape"]) == wrong
+    assert (flagged["ok"], total["ok"]) == correct
 
 
 def test_demo_model_pins(monkeypatch, tmp_path):

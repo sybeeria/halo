@@ -18,7 +18,7 @@ from .examples import EXAMPLES
 
 EXAMPLE_SEED = 42
 RECORDING = "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
-COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "125")
+COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "165")
 BUILD_ERRORS = {
     "no_code": "The model did not return a complete Python code block.",
     "import_error": "The code could not import a supported CAD module.",

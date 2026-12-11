@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change a bracket height, inspect the model’s Python and download a verified STEP file. A White Circle Halo Competition project.">
+  <title>Halo CAD · Editable parts with Ministral 3 8B</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top" aria-label="Halo CAD home">
+    <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="m2 10 14-8 6 3.5-14 8v10l-6-3.5Z" fill="#138d82"/><path d="m8 13.5 14-8v10l-14 8Z" fill="#07584f"/><path d="m8 23.5 14-8 12 7-14 8Z" fill="#37b6a5"/><path d="m2 20 18 10.5 14-8v4L20 35 2 24.5Z" fill="#063e3a"/></svg>
+    Halo CAD
+  </a>
+  <nav aria-label="Main"><a href="#results">Results</a><a href="#methods">Methods</a><a class="live-link" href="#live">Live demo <span>↗</span></a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="intro">
+    <p class="eyebrow"><i></i> White Circle Halo Competition</p>
+    <h1 id="title">From a sentence<br>to an <em>editable</em><br>CAD&nbsp;part.</h1>
+    <p class="lead">Ministral 3 8B wrote the Python for this bracket. Raise the upright without moving any of the six holes.</p>
+  </div>
+  <figure id="drawing">
+    <div class="view">
+      <canvas tabindex="0" aria-label="Rotatable right-angle bracket with six through holes. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+      <noscript><img src="gallery/edit-height.png" alt="The 48 and 62 mm upright variants"></noscript>
+    </div>
+    <figcaption><span class="hint">Drag to rotate</span><button id="reset" type="button">↺ &nbsp;Reset view</button></figcaption>
+  </figure>
+  <div class="actions">
+    <fieldset>
+      <legend>Upright height</legend>
+      <div class="switch"><label><input type="radio" name="height" value="48" checked><span>48 mm</span></label>
+      <label><input type="radio" name="height" value="62"><span>62 mm</span></label></div>
+    </fieldset>
+    <div class="downloads">
+      <a class="primary" download href="gallery/bracket-48.step" id="step"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download STEP</a>
+      <a class="plain" href="#source" id="show">View Python <span>↓</span></a>
+    </div>
+    <span class="sr" role="status" id="feedback"></span>
+  </div>
+</section>
+<section class="band" aria-label="Example verification">
+  <span class="eyebrow">01 &nbsp; / &nbsp; Right-angle bracket</span>
+  <span class="size" id="dims">99 × 44 × 48 mm</span>
+  <a href="gallery/bracket-proof.json" target="_blank" rel="noopener"><span aria-hidden="true">✓</span> STEP re-import verified ↗</a>
+</section>
+<div class="sheet">
+  <details id="source">
+    <summary>Part specification &amp; generated Python</summary>
+    <div class="split source-inner">
+      <div>
+        <h3>Original prompt</h3>
+        <p>@@SPEC@@</p>
+        <p>The 48 mm program is B1’s archived response. The 62 mm version changes just the height literal. Each program was run, exported to STEP, imported and compared with a separately constructed reference.</p>
+        <p>As a control, moving the hole pitch from 16 to 15 mm failed the geometry check even though the volume and outer dimensions stayed the same.</p>
+        <a class="plain" href="gallery/bracket-48.py" download id="python">Download Python ↓</a>
+      </div>
+      <pre><code id="program">@@PROGRAM@@</code></pre>
+    </div>
+  </details>
+  <section class="section split" id="results">
+    <div>
+      <p class="eyebrow"><i></i> The edit test</p>
+      <h2>Can the part survive a change?</h2>
+      <p>We picked three designs from each of 17 feature variants and asked for a single 2 mm change. The same rule picked the dimension for every model.</p>
+      <p>Of 21 correct originals, 20 edited parts passed again after STEP export and re-import. In the remaining case, both plate thickness and boss height were 10 mm. The edit rule could not tell them apart.</p>
+      <a href="gallery/editability.json" class="plain" target="_blank" rel="noopener">Inspect all 51 cases ↗</a>
+    </div>
+    <div class="tally">
+      <p class="big">20<span> / 51</span></p>
+      <p class="tally-lead">requested edits succeeded end to end</p>
+      <div id="marks" aria-hidden="true">@@MARKS@@</div>
+      <ul class="key">
+        <li><i></i><span>Passed the edit and STEP check</span><b>20</b></li>
+        <li><i></i><span>Ambiguous dimension</span><b>1</b></li>
+        <li><i></i><span>Original shape failed</span><b>30</b></li>
+      </ul>
+      <small>One seed · B1 · One edit per design · Equal weight per variant</small>
+    </div>
+  </section>
+  <section class="section split failure">
+    <figure><img width="800" height="490" loading="lazy" src="gallery/pocket-block.png" alt="Reference block with two separate cuts beside B1’s solid with both cuts centred and overlapping."></figure>
+    <div>
+      <p class="eyebrow"><i></i> A failure worth seeing</p>
+      <h2>Two cuts became one.</h2>
+      <p>The program declared offsets of −16 and +16 mm, then placed both cuts in the centre. The part built successfully. It failed the shape test.</p>
+      <p>The live demo now flags numeric variables that the program never reads. This catches some mistakes and can also flag correct parts. It never blocks the STEP download.</p>
+    </div>
+  </section>
+</div>
+<section id="benchmark">
+  <div class="sheet section split">
+    <div>
+      <p class="eyebrow"><i></i> First attempt · 600 designs</p>
+      <h2>How often did it build the right shape?</h2>
+      <p>We scored every attempt, including broken programs. The same 600 designs ran at three sampling seeds. A separate training run shows how much the result can move.</p>
+    </div>
+    <div>
+      <div class="bars">@@BARS@@</div>
+      <small>Original study · 1,800 attempts per model · 0–100% scale</small>
+      <p>We saw first-seed results for these designs during checkpoint selection. On a blind set of 200 bearing housings the adapter passed zero designs on all three seeds.</p>
+      <a class="plain" href="#methods">See transfer tests and reruns ↓</a>
+    </div>
+  </div>
+</section>
+<div class="sheet">
+  <section id="live" class="section split">
+    <div>
+      <p class="eyebrow"><i></i> Live on Modal</p>
+      <h2>Try your own part.</h2>
+      <p>Give the dimensions in millimetres, name the axes and describe each cut. Start with a single solid. Inspect the result before using it.</p>
+      <p class="muted">Unchanged examples use seed 42. Everyone shares 40 requests per UTC day. A cold GPU can take a few minutes. The recording uses no quota.</p>
+      <div class="downloads"><a class="primary" href="@@URL@@" target="_blank" rel="noopener">Open live demo ↗</a>@@EMBED@@</div>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" poster="gallery/live.jpg" src="gallery/halo-cad-demo.mp4" aria-label="Recorded generation of the 57 mm right-angle bracket"></video>
+      <figcaption>Recorded demo &nbsp; / &nbsp; A different bracket, 94 × 45 × 57 mm</figcaption>
+    </figure>
+  </section>
+  <div id="embed"></div>
+  <section class="section" id="methods">
+    <p class="eyebrow"><i></i> Research notes</p>
+    <h2>Methods &amp; evidence</h2>
+    <div class="resources">
+      <a href="https://huggingface.co/sybeeria/halo-cad-ministral3-8b-lora" target="_blank" rel="noopener">Adapter ↗</a>
+      <a href="https://huggingface.co/datasets/sybeeria/halo-cad-sft" target="_blank" rel="noopener">Training data ↗</a>
+      <a href="https://huggingface.co/datasets/sybeeria/halo-cad-eval" target="_blank" rel="noopener">Evaluation data ↗</a>
+      <a href="writeup.md" download>Full report ↓</a>
+    </div>
+    @@ARTICLE@@
+  </section>
+</div>
+</main>
+<footer><span>Team lead: @sybeeria</span><span>Halo · ft-mistral · Modal</span><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="bracket">@@MESH@@</script>
+</body>
+</html>

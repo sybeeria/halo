@@ -1,0 +1,52 @@
+{
+  "live": {
+    "id": "l_bracket-08b4c99d84ab0bda4c12",
+    "seconds": 165.244,
+    "step_sha256": "29fc3c55bdbf92ef709c791774197a63c2ed72f83703e21177df59e6d9072d68",
+    "unused": [],
+    "status": "Solid built. We haven\u2019t checked whether it matches your specification.",
+    "volume": 44820.30979987,
+    "bbox": [
+      94.0,
+      45.0,
+      57.0
+    ],
+    "face_types": {
+      "CYLINDER": 4,
+      "PLANE": 8
+    },
+    "passed": true,
+    "score": 1.0,
+    "iou": 1.0,
+    "error_class": "ok",
+    "boundary_agreement": 1.0,
+    "boundary_max_mm": 1.0658141036401503e-14
+  },
+  "warm": {
+    "id": "pocket_block-570cd9d9a4940ef666bc",
+    "seconds": 27.814,
+    "step_sha256": "8656354e8ed3fcc6525d1ead8fa8c49c20e8e705ef895787db55f264d541d94e",
+    "unused": [
+      "pocket_x",
+      "pocket_y",
+      "slot_x",
+      "slot_y"
+    ],
+    "status": "Solid built. We haven\u2019t checked whether it matches your specification.\nWarning \u2014 the code never reads pocket_x, pocket_y, slot_x, slot_y. Check for missing features.",
+    "volume": 109188.0,
+    "bbox": [
+      107.0,
+      51.0,
+      21.0
+    ],
+    "face_types": {
+      "PLANE": 18
+    },
+    "passed": false,
+    "score": 0.09203686472634891,
+    "iou": 0.8933479934029687,
+    "error_class": "wrong_shape",
+    "boundary_agreement": 0.17170775070484992,
+    "boundary_max_mm": 10.5
+  }
+}

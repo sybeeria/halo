@@ -2,9 +2,11 @@
 # requires-python = ">=3.12"
 # dependencies = ["markdown-it-py==4.0.0"]
 # ///
-"""Build the static Hugging Face Space from the competition writeup and PNGs."""
+"""Build the static Space from the writeup, checked bracket exports and archived measurements."""
 
 import argparse
+import json
+import re
 from html import escape
 from pathlib import Path
 from shutil import copyfile
@@ -12,81 +14,119 @@ from urllib.parse import urlsplit
 
 from markdown_it import MarkdownIt
 
-SPACE_URL = "https://huggingface.co/spaces/sybeeria/halo-cad"
-LATENCY = "123.849 s cold, 22.068 s warm, 12.438 s for a failed build"
-README = Path(__file__).with_name("space") / "README.md"
-
-PAGE = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text-to-CAD with Ministral 3 8B on Halo</title>
-<style>
-  :root { color-scheme: light; color: #182433; background: #f6f8fb; }
-  body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; }
-  main { max-width: 64rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
-  h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; }
-  h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-  h2 { margin-top: 2.5rem; }
-  a { color: #164e94; text-underline-offset: .18em; }
-  img { display: block; max-width: 100%; height: auto; border-radius: .35rem; }
-  code { overflow-wrap: anywhere; background: #e9eff6; }
-  pre, .table-scroll { overflow-x: auto; background: #fff; border: 1px solid #d2dbe6; border-radius: .35rem; }
-  pre { padding: 1rem; }
-  pre code { background: transparent; }
-  table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
-  th, td { padding: .5rem .65rem; border-bottom: 1px solid #d2dbe6; text-align: left; vertical-align: top; }
-  th { background: #e9eff6; }
-  tr:last-child td { border-bottom: 0; }
-  @media (max-width: 42rem) { table { width: max-content; min-width: 100%; } th, td { max-width: 16rem; } }
-  #try-it { padding: 1rem; border: 1px solid #d2dbe6; border-radius: .35rem; background: #fff; }
-  #try-it h2 { margin: 0; }
-  iframe { display: block; width: 100%; height: 62rem; border: 1px solid #d2dbe6; box-sizing: border-box; }
-</style>
-</head>
-<body>
-<main>
-ARTICLE
-</main>
-</body>
-</html>
-"""
+HERE = Path(__file__).resolve().parent
+SPACE = HERE / "space"
+RESULTS = HERE.parent / "results"
+MEDIA = ("pocket-block.png", "edit-height.png", "live.jpg", "halo-cad-demo.mp4", "bracket-proof.json")
 
 
-def build_site(writeup, gallery, output, ui_url, latency, embed):
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def bars():
+    result = []
+    expected = None
+    for prefix, label in (
+        ("base/base", "Base model"),
+        ("shipped/b1", "B1 adapter"),
+        ("retrain/rerun", "Same recipe, retrained"),
+    ):
+        count = 0
+        for seed in (1, 2, 3):
+            evidence = read_json(RESULTS / f"{prefix}-eval_final_600-seed{seed}.json")["evaluation"]
+            rows = evidence["grades"]["results"]
+            ids = [row["id"] for row in rows]
+            if expected is None:
+                expected = ids
+            if len(set(ids)) != 600 or ids != expected or evidence["report"]["seed"] != seed:
+                raise ValueError("Mismatched CAD cohort or seed")
+            count += sum(row["passed"] for row in rows)
+        rate = 100 * count / (3 * len(expected))
+        result.append(
+            f"<p><span>{label}</span><b>{count:,} / 1,800 &nbsp; {rate:.2f}%</b></p>"
+            f'<div class="bar"><span style="width:{rate:.5f}%"></span></div>'
+        )
+    return "\n".join(result)
+
+
+def edit_marks():
+    cases = read_json(RESULTS / "editability.json")["cases"]
+    states = []
+    for case in cases:
+        result = case["models"]["shipped/b1"]
+        if result["original"] != "ok":
+            states.append("failed")
+        elif result["outcome"] == "ambiguous_spec":
+            states.append("ambiguous")
+        elif result["outcome"] == "ok" and result["step"]["passed"]:
+            states.append("passed")
+        else:
+            raise ValueError(f"Check edit result for {case['id']}")
+    if (len(states), states.count("passed"), states.count("ambiguous")) != (51, 20, 1):
+        raise ValueError("Update the edit totals in the writeup and gallery")
+    return "".join(f'<i class="{state}"></i>' for state in sorted(states, key=("passed", "ambiguous", "failed").index))
+
+
+def article(source):
+    if re.search(r"\b(?:TODO|TBD|FIXME)\b", source):
+        raise ValueError("Writeup contains unresolved placeholders")
+    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    md.renderer.rules["table_open"] = lambda *_: (
+        '<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>\n'
+    )
+    md.renderer.rules["table_close"] = lambda *_: "</table></div>\n"
+    sections = re.split(r"^## (.+)$", source, flags=re.M)
+    if "Platforms used" not in sections[1::2] or "Team lead: @sybeeria" not in sections[0]:
+        raise ValueError("Missing project attribution or Platforms used")
+    return "\n".join(
+        f"<details><summary>{escape(title)}</summary>"
+        + '<div class="notes">'
+        + md.render(content)
+        + "</div></details>"
+        for title, content in zip(sections[1::2], sections[2::2], strict=True)
+    )
+
+
+def bracket(gallery):
+    proof = read_json(gallery / "bracket-proof.json")
+    if not proof["original"]["passed"] or not proof["edited"]["passed"] or proof["negative_control"]["passed"]:
+        raise ValueError("STEP verification failed")
+    mesh, edited = (read_json(gallery / f"bracket-{h}.json") for h in (48, 62))
+    lifted = [[x, y, 62 if z == 48 else z] for x, y, z in mesh["vertices"]]
+    if edited["vertices"] != lifted or mesh["faces"] != edited["faces"]:
+        raise ValueError("Viewer requires matching topology and an isolated top-edge edit")
+    programs = {h: (gallery / f"bracket-{h}.py").read_text() for h in (48, 62)}
+    if programs[48].replace("99, 44, 48, 6", "99, 44, 62, 6") != programs[62] or programs[48] == programs[62]:
+        raise ValueError("Expected one editable program")
+    payload = json.dumps({**mesh, "programs": programs}, separators=(",", ":"), allow_nan=False)
+    return {"SPEC": escape(proof["spec"]), "PROGRAM": escape(programs[48]), "MESH": payload.replace("<", r"\u003c")}
+
+
+def build_site(writeup, gallery, output, ui_url, embed=False):
+    url = urlsplit(ui_url)
+    if url.scheme != "https" or not url.hostname or url.username or url.password:
+        raise ValueError("Use an HTTPS demo URL without credentials")
     source = writeup.read_text(encoding="utf-8")
-    source = source.replace("[TODO: Space URL]", f"<{SPACE_URL}>").replace(
-        "[TODO: measured cold/warm latency]", latency
-    )
-
-    markdown = MarkdownIt("commonmark").enable("table")
-    markdown.renderer.rules["table_open"] = (
-        lambda *_: '<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>\n'
-    )
-    markdown.renderer.rules["table_close"] = lambda *_: "</table></div>\n"
-    article = markdown.render(source)
-
-    url = escape(ui_url, quote=True)
-    iframe = f'<iframe title="Halo CAD demo" src="{url}" loading="lazy"></iframe>\n' if embed else ""
-    try_it = (
-        '<section id="try-it">\n<h2>Try it</h2>\n'
-        f'<p><a href="{url}" target="_blank" rel="noopener noreferrer">Open the Halo CAD demo</a></p>\n'
-        f"{iframe}</section>\n"
-    )
-    before, heading, after = article.partition("<h2>How to reproduce</h2>")
-    if heading:
-        article = before + try_it + heading + after
-    else:
-        article += try_it
-
-    if not any(gallery.glob("*.png")):
-        raise ValueError(f"No PNGs found in {gallery}")
+    params = {
+        **bracket(gallery),
+        "BARS": bars(),
+        "MARKS": edit_marks(),
+        "ARTICLE": article(source),
+        "URL": escape(ui_url, quote=True),
+        "EMBED": '<button type="button" id="load" class="plain">Load here ↓</button>' if embed else "",
+    }
+    page = re.sub(r"@@(\w+)@@", lambda hit: params[hit[1]], (SPACE / "index.html").read_text())
+    media = [*MEDIA, *(f"bracket-{h}.{ext}" for h in (48, 62) for ext in ("step", "py"))]
+    images = re.findall(r"!\[.*?\]\(gallery/([\w.-]+\.png)\)", source)
     (output / "gallery").mkdir(parents=True, exist_ok=True)
-    for media in sorted([*gallery.glob("*.png"), *gallery.glob("*.mp4")]):
-        copyfile(media, output / "gallery" / media.name)
-    copyfile(README, output / "README.md")
-    (output / "index.html").write_text(PAGE.replace("ARTICLE", article), encoding="utf-8")
+    for name in set(media + images):
+        copyfile(gallery / name, output / "gallery" / name)
+    copyfile(RESULTS / "editability.json", output / "gallery/editability.json")
+    for name in ("README.md", "style.css", "viewer.js"):
+        copyfile(SPACE / name, output / name)
+    copyfile(writeup, output / "writeup.md")
+    (output / "index.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -95,13 +135,9 @@ def main():
     parser.add_argument("--gallery", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--ui-url", required=True)
-    parser.add_argument("--latency", default=LATENCY)
-    parser.add_argument("--embed", action="store_true", help="Include the interactive UI in a cross-origin iframe.")
+    parser.add_argument("--embed", action="store_true", help="Offer a click-to-load Modal frame.")
     args = parser.parse_args()
-    url = urlsplit(args.ui_url)
-    if url.scheme != "https" or not url.hostname or url.username or url.password:
-        parser.error("--ui-url must be an HTTPS URL without credentials")
-    build_site(args.writeup, args.gallery, args.out, args.ui_url, args.latency, args.embed)
+    build_site(args.writeup, args.gallery, args.out, args.ui_url, args.embed)
 
 
 if __name__ == "__main__":

@@ -57,15 +57,87 @@ SPLITS
 cat "$CAD_DIR/final.jsonl" "$CAD_DIR/final_unseen.jsonl" > "$CAD_DIR/eval_final_600.jsonl"
 ```
 
-For a new fresh set, rerun `--split fresh` with another seed. To render the training mix,
-generate a new GSM8K receipt as below or supply the archived `distill.json` for byte-for-byte
-replay. The render adds pinned UltraChat and ToolACE plus 1,000 accepted GSM8K replies.
+To draw new items, repeat the fresh command with another seed. To reproduce the
+training file byte for byte, use the accepted math responses from the actual run.
+In the Hopper image, keep the same `CAD_DIR` and run
+
+```bash
+curl -fsSL https://huggingface.co/datasets/sybeeria/halo-cad-sft/resolve/745840dda49620cd04cd4667ba0d75ae2f46b3c7/v3/distill.json -o "$CAD_DIR/distill.json"
+echo "a6d059771d180cdc2e4a9adf21ce27b335be5bad150eaba3362ce5d0ea035554  $CAD_DIR/distill.json" | sha256sum --check
+python -m competition.sft.render --train-data "$CAD_DIR/train.jsonl" \
+  --distill-data "$CAD_DIR/distill.json" --out "$CAD_DIR/train_messages.jsonl"
+echo "6605a651e727592fc7153055ffca7617608c2b86322e32489dcc93fc7bd244a1  $CAD_DIR/train_messages.jsonl" | sha256sum --check
+```
+
+For a new draw of math answers, use
+`modal run competition/venue/cad_app.py --mode distill --seed 42 --out "$CAD_DIR/new-distill.json"`.
+New sampling can change the response text and the rendered file.
+
+## Composition experiment
+
+With the same CAD environment and training set, run
+
+```bash
+python -m competition.cad.compose --train "$CAD_DIR/train.jsonl" --out "$CAD_DIR/composed.jsonl" --validate
+python -m competition.cad.holdout "$CAD_DIR/independent.jsonl"
+```
+
+Compare both hashes to the [frozen protocol](../results/challenger/protocol.json). Render as above
+with `composed.jsonl` and the archived distillation file to a separate output. The composed render
+has SHA-256 `5c2319446eab751e9126afa1b13a2c5c74baf6b154dcf41594dc651779f24478`.
+Train with `competition/configs/cad-sft-ministral3-8b-lora-compose.yaml` in place of v3b.
+Compare only step 1,267 on the development file at seed 1. The paired check reads the
+JSON bundle produced by the Modal evaluation wrapper. Use the independent set only after selection.
+
+```bash
+python -m competition.eval.paired --dev competition/results/challenger/dev.json
+python -m competition.eval.paired
+```
+
+The second command compares both archived system-prompt baselines with B1. The
+historical TSV contains a category, ordered sample SHA-256 and per-item correctness bits.
+The later baseline includes replies. Only aggregate counts survive from the original
+screen without a system message. [Edit probe and reproduction](../results/editability.md).
+
+## Anonymous release checks
+
+These optional Modal jobs use the same public images with empty caches, no Hub
+token and no training volume. Each invocation starts a paid H200. The evaluation
+command comes directly from the manifest. The two-step smoke test checks the
+training command and adapter save. A full training run is still needed to obtain B1.
 
 ```bash
 export MODAL_IMAGE_BUILDER_VERSION=2025.06
-modal run competition/venue/cad_app.py --mode distill --seed 42 --out "$CAD_DIR/distill.json"
-modal run competition/venue/cad_app.py --mode render --train-data "$CAD_DIR/train.jsonl" \
-  --distill-data "$CAD_DIR/distill.json" --out "$CAD_DIR/train_messages.jsonl"
+OUT=$(mktemp -d)
+for seed in 1 2 3; do
+  for mode in base adapter; do
+    modal run competition/venue/rehearse.py --mode "$mode" --seed "$seed" --out "$OUT/$mode-$seed.json"
+  done
+done
+modal run competition/venue/rehearse.py --mode train --out "$OUT/train-1.json"
+```
+
+## Live demo and gallery
+
+The default deployment downloads pinned public snapshots at image build and
+checks the adapter weights at startup. It needs a Modal secret named
+`halo-cad-demo` containing the gateway key `HALO_CAD_DEMO_KEY`. The Gradio
+interface and gateway share one daily counter. A generated solid can have the
+wrong geometry. The unused-variable warning is advisory and never changes scoring.
+
+```bash
+MODAL_IMAGE_BUILDER_VERSION=2025.06 modal deploy competition/demo/modal_demo.py
+python -m competition.demo.bracket --out "$CAD_DIR/gallery"
+```
+
+To rebuild the static site, copy the published Space gallery and `writeup.md` to
+`$CAD_DIR` before regenerating the bracket. The generated meshes stay local and
+the builder embeds the verified vertex data in the page. Run from the checkout root
+
+```bash
+uv run --script competition/demo/build_site.py --writeup "$CAD_DIR/writeup.md" \
+  --gallery "$CAD_DIR/gallery" --out "$CAD_DIR/site" --embed \
+  --ui-url https://sybeeria--halo-cad-demo-ui.us-east.modal.run/
 ```
 
 ## Modal modes
