@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "items": 300,
+    "base": 227,
+    "candidate": 230,
+    "wins": 11,
+    "losses": 8,
+    "delta_pp": 1.0,
+    "paired_se_pp": 1.4542445467608682,
+    "sign_p": 0.6476058959960938,
+    "requires_general_screen": false
+  },
+  "selected": "B1",
+  "reason": "The one percentage point gain fell short of five points and the paired sign test did not reach p < 0.05. No general screen was needed for the challenger."
+}

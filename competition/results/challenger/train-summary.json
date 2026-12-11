@@ -1,0 +1,74 @@
+{
+  "command": [
+    "halo",
+    "launch",
+    "sft",
+    "competition/configs/cad-sft-ministral3-8b-lora-compose.yaml",
+    "-n",
+    "1",
+    "--report_to=none"
+  ],
+  "checkpoints": [
+    {
+      "path": "/mnt/halo-hf/cad-runs/hub-ef2134d29d/checkpoints/cad-sft-ministral3-8b-lora-compose/checkpoint-1267",
+      "steps": 1267,
+      "epoch": 1.0,
+      "first_step": {
+        "entropy": 0.39304829144269315,
+        "epoch": 0.0007895775759968417,
+        "grad_norm": 2.96875,
+        "learning_rate": 0.0,
+        "loss": 0.5293351411819458,
+        "mean_token_accuracy": 0.8769679300291545,
+        "num_attended_tokens_seen": 5812.0,
+        "num_unmasked_output_tokens_seen": 1715,
+        "parallelism/dp_size": 1,
+        "step": 1
+      },
+      "last_step": {
+        "entropy": 0.23766745290448588,
+        "epoch": 1.0,
+        "grad_norm": 1.609375,
+        "learning_rate": 2.553360331194592e-05,
+        "loss": 0.2051904797554016,
+        "mean_token_accuracy": 0.9548387096774194,
+        "num_attended_tokens_seen": 7430279.0,
+        "num_unmasked_output_tokens_seen": 2516011,
+        "parallelism/dp_size": 1,
+        "step": 1267
+      }
+    },
+    {
+      "path": "/mnt/halo-hf/cad-runs/hub-ef2134d29d/checkpoints/cad-sft-ministral3-8b-lora-compose/checkpoint-2534",
+      "steps": 2534,
+      "epoch": 2.0,
+      "first_step": {
+        "entropy": 0.39304829144269315,
+        "epoch": 0.0007895775759968417,
+        "grad_norm": 2.96875,
+        "learning_rate": 0.0,
+        "loss": 0.5293351411819458,
+        "mean_token_accuracy": 0.8769679300291545,
+        "num_attended_tokens_seen": 5812.0,
+        "num_unmasked_output_tokens_seen": 1715,
+        "parallelism/dp_size": 1,
+        "step": 1
+      },
+      "last_step": {
+        "entropy": 0.03685482054794391,
+        "epoch": 2.0,
+        "grad_norm": 0.000774383544921875,
+        "learning_rate": 1.9707661338963512e-11,
+        "loss": 0.033132538199424744,
+        "mean_token_accuracy": 1.0,
+        "num_attended_tokens_seen": 14860558.0,
+        "num_unmasked_output_tokens_seen": 5032022,
+        "parallelism/dp_size": 1,
+        "step": 2534
+      }
+    }
+  ],
+  "seconds": 2937.9746901900003,
+  "gpu_peak_sampled_mib": 49142,
+  "render_sha256": "5c2319446eab751e9126afa1b13a2c5c74baf6b154dcf41594dc651779f24478"
+}
