@@ -15,25 +15,21 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-We post-trained Ministral 3 8B with a Halo LoRA to turn a plain-text part specification into build123d Python that
-builds the exact solid. The output is editable parametric CAD with named dimensions, not a mesh. The training data
-comes from a procedural generator (`competition/cad/`) whose references are checked by a sandboxed geometric grader.
-We added ToolACE tool-call rows, UltraChat and GSM8K-train answers written by the base model itself, so tool calling
-and math stay at base level. Everything is in `competition/`, and Halo's own code is unchanged.
+We trained a Ministral 3 8B LoRA with Halo’s stock trainer to write editable build123d programs from part
+descriptions. We built a CAD generator and an isolated grader to compare actual solids with procedural
+references. To preserve general skills, we included ToolACE, UltraChat and base-generated answers to
+GSM8K training questions.
 
 ## Result
 
-On `eval_final_600`, pass@1 (the generated code builds the reference solid within 0.01 mm) goes from 0.06% for the
-base model to 36.39% for the shipped adapter. That is 3 seeds pooled, 1,800 attempts per model, on vLLM 0.32.0 at
-temperature 0.7 and top_p 0.95, with one H200 for training at seed 42.
+The anonymous rerun on 600 designs at three seeds gave **655/1,800 passes (36.39%)** for B1 and **1/1,800 (0.06%)**
+for the base. We sampled at temperature 0.7 and top-p 0.95 on one H200. The original totals were identical.
+A separate retrain passed 551/1,800 (30.61%). The grader requires one valid solid after centre alignment,
+IoU ≥ 0.9999, extent errors ≤ 0.01 mm and sampled bidirectional boundary deviation ≤ 0.02 mm.
 
-| Measurement | Base | Shipped adapter |
-|---|---|---|
-| `final`: held-out variants of trained families | 0.11% | 48.78% |
-| `final_unseen`: 3 held-out families | 0.00% | 24.00% |
-| `final_blind`: a new family, scored after the checkpoint was chosen | 0.00% | 0.00% |
-| Mean grade on `eval_final_600` | 0.0078 | 0.4586 |
-| Independent retrain of the same recipe, `eval_final_600` | — | 30.61% |
+The edit pilot passed 20/51 requests end to end, including STEP re-import. Only 21 original answers passed.
+[Writeup and downloadable parts](https://huggingface.co/spaces/sybeeria/halo-cad) ·
+[Live demo](https://sybeeria--halo-cad-demo-ui.us-east.modal.run/) · [Evidence](results/release/README.md)
 
 ## How to reproduce
 
@@ -41,10 +37,9 @@ temperature 0.7 and top_p 0.95, with one H200 for training at seed 42.
 halo launch sft competition/configs/cad-sft-ministral3-8b-lora-v3b.yaml -n 1 --report_to=none
 ```
 
-The run needs 1 H200 and takes 44 minutes for the 2 epochs. The shipped adapter is `checkpoint-1267`, the epoch-1
-save.
+Training took 44 minutes on one H200. Use `checkpoint-1267`, saved after the first of two epochs.
 
-Score a model with:
+To score a model, run
 
 ```bash
 bash competition/eval/eval.sh --model "$MODEL" \
@@ -57,21 +52,13 @@ Run it in `halo:vllm-0.32.0-1.3.0`, for seeds 1, 2 and 3, with `MODEL` set to
 `mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2` for the baseline and to
 `sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f` for the adapter.
 
-## What it builds on
+## Sources and limits
 
-- Base model: Ministral 3 8B Instruct.
-- Datasets: UltraChat 200k, ToolACE and GSM8K train (revisions in the writeup).
-- CAD library: build123d 0.14.
-
-No one else's training code or recipe is reused.
-
-## Limits
-
-- A blind new part family scores 0% on every seed.
-- One held-out family and four of eleven held-out variants stay at 0%.
-- Spec text is templated per family, and hand-written specs were not benchmarked.
-- A retrain of the same recipe scored 30.61%: GPU training is not bitwise deterministic.
-- The general screen is small and ran on one seed.
+The [reproduction guide](venue/CAD.md) covers the training sources, data generation and grader.
+First-seed results on the headline designs were visible during the original selection. B1 scored zero on
+each seed of the blind bearing-housing set. The composition challenger did not clear the development
+gate. B1 passed 3/36 on the separately frozen six-family assessment after selection.
+General regression screens use small samples at one seed.
 
 ## Acknowledgment
 

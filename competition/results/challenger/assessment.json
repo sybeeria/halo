@@ -1,0 +1,129 @@
+{
+  "base": {
+    "passes": 0,
+    "items": 36,
+    "mean_grade": 0.0001599370947441051,
+    "errors": {
+      "import_error": 10,
+      "no_code": 2,
+      "exception": 22,
+      "wrong_shape": 2
+    },
+    "families": {
+      "v_support": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0
+      },
+      "tee_rail": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0001172641740471743
+      },
+      "eye_link": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0008423583944174564
+      },
+      "toroidal_seal": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0
+      },
+      "arched_lug": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0
+      },
+      "conical_shell": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.0
+      }
+    }
+  },
+  "b1": {
+    "passes": 3,
+    "items": 36,
+    "mean_grade": 0.13054285159685478,
+    "errors": {
+      "wrong_shape": 20,
+      "exception": 8,
+      "invalid_solid": 5
+    },
+    "families": {
+      "v_support": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.15608331358606317
+      },
+      "tee_rail": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.017784938935162063
+      },
+      "eye_link": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.09549382684011286
+      },
+      "toroidal_seal": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 1.9142454681339536e-05
+      },
+      "arched_lug": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.013875887765109443
+      },
+      "conical_shell": {
+        "passes": 3,
+        "items": 6,
+        "mean_grade": 0.4999999999999997
+      }
+    }
+  },
+  "compose": {
+    "passes": 0,
+    "items": 36,
+    "mean_grade": 0.04654658765656764,
+    "errors": {
+      "exception": 8,
+      "wrong_shape": 23,
+      "invalid_solid": 5
+    },
+    "families": {
+      "v_support": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.08750671732730789
+      },
+      "tee_rail": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.025847252244198433
+      },
+      "eye_link": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.09751439820789609
+      },
+      "toroidal_seal": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.00016832581597423074
+      },
+      "arched_lug": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.003557848569555252
+      },
+      "conical_shell": {
+        "passes": 0,
+        "items": 6,
+        "mean_grade": 0.06468498377447394
+      }
+    }
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "evaluation": {
+    "modal_eval": {
+      "seconds": 181.161388275,
+      "gpu_peak_sampled_mib": 115203
+    },
+    "report": {
+      "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+      "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+      "served": {
+        "mode": "managed",
+        "id": "cad-adapter-a95e92ff5d98843a",
+        "model": {
+          "source": "sybeeria/halo-cad-ministral3-8b-lora",
+          "revision_sha": "1f0f0c54ced318eb021be5c35f878bbd27689a1f"
+        },
+        "loaded_base": {
+          "source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision_sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+        },
+        "tokenizer": {
+          "source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision_sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+        },
+        "served_source": "/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--sybeeria--halo-cad-ministral3-8b-lora/snapshots/1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "chat_template_sha256": "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490",
+        "model_card": {
+          "id": "cad-adapter-a95e92ff5d98843a",
+          "object": "model",
+          "created": 1797024128,
+          "owned_by": "vllm",
+          "root": "/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--sybeeria--halo-cad-ministral3-8b-lora/snapshots/1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+          "parent": "cad-model-a95e92ff5d98843a",
+          "max_model_len": null,
+          "permission": [
+            {
+              "id": "modelperm-8926d48685fdea65",
+              "object": "model_permission",
+              "created": 1797024128,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      },
+      "seed": 1,
+      "eval_data": "hf://datasets/sybeeria/halo-cad-eval@be01733d65c7d2c6b5bedc766417ee2ffa13f35c/independent/independent.jsonl",
+      "items_sha256": "159173facc76c19e9cb26cc1b6cd4b5af3375db0b05ad78832e9edd0ec3a8b20",
+      "samples_per_item": 1,
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0,
+        "max_tokens": 1536,
+        "enable_thinking": false,
+        "chat_template_sha256": "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+      },
+      "finish_reasons": {
+        "stop": 36
+      },
+      "wall_seconds": {
+        "bootstrap": 18.722555036,
+        "startup": 131.830456254,
+        "generation": 8.785971899999993,
+        "grading": 10.915348155000004,
+        "total": 181.001388341
+      },
+      "outputs_per_minute": 245.8464498389759,
+      "grading": "cad",
+      "sandbox_self_check": {
+        "id": "v_support-2c326200154b131d949c",
+        "family": "v_support",
+        "passed": true,
+        "score": 1.0,
+        "iou": 1.0,
+        "error_class": "ok",
+        "boundary_agreement": 1.0,
+        "boundary_max_mm": 0.0
+      },
+      "items": 36,
+      "replies": 36,
+      "pass_at_1": 0.08333333333333333,
+      "mean_score": 0.13054285159685478,
+      "error_classes": {
+        "wrong_shape": 20,
+        "exception": 8,
+        "invalid_solid": 5
+      },
+      "by_family": {
+        "arched_lug": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.013875887765109444,
+          "error_classes": {
+            "invalid_solid": 1,
+            "wrong_shape": 3,
+            "exception": 2
+          }
+        },
+        "conical_shell": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.5,
+          "mean_score": 0.4999999999999997,
+          "error_classes": {
+            "exception": 1,
+            "wrong_shape": 2
+          }
+        },
+        "eye_link": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.09549382684011287,
+          "error_classes": {
+            "exception": 1,
+            "wrong_shape": 2,
+            "invalid_solid": 3
+          }
+        },
+        "tee_rail": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.017784938935162063,
+          "error_classes": {
+            "wrong_shape": 5,
+            "exception": 1
+          }
+        },
+        "toroidal_seal": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 1.9142454681339536e-05,
+          "error_classes": {
+            "wrong_shape": 4,
+            "exception": 1,
+            "invalid_solid": 1
+          }
+        },
+        "v_support": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.15608331358606317,
+          "error_classes": {
+            "wrong_shape": 4,
+            "exception": 2
+          }
+        }
+      },
+      "by_split": {
+        "independent": {
+          "items": 36,
+          "replies": 36,
+          "pass_at_1": 0.08333333333333333,
+          "mean_score": 0.13054285159685478,
+          "error_classes": {
+            "wrong_shape": 20,
+            "exception": 8,
+            "invalid_solid": 5
+          }
+        }
+      }
+    },
+    "completions": "{\"id\": \"v_support-2c326200154b131d949c\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, groove_length = 48, 62, 24, 28\\ngroove_depth = 14\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Box(length, width, height)\\n    with BuildSketch(Plane.XY.offset(-1)):\\n        Polygon((-groove_length / 2, groove_depth), (groove_length / 2, groove_depth), (groove_length / 2, -groove_depth), (-groove_length / 2, -groove_depth), align=None)\\n    extrude(amount=height + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-0eb329294f82e89e568e\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, wall = 66, 43, 36, 13\\nfloor = 12\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, height / 2)):\\n        Box(length, width, height)\\n    with Locations((0, width / 2, (height + floor) / 2)):\\n        Box(length - 2 * wall, width, height - floor)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-4de0ea20f9c24e2e74f8\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, wall_x = 82, 55, 29, 26\\nwall_y = 29 - 12\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, height / 2)):\\n        Box(length, width, height)\\n    with BuildSketch(Plane.XY.offset(-1)):\\n        Polygon((-wall_x, wall_y), (wall_x, wall_y), (0, -wall_y), align=None)\\n    extrude(amount=height + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-064431b86442f812699a\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, groove_width = 39, 75, 32, 21\\ngroove_depth = 18\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Box(length, width, height)\\n    with BuildSketch(Plane.XY.offset(-groove_depth)):\\n        SlotOverall(groove_width, height + 2, rotation=90)\\n    extrude(amount=groove_depth + 1, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-5531f6aa1501d753ac9f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, shelf = 92, 60, 38, 9\\nangle = 45\\n\\nwith BuildPart() as part:\\n    with Locations((0, length / 2, height / 2)):\\n        Box(length, width, height)\\n    with Locations((0, length / 2, height / 2)):\\n        with BuildSketch(Plane.XY.offset(-1)):\\n            Polygon((-width / 2, -length / 2), (width / 2, -length / 2), (width / 2 - (height - shelf) * math.tan(math.radians(angle)), length / 2), (-width / 2 + (height - shelf) * math.tan(math.radians(angle)), length / 2)), align=None\\n        extrude(amount=height + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-b52d61b043e0b42893e2\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, notch_length = 74, 36, 41, 54\\nnotch_depth = 12\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Box(length, width, height)\\n    with BuildSketch(Plane.XY.offset(-1)):\\n        Polygon((0, width / 2), (notch_length, width / 2 + notch_depth / 2), (notch_length, width / 2 - notch_depth / 2), (0, width / 2), align=None)\\n    extrude(amount=height + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-77b1018563cfd52b4b6f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, flange_width, flange_thickness, web_thickness, total_height = 120, 46, 6, 8, 33\\nfoot_height = total_height - flange_thickness\\n\\nwith BuildPart() as part:\\n    with Locations((0, flange_width / 2, total_height / 2)):\\n        Box(length, flange_width, flange_thickness)\\n    with Locations((0, web_thickness / 2, (total_height + foot_height) / 2)):\\n        Box(length, web_thickness, total_height - flange_thickness + 1)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-6df79e25b927bab40d00\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, stem_length = 86, 30, 9, 39\\nstem_width = 6\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, thickness / 2)):\\n        Box(length, width, thickness)\\n    with Locations((0, stem_width / 2, thickness + stem_length / 2)):\\n        Box(length, stem_width, stem_length)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-d55ee8d340acfa695c6c\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, slot_length = 175, 64, 51, 26\\nslot_depth = 43\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, thickness / 2)):\\n        Box(length, width, thickness)\\n    with BuildSketch(Plane.XY.offset(-1)):\\n        with GridLocations(1, width - 2 * slot_length, 1, 2):\\n            SlotOverall(slot_length, thickness + 2, rotation=90)\\n    extrude(amount=slot_depth + 1, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-a51fd739e8f581b6ed25\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, height = 94, 42, 5, 23\\nrib_length = 10\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, thickness / 2)):\\n        Box(length, width, thickness)\\n    with Locations((0, 0, thickness + height / 2)):\\n        Box(rib_length, width, height)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-1382e9a8debabb2bd910\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, height, width = 210, 60, 7\\ntop_width, top_height = 52, 11\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, height / 2)):\\n        Box(length, width, height)\\n    with Locations((0, top_width / 2, height - (top_height - 1) / 2)):\\n        Box(length, top_width, top_height)\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-1fa4203a2085d06e4dd9\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, web_thickness, web_height, cap_thickness = 67, 9, 33, 7\\noverhang = 13\\n\\nwith BuildPart() as part:\\n    with Locations((0, web_thickness / 2, web_height / 2)):\\n        Box(length, web_thickness, web_height)\\n    with Locations((0, web_thickness + cap_thickness / 2, web_height + cap_thickness / 2)):\\n        Box(length, web_thickness + 2 * overhang, cap_thickness)\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-a728fa58e4dcf6bfab14\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, bore_diameter = 55, 22, 7, 8\\nend_diameter, opposite_bore_diameter = 11, 12\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        with Polygon((-length / 2, width / 2), (length / 2, width / 2), (length / 2, -width / 2), (-length / 2, -width / 2), align=None):\\n            fillet(part.edges().filter_by(Axis.Z), end_diameter / 2)\\n    extrude(amount=thickness)\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(bore_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(opposite_bore_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\n    result = part.part\\n```\"}\n{\"id\": \"eye_link-599f49c33753525928cc\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, hole_diameter_1 = 102, 30, 9, 16\\nhole_diameter_2 = 10\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        SlotOverall(length, width)\\n    extrude(amount=thickness)\\n    with Locations((0, width / 2, thickness / 2)):\\n        Cylinder(hole_diameter_1 / 2, thickness + 2, mode=Mode.SUBTRACT)\\n    with Locations((length, width / 2, thickness / 2)):\\n        Cylinder(hole_diameter_2 / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-caf0848f7e20218c63c0\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, pitch, thickness, bore_diameter = 18, 41, 4, 7\\n\\nwith BuildPart() as part:\\n    with GridLocations(pitch, 1, 2, 1):\\n        Cylinder(diameter / 2, thickness)\\n    with GridLocations(pitch, 1, 2, 1):\\n        Cylinder(bore_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-209b6afdef2c613add08\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, length, bore_left = 26, 12, 14\\nbore_right = 18\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        with PolarLocations(diameter / 2, 2):\\n            Circle(diameter / 2)\\n    extrude(amount=length)\\n    with Locations((0, 0, length / 2)):\\n        Cylinder(bore_left / 2, length + 2, mode=Mode.SUBTRACT)\\n    with Locations((0, 0, length / 2)):\\n        Cylinder(bore_right / 2, length + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-2503cf6605b832042347\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, slot_diameter = 64, 25, 6, 25\\nhole_diameter_negx, hole_diameter_positivex = 12, 6\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, thickness / 2)):\\n        Box(length, width, thickness)\\n    with BuildSketch(Plane.XY.offset(-1)):\\n        SlotOverall(slot_diameter, thickness, rotation=90)\\n    extrude(amount=thickness + 2, mode=Mode.SUBTRACT)\\n    with Locations((0, 0, thickness / 2)), GridLocations(length - slot_diameter + 1, width, 2, 1):\\n        Cylinder(hole_diameter_negx / 2, thickness + 2, mode=Mode.SUBTRACT)\\n        Cylinder(hole_diameter_positivex / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-76e9137d129717b0ccbe\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, hole_diameter_1 = 70, 32, 11, 9\\nhole_diameter_2 = 20\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        SlotOverall(length, width)\\n    extrude(amount=thickness)\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(hole_diameter_1 / 2, thickness + 2, mode=Mode.SUBTRACT)\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(hole_diameter_2 / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"toroidal_seal-febc7d4095e21b5f6c3b\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, cord_diameter = 52, 4\\n\\nresult = Pos(0, 0, diameter / 2) * Cylinder(diameter / 2, diameter, mode=Mode.SUBTRACT)\\nresult -= Pos(0, 0, diameter / 2) * Cylinder(cord_diameter / 2, diameter + 2, mode=Mode.SUBTRACT)\\n```\"}\n{\"id\": \"toroidal_seal-dc6ef49090d16fdc00b7\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, tube_diameter = 27, 3\\n\\nresult = Pos(0, 0, diameter / 2) * Cylinder(diameter / 2, diameter, mode=Mode.SUBTRACT)\\nresult -= Pos(0, 0, diameter / 2) * Cylinder(tube_diameter / 2, diameter + 2, mode=Mode.SUBTRACT)\\n```\"}\n{\"id\": \"toroidal_seal-2f8dde5ccb0c2a649812\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, path_diameter = 5, 80\\n\\nresult = Pos(0, 0, diameter / 2) * Cylinder(diameter / 2, diameter, mode=Mode.SUBTRACT)\\nresult = result.sweep_path(Circle(path_diameter / 2), align=Align.CENTER)\\n```\"}\n{\"id\": \"toroidal_seal-4a728b4d03c6fc512e9c\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, bore_diameter = 64, 48\\n\\nresult = Pos(0, 0, diameter / 2) * Cylinder(diameter / 2, diameter)\\nresult -= Pos(0, 0, bore_diameter / 2) * Cylinder(bore_diameter / 2, bore_diameter + 2)\\n```\"}\n{\"id\": \"toroidal_seal-0d9a084028fd1b70d4f5\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, height = 6, 3\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XZ):\\n        Circle(diameter / 2)\\n    extrude(amount=height)\\nresult = part.part\\n```\"}\n{\"id\": \"toroidal_seal-a65f2ebb1c1b2417bff4\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, thickness, pitch_diameter = 55, 10, 55\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(pitch_diameter / 2, thickness)\\n    with Locations((0, 0, thickness / 2)):\\n        Cylinder(diameter / 2, thickness, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-1f71c75d3256ea1aca4f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, height, thickness, hole_diameter = 40, 32, 14, 16\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        Rectangle(length, height)\\n        Circle(length / 2, mode=Mode.SUBTRACT)\\n    extrude(amount=thickness)\\n    with Locations((0, thickness / 2, height / 2)):\\n        Cylinder(hole_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-d878e23ecaf7d4898152\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, hole_diameter = 54, 54, 18, 28\\neye_diameter, eye_height = 46, 27\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, thickness / 2)):\\n        Box(length, width, thickness)\\n    with Locations((0, width / 2, thickness + eye_height / 2)):\\n        Cylinder(eye_diameter / 2, eye_height)\\n    with Locations((0, width / 2, thickness / 2)):\\n        Cylinder(hole_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-dcb109741a3f764db6e2\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, thickness = 28, 9, 39, 6\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, thickness / 2)):\\n        Box(length, width, thickness)\\n    with Locations((0, width / 2, (height + thickness) / 2)):\\n        Cone(length / 2, length / 2, height - thickness, rotation=(90, 0, 0))\\n    with Locations((0, width / 2, thickness / 2)):\\n        Cylinder(thickness / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-3c1724673aa136e2e1f5\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, thickness, boss_diameter = 62, 26, 55, 62\\nboss_height, bore_diameter = 31, 32\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, thickness / 2)):\\n        Box(length, width, thickness)\\n    with Locations((0, 0, thickness + boss_height / 2)):\\n        Cylinder(boss_diameter / 2, boss_height)\\n    with Locations((0, 0, (thickness + boss_height) / 2)):\\n        Cylinder(bore_diameter / 2, thickness + boss_height + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-74c3bc371c851325d890\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, height, thickness, hole_diameter = 18, 39, 12, 11\\narc_radius = 57\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XZ):\\n        Polygon((-length, 0), (length, 0), (height, thickness), (arc_radius, height), align=None)\\n    extrude(amount=thickness)\\n    with Locations((0, thickness / 2, height / 2)):\\n        Cylinder(hole_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-d736ae6ee106c468ee7e\", \"reply\": \"```python\\nfrom build123d import *\\n\\nlength, width, height, bore_diameter = 48, 20, 36, 18\\n\\nwith BuildPart() as part:\\n    with Locations((0, width / 2, height / 2)):\\n        Box(length, width, height)\\n    with Locations((0, width / 2, height + 3)):\\n        Cone(width / 2, width / 2, 3, mode=Mode.ADD)\\n    with Locations((0, width / 2, (height + 3) / 2)):\\n        Cylinder(bore_diameter / 2, height + 3 + 2, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-5f3fff59e8d861f62b91\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter_bottom, diameter_top, height, wall = 50, 84, 42, 3\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Cone(diameter_bottom / 2, diameter_top / 2, height)\\n    with Locations((0, 0, height / 2)):\\n        Cone((diameter_bottom - 2 * wall) / 2, (diameter_top - 2 * wall) / 2, height, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-f6fd7eec0f4f1ac1677c\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, bore_diameter, height, wall = 92, 82, 56, (92 - 82) / 2\\ntop_diameter, top_bore_diameter, top_wall = 48, 38, (48 - 38) / 2\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Cone(diameter / 2, top_diameter / 2, height)\\n    with Locations((0, 0, height / 2)):\\n        Cone(bore_diameter / 2, top_bore_diameter / 2, height, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-dc18813949185aa9a952\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter_1, height_1, diameter_2 = 18, 63, 31\\n\\nwith BuildPart() as part:\\n    with BuildSketch(Plane.XY):\\n        Polygon((diameter_1, 0), (diameter_2, height_1), (diameter_1, height_1), (diameter_1, 0), align=None)\\n    extrude(amount=360, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-e3b029989b7b20edab4f\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter, height, bore_diameter = 55, 35, 49\\ntip_diameter, bore_tip_diameter = 38, 32\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Cone(diameter / 2, tip_diameter / 2, height)\\n    with Locations((0, 0, height / 2)):\\n        Cone(bore_diameter / 2, bore_tip_diameter / 2, height, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-45446a1c52d3c96ccee7\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter_1, diameter_2, length, wall = 50, 88, 80, 4\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, length / 2)):\\n        Cone(diameter_1 / 2, diameter_2 / 2, length)\\n    with Locations((0, 0, length / 2)):\\n        Cone((diameter_1 - 2 * wall) / 2, (diameter_2 - 2 * wall) / 2, length, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-0564e13a57840cca26df\", \"reply\": \"```python\\nfrom build123d import *\\n\\ndiameter_1, diameter_2, height, wall = 80, 42, 49, 4\\n\\nwith BuildPart() as part:\\n    with Locations((0, 0, height / 2)):\\n        Cone(diameter_1 / 2, diameter_2 / 2, height)\\n    with Locations((0, 0, height / 2)):\\n        Cone((diameter_1 - wall) / 2, (diameter_2 - wall) / 2, height, mode=Mode.SUBTRACT)\\nresult = part.part\\n```\"}\n",
+    "grades": {
+      "results": [
+        {
+          "id": "v_support-2c326200154b131d949c",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.17994671689528963,
+          "iou": 0.6967968939577771,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.4304140810990126,
+          "boundary_max_mm": 14.0
+        },
+        {
+          "id": "v_support-0eb329294f82e89e568e",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.32459937305876135,
+          "iou": 0.797979797979798,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.6779607158822231,
+          "boundary_max_mm": 18.0
+        },
+        {
+          "id": "v_support-4de0ea20f9c24e2e74f8",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.21872075159567855,
+          "iou": 0.7597997344679199,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.4797771958265786,
+          "boundary_max_mm": 14.45
+        },
+        {
+          "id": "v_support-064431b86442f812699a",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-5531f6aa1501d753ac9f",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-b52d61b043e0b42893e2",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.21323303996664955,
+          "iou": 0.7195389449127992,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.49391127812753116,
+          "boundary_max_mm": 19.761137309646443
+        },
+        {
+          "id": "tee_rail-77b1018563cfd52b4b6f",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0006907503275150212,
+          "iou": 0.0979498861047836,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.011753464875158695,
+          "boundary_max_mm": 25.75
+        },
+        {
+          "id": "tee_rail-6df79e25b927bab40d00",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.005708315700380872,
+          "iou": 0.12000000000000002,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.07928216250528987,
+          "boundary_max_mm": 24.0
+        },
+        {
+          "id": "tee_rail-d55ee8d340acfa695c6c",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-a51fd739e8f581b6ed25",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0032718125008349926,
+          "iou": 0.1383526383526384,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.039413927335640135,
+          "boundary_max_mm": 23.0
+        },
+        {
+          "id": "tee_rail-1382e9a8debabb2bd910",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.020175526412037854,
+          "iou": 0.4405814181889609,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.07632159679275133,
+          "boundary_max_mm": 22.501388846024593
+        },
+        {
+          "id": "tee_rail-1fa4203a2085d06e4dd9",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.07686322867020363,
+          "iou": 0.34491315136476425,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.3714134430946291,
+          "boundary_max_mm": 8.0
+        },
+        {
+          "id": "eye_link-a728fa58e4dcf6bfab14",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-599f49c33753525928cc",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.33570979483417895,
+          "iou": 0.8674044319368897,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.645046651968618,
+          "boundary_max_mm": 8.0
+        },
+        {
+          "id": "eye_link-caf0848f7e20218c63c0",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "invalid_solid",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-209b6afdef2c613add08",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "invalid_solid",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-2503cf6605b832042347",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "invalid_solid",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-76e9137d129717b0ccbe",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.23725316620649822,
+          "iou": 0.6609398945369558,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.5982721680834889,
+          "boundary_max_mm": 7.806828780053869
+        },
+        {
+          "id": "toroidal_seal-febc7d4095e21b5f6c3b",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 2.332061889746002e-06,
+          "iou": 0.01726149809664723,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.00022516990092524359,
+          "boundary_max_mm": 32.058772731852805
+        },
+        {
+          "id": "toroidal_seal-dc6ef49090d16fdc00b7",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": 0.0,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 2.046999099320396e-05,
+          "boundary_max_mm": 17.591883092036785
+        },
+        {
+          "id": "toroidal_seal-2f8dde5ccb0c2a649812",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-4a728b4d03c6fc512e9c",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.00011252266619829121,
+          "iou": 0.07544133301930889,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.0024858757062146894,
+          "boundary_max_mm": 35.68693651093192
+        },
+        {
+          "id": "toroidal_seal-0d9a084028fd1b70d4f5",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": 0.0,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.0,
+          "boundary_max_mm": 21.5
+        },
+        {
+          "id": "toroidal_seal-a65f2ebb1c1b2417bff4",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "invalid_solid",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-1f71c75d3256ea1aca4f",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "invalid_solid",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-d878e23ecaf7d4898152",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0009980836710790659,
+          "iou": 0.16261036079856334,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.010229808094408172,
+          "boundary_max_mm": 19.20735536194403
+        },
+        {
+          "id": "arched_lug-dcb109741a3f764db6e2",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-3c1724673aa136e2e1f5",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.08042253741443747,
+          "iou": 0.40279793707521067,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.33276625826504225,
+          "boundary_max_mm": 24.083189157584375
+        },
+        {
+          "id": "arched_lug-74c3bc371c851325d890",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0018347055051401227,
+          "iou": 0.3168914140863344,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.009649496239534554,
+          "boundary_max_mm": 27.315159332172787
+        },
+        {
+          "id": "arched_lug-d736ae6ee106c468ee7e",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-5f3fff59e8d861f62b91",
+          "family": "conical_shell",
+          "passed": true,
+          "score": 0.9999999999999991,
+          "iou": 0.9999999999999989,
+          "error_class": "ok",
+          "boundary_agreement": 1.0,
+          "boundary_max_mm": 1.5043550660991037e-13
+        },
+        {
+          "id": "conical_shell-f6fd7eec0f4f1ac1677c",
+          "family": "conical_shell",
+          "passed": true,
+          "score": 0.9999999999999998,
+          "iou": 0.9999999999999998,
+          "error_class": "ok",
+          "boundary_agreement": 1.0,
+          "boundary_max_mm": 1.6346344111649587e-13
+        },
+        {
+          "id": "conical_shell-dc18813949185aa9a952",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-e3b029989b7b20edab4f",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": 0.0,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.0,
+          "boundary_max_mm": 27.5
+        },
+        {
+          "id": "conical_shell-45446a1c52d3c96ccee7",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": 0.0,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.19182008467722753,
+          "boundary_max_mm": 4.000000000000004
+        },
+        {
+          "id": "conical_shell-0564e13a57840cca26df",
+          "family": "conical_shell",
+          "passed": true,
+          "score": 0.9999999999999993,
+          "iou": 0.9999999999999992,
+          "error_class": "ok",
+          "boundary_agreement": 1.0,
+          "boundary_max_mm": 1.4210854715202004e-13
+        }
+      ],
+      "summary": {
+        "overall": {
+          "count": 36,
+          "pass_rate": 0.08333333333333333,
+          "mean_score": 0.13054285159685478,
+          "error_class_counts": {
+            "exception": 8,
+            "invalid_solid": 5,
+            "ok": 3,
+            "wrong_shape": 20
+          }
+        },
+        "by_family": {
+          "arched_lug": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.013875887765109444,
+            "error_class_counts": {
+              "exception": 2,
+              "invalid_solid": 1,
+              "wrong_shape": 3
+            }
+          },
+          "conical_shell": {
+            "count": 6,
+            "pass_rate": 0.5,
+            "mean_score": 0.4999999999999997,
+            "error_class_counts": {
+              "exception": 1,
+              "ok": 3,
+              "wrong_shape": 2
+            }
+          },
+          "eye_link": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.09549382684011287,
+            "error_class_counts": {
+              "exception": 1,
+              "invalid_solid": 3,
+              "wrong_shape": 2
+            }
+          },
+          "tee_rail": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.017784938935162063,
+            "error_class_counts": {
+              "exception": 1,
+              "wrong_shape": 5
+            }
+          },
+          "toroidal_seal": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 1.9142454681339536e-05,
+            "error_class_counts": {
+              "exception": 1,
+              "invalid_solid": 1,
+              "wrong_shape": 4
+            }
+          },
+          "v_support": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.15608331358606317,
+            "error_class_counts": {
+              "exception": 2,
+              "wrong_shape": 4
+            }
+          }
+        }
+      }
+    },
+    "vllm_log": "(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347] \n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347]        \u2588     \u2588     \u2588\u2584   \u2584\u2588\n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347]  \u2584\u2584 \u2584\u2588 \u2588     \u2588     \u2588 \u2580\u2584\u2580 \u2588  version 0.32.0\n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   mistralai/Ministral-3-8B-Instruct-2512-BF16\n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347]    \u2580\u2580  \u2580\u2580\u2580\u2580\u2580 \u2580\u2580\u2580\u2580\u2580 \u2580     \u2580\n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:347] \n(APIServer pid=213) INFO 12-11 21:20:18 [api_utils.py:286] non-default args: {'model_tag': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'lora_modules': [LoRAModulePath(name='cad-adapter-a95e92ff5d98843a', path='/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--sybeeria--halo-cad-ministral3-8b-lora/snapshots/1f0f0c54ced318eb021be5c35f878bbd27689a1f', base_model_name='cad-model-a95e92ff5d98843a', is_3d_lora_weight=False)], 'chat_template': '/tmp/halo-cad-eval-lvson3a9/output/chat_template.jinja', 'host': '127.0.0.1', 'port': 36079, 'model': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'tokenizer': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'tokenizer_mode': 'hf', 'dtype': 'bfloat16', 'seed': 1, 'revision': 'fb3313d27dd71163eb24636a1845883489b542f2', 'tokenizer_revision': 'fb3313d27dd71163eb24636a1845883489b542f2', 'max_model_len': 4096, 'served_model_name': ['cad-model-a95e92ff5d98843a'], 'config_format': 'hf', 'generation_config': 'vllm', 'load_format': 'hf', 'gpu_memory_utilization': 0.8, 'enable_lora': True, 'max_lora_rank': 64, 'max_num_seqs': 16}\n(APIServer pid=213) INFO 12-11 21:20:31 [model.py:733] Resolved architecture: Mistral3ForConditionalGeneration\n(APIServer pid=213) INFO 12-11 21:20:31 [model.py:2152] Using max model len 4096\n\nFetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]\nFetching 13 files:  38%|\u2588\u2588\u2588\u258a      | 5/13 [00:00<00:00, 37.87it/s]\nFetching 13 files:  69%|\u2588\u2588\u2588\u2588\u2588\u2588\u2589   | 9/13 [00:00<00:00, 24.78it/s]\nFetching 13 files:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 12/13 [00:00<00:00, 11.50it/s]\nFetching 13 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13/13 [00:01<00:00, 12.55it/s]\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(APIServer pid=213) INFO 12-11 21:20:34 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.\n(APIServer pid=213) INFO 12-11 21:20:34 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(APIServer pid=213) INFO 12-11 21:20:45 [base.py:280] Multi-modal warmup completed in 5.623s\n(EngineCore pid=278) INFO 12-11 21:20:48 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='mistralai/Ministral-3-8B-Instruct-2512-BF16', speculative_config=None, tokenizer='mistralai/Ministral-3-8B-Instruct-2512-BF16', skip_tokenizer_init=False, tokenizer_mode=hf, revision=fb3313d27dd71163eb24636a1845883489b542f2, tokenizer_revision=fb3313d27dd71163eb24636a1845883489b542f2, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=hf, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1, served_model_name=cad-model-a95e92ff5d98843a, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)\n(EngineCore pid=278) INFO 12-11 21:20:49 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/lib/python3.12/dist-packages/nvidia/nccl/lib/libnccl.so.2\n(EngineCore pid=278) INFO 12-11 21:20:51 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_c85edfb914f54c9eaaef4106ab6bebf3 backend=nccl\n(EngineCore pid=278) INFO 12-11 21:20:51 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n(EngineCore pid=278) INFO 12-11 21:20:51 [gpu_worker.py:518] Using V2 Model Runner\n(EngineCore pid=278) INFO 12-11 21:20:52 [model_runner.py:392] Loading model from scratch...\n(EngineCore pid=278) INFO 12-11 21:20:52 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention\n(EngineCore pid=278) INFO 12-11 21:20:52 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.\n(EngineCore pid=278) INFO 12-11 21:20:54 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].\n(EngineCore pid=278) INFO 12-11 21:20:54 [flash_attn.py:1117] Using FlashAttention version 3\n(EngineCore pid=278) INFO 12-11 21:20:55 [base_loader.py:82] Initializing model took 2.479796 seconds\n(EngineCore pid=278) INFO 12-11 21:20:55 [weight_utils.py:1108] Filesystem type for checkpoints: 9P. Checkpoint size: 16.61 GiB. Available RAM: 1017.20 GiB.\n(EngineCore pid=278) INFO 12-11 21:20:55 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:03<00:09,  3.28s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:06<00:06,  3.12s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:09<00:03,  3.07s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:11<00:00,  2.64s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:11<00:00,  2.82s/it]\n\n(EngineCore pid=278) INFO 12-11 21:21:06 [default_loader.py:501] Loading weights took 11.33 seconds\n(EngineCore pid=278) INFO 12-11 21:21:07 [punica_selector.py:20] Using PunicaWrapperGPU.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.0.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.0.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.0.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.0.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.1.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.1.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.1.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.1.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.2.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.2.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.2.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.2.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.3.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.3.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.3.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.3.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.4.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.4.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.4.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.4.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.5.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.5.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.5.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.5.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.6.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.6.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.6.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.6.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.7.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.7.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.7.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.7.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.8.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.8.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.8.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.8.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.9.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.9.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.9.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.9.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.10.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.10.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.10.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.10.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.11.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.11.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.11.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.11.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.12.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.12.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.12.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.12.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.13.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.13.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.13.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.13.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.14.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.14.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.14.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.14.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.15.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.15.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.15.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.15.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.16.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.16.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.16.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.16.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.17.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.17.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.17.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.17.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.18.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.18.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.18.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.18.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.19.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.19.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.19.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.19.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.20.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.20.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.20.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.20.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.21.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.21.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.21.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.21.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.22.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.22.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.22.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.22.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.23.attention.qkv_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.23.attention.o_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.23.feed_forward.gate_up_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; vision_tower.transformer.layers.23.feed_forward.down_proj will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; multi_modal_projector.linear_1 will be ignored.\n(EngineCore pid=278) WARNING 12-11 21:21:07 [model_manager.py:496] Regarding Mistral3ForConditionalGeneration, no matching PunicaWrapper is found; multi_modal_projector.linear_2 will be ignored.\n(EngineCore pid=278) INFO 12-11 21:21:08 [model_runner.py:424] Model loading took 17.08 GiB memory and 15.999284 seconds\n(EngineCore pid=278) INFO 12-11 21:21:08 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.\n(EngineCore pid=278) WARNING 12-11 21:21:08 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.\n(EngineCore pid=278) INFO 12-11 21:21:08 [utils.py:347] Using LBNHC KV cache layout.\n\nFetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]\nFetching 13 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13/13 [00:00<00:00, 1914.06it/s]\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(EngineCore pid=278) INFO 12-11 21:21:13 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 8192 tokens, and profiled with 2 image items of the maximum feature size.\n(EngineCore pid=278) INFO 12-11 21:21:16 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=278) INFO 12-11 21:21:28 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/7bd065561b/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=278) INFO 12-11 21:21:28 [backends.py:1166] [backbone] Dynamo bytecode transform time: 11.60 s\n(EngineCore pid=278) INFO 12-11 21:21:37 [backends.py:398] [backbone] Compiling a graph for compile range (1, 8192) takes 9.24 s\n(EngineCore pid=278) INFO 12-11 21:21:44 [backends.py:927] collected artifacts: 35 entries, 4 artifacts, 6642690 bytes total\n(EngineCore pid=278) INFO 12-11 21:21:44 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/cd7b546e2af904302cee0d48abf8a9016737243d861b4ca0e0e2c3f426fb7f19/rank_0_0/model\n(EngineCore pid=278) INFO 12-11 21:21:44 [monitor.py:62] [backbone] torch.compile took 27.89 s in total\n(EngineCore pid=278) WARNING 12-11 21:21:44 [utils.py:276] Using default LoRA kernel configs\n(EngineCore pid=278) INFO 12-11 21:21:46 [monitor.py:91] [backbone] Initial profiling/warmup run took 1.72 s\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/14 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):   7%|\u258b         | 1/14 [00:00<00:03,  4.08it/s]\nCapturing CUDA graphs (PIECEWISE):  14%|\u2588\u258d        | 2/14 [00:01<00:09,  1.23it/s]\nCapturing CUDA graphs (PIECEWISE):  21%|\u2588\u2588\u258f       | 3/14 [00:01<00:05,  1.94it/s]\nCapturing CUDA graphs (PIECEWISE):  29%|\u2588\u2588\u258a       | 4/14 [00:04<00:12,  1.26s/it]\nCapturing CUDA graphs (PIECEWISE):  36%|\u2588\u2588\u2588\u258c      | 5/14 [00:04<00:08,  1.12it/s]\nCapturing CUDA graphs (PIECEWISE):  43%|\u2588\u2588\u2588\u2588\u258e     | 6/14 [00:04<00:05,  1.55it/s]\nCapturing CUDA graphs (PIECEWISE):  50%|\u2588\u2588\u2588\u2588\u2588     | 7/14 [00:04<00:03,  2.13it/s]\nCapturing CUDA graphs (PIECEWISE):  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 8/14 [00:04<00:02,  2.69it/s]\nCapturing CUDA graphs (PIECEWISE):  64%|\u2588\u2588\u2588\u2588\u2588\u2588\u258d   | 9/14 [00:04<00:01,  3.28it/s]\nCapturing CUDA graphs (PIECEWISE):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 10/14 [00:05<00:01,  3.80it/s]\nCapturing CUDA graphs (PIECEWISE):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 12/14 [00:05<00:00,  5.61it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:07<00:00,  1.99it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:07<00:00,  1.96it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 14.35it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 14.33it/s]\n(EngineCore pid=278) INFO 12-11 21:21:57 [model_runner.py:1127] Graph capturing finished in 9 secs, took 0.13 GiB\n(EngineCore pid=278) INFO 12-11 21:21:58 [gpu_worker.py:759] Available KV cache memory: 93.39 GiB\n(EngineCore pid=278) INFO 12-11 21:21:58 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8000 is equivalent to --gpu-memory-utilization=0.7989 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8011. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.\n(EngineCore pid=278) INFO 12-11 21:21:58 [kv_cache_utils.py:2327] GPU KV cache size: 720,032 tokens, Maximum concurrency for 4,096 tokens per request: 175.79x\n(EngineCore pid=278) INFO 12-11 21:21:58 [kernel_warmup.py:176] JIT kernel warmup starting.\n(EngineCore pid=278) INFO 12-11 21:21:58 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=278) INFO 12-11 21:21:58 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n(EngineCore pid=278) INFO 12-11 21:21:58 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/d13b5811c68cd180a4a2a9760cc1939f0133222d1675e6ab7ac23c5a1af0b3f3/autotune_configs_dp0_rank0.json\n2026-12-11 21:21:58,566 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...\n(EngineCore pid=278) INFO 12-11 21:21:58 [kernel_warmup.py:367] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).\n2026-12-11 21:21:58,642 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/14 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):   7%|\u258b         | 1/14 [00:00<00:01,  9.27it/s]\nCapturing CUDA graphs (PIECEWISE):  14%|\u2588\u258d        | 2/14 [00:00<00:01,  6.03it/s]\nCapturing CUDA graphs (PIECEWISE):  29%|\u2588\u2588\u258a       | 4/14 [00:00<00:01,  8.45it/s]\nCapturing CUDA graphs (PIECEWISE):  43%|\u2588\u2588\u2588\u2588\u258e     | 6/14 [00:00<00:00,  9.36it/s]\nCapturing CUDA graphs (PIECEWISE):  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 8/14 [00:00<00:00,  8.69it/s]\nCapturing CUDA graphs (PIECEWISE):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 10/14 [00:01<00:00,  7.69it/s]\nCapturing CUDA graphs (PIECEWISE):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 12/14 [00:01<00:00,  9.14it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:01<00:00, 10.35it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14/14 [00:01<00:00,  9.15it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/10 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  20%|\u2588\u2588        | 2/10 [00:00<00:00, 14.06it/s]\nCapturing CUDA graphs (FULL):  40%|\u2588\u2588\u2588\u2588      | 4/10 [00:00<00:00, 15.13it/s]\nCapturing CUDA graphs (FULL):  60%|\u2588\u2588\u2588\u2588\u2588\u2588    | 6/10 [00:00<00:00, 16.23it/s]\nCapturing CUDA graphs (FULL):  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 8/10 [00:00<00:00, 16.25it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10/10 [00:00<00:00, 16.84it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 10/10 [00:00<00:00, 16.28it/s]\n(EngineCore pid=278) INFO 12-11 21:22:04 [model_runner.py:1127] Graph capturing finished in 3 secs, took 0.07 GiB\n(EngineCore pid=278) INFO 12-11 21:22:04 [gpu_worker.py:971] CUDA graph pool memory: 0.07 GiB (actual), 0.16 GiB (estimated), difference: 0.08 GiB (117.6%).\n(EngineCore pid=278) INFO 12-11 21:22:04 [gpu_worker.py:1034] Free memory on device (139.3/139.81 GiB) on startup. Desired GPU memory utilization is (0.8, 111.85 GiB). Actual usage is 17.41 GiB for consumed memory (weights + non-torch), 1.05 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=100040597095` (93.17 GiB) to fit into requested memory, or `--kv-cache-memory=129512896512` (120.62 GiB) to fully utilize gpu memory. Current kv cache memory in use is 93.39 GiB.\n(EngineCore pid=278) INFO 12-11 21:22:05 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=278) INFO 12-11 21:22:06 [core.py:395] init engine (profile, create kv cache, warmup model) took 57.85 s (compilation: 27.89 s)\n(EngineCore pid=278) INFO 12-11 21:22:06 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n(APIServer pid=213) INFO 12-11 21:22:06 [entry.py:136] Supported tasks: ['generate']\n(APIServer pid=213) INFO 12-11 21:22:06 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.\n(APIServer pid=213) INFO 12-11 21:22:06 [serving.py:226] Loaded new LoRA adapter: name 'cad-adapter-a95e92ff5d98843a', path '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--sybeeria--halo-cad-ministral3-8b-lora/snapshots/1f0f0c54ced318eb021be5c35f878bbd27689a1f'\n(APIServer pid=213) INFO 12-11 21:22:06 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.\n(APIServer pid=213) WARNING 12-11 21:22:06 [serving.py:262] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.\n(APIServer pid=213) INFO 12-11 21:22:06 [entry.py:140] Starting vLLM server on http://127.0.0.1:36079\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:186] Available routes are:\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /openapi.json, Methods: GET, HEAD\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /docs, Methods: GET, HEAD\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: GET, HEAD\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /redoc, Methods: GET, HEAD\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /load, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /version, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /kv_event_sources, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /health, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /metrics, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /tokenize, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /detokenize, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/models, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/systemone, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /ping, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /ping, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /invocations, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/chat/completions, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/chat/completions/batch, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/responses, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/responses/{response_id}, Methods: GET\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/responses/{response_id}/cancel, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/completions, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/messages, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/messages/count_tokens, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /generative_scoring, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /is_scaling_elastic_ep, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/messages/render, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/completions/render, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/responses/render, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=213) INFO 12-11 21:22:06 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [213]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:57099 - \"GET /v1/models HTTP/1.1\" 200 OK\n(APIServer pid=213) WARNING 12-11 21:22:08 [input_processor.py:289] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.\n(EngineCore pid=278) WARNING 12-11 21:22:08 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _lora_shrink_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=278) WARNING 12-11 21:22:08 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=278) WARNING 12-11 21:22:09 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=278) WARNING 12-11 21:22:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=278) WARNING 12-11 21:22:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\nINFO:     127.0.0.1:25643 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:19043 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:65459 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:19222 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:24938 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47231 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:53831 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:55425 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:36328 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45291 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:59187 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:31862 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:50719 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:38107 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39752 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45170 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:19030 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:64758 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:33498 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37170 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46403 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37059 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:30506 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37584 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:58792 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:29875 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:56046 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:16127 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60278 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:18724 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:51899 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:17196 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47366 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:45102 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:18796 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:16491 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=213) INFO 12-11 21:22:16 [launcher.py:254] [shutdown] API server: shutdown triggered\n(APIServer pid=213) INFO 12-11 21:22:16 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=213) INFO 12-11 21:22:16 [core_client.py:770] [shutdown] MPClient: start timeout=0s\n(APIServer pid=213) INFO 12-11 21:22:16 [core_client.py:772] [shutdown] MPClient: stopping engine manager\n(APIServer pid=213) INFO 12-11 21:22:16 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=213) WARNING 12-11 21:22:16 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=213) WARNING 12-11 21:22:16 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 278\n(APIServer pid=213) INFO 12-11 21:22:16 [core_client.py:774] [shutdown] MPClient: engine manager stopped\n(APIServer pid=213) INFO 12-11 21:22:16 [core_client.py:775] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=213) INFO 12-11 21:22:16 [core_client.py:777] [shutdown] MPClient: complete\n(APIServer pid=213) INFO 12-11 21:22:16 [launcher.py:279] [shutdown] API server: engine client stopped\n(APIServer pid=213) INFO 12-11 21:22:16 [launcher.py:282] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=213) INFO 12-11 21:22:16 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\n/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n"
+  }
+}

@@ -31,10 +31,10 @@ track: "ft-mistral"
 partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Text-to-CAD: Ministral 3 8B writes build123d code that builds the exact part"
+title: "From a sentence to an editable CAD part"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT of Ministral 3 8B with Halo on procedurally generated, geometrically graded text-to-build123d pairs, mixed with ToolACE tool calls, UltraChat and base-model self-distilled GSM8K answers to keep general skills. Pass@1 (exact solid within 0.01 mm) on 600 held-out items rises from 0.06% to 36.39% over 3 seeds (an independent retrain of the same recipe: 30.61%); a blind new part family stays at 0%. Data generator, sandboxed grader, eval, recipe and a Modal-hosted demo are in competition/."
+description: "Halo LoRA SFT turns Ministral 3 8B into a single-part build123d code generator. On 600 designs at three sampling seeds the public checkpoint passed 655/1,800 attempts and the base passed 1/1,800. A separate retrain passed 551/1,800. In a 51-design edit test, 21 originals were correct and 20/51 requests succeeded through a 2 mm edit and STEP re-import. The blind bearing-housing family scored zero."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -68,25 +68,42 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "pass@1 on eval_final_600 (generated build123d code builds the reference solid: IoU >= 0.9999, bbox within 0.01 mm, boundary within 0.02 mm)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  metric: "Pass@1 on eval_final_600. One valid solid after centre alignment, IoU >= 0.9999, bounding extents within 0.01 mm and sampled bidirectional boundary deviation <= 0.02 mm."
   unit: "%"
-  baseline: 0.06    # headline number WITHOUT your change (base commit, or the base model)
-  value: 36.39      # the same WITH it
+  baseline: 0.05555555555555555
+  value: 36.388888888888886
   repeats: 3        # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "eval seeds 1, 2, 3; vLLM 0.32.0 (halo:vllm-0.32.0-1.3.0), temperature 0.7, top_p 0.95, max_tokens 1536, one sample per item; pass@1 pooled over 1,800 attempts per model"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Public checkpoint rerun in halo:vllm-0.32.0-1.3.0 on one H200 per invocation, new cache, no Hub token. Seeds 1, 2, 3. Temperature 0.7, top_p 0.95, max_tokens 1536, one sample per design, 1,800 attempts per model. Training seed 42."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "eval_final_600 pass@1 %, 3 seeds pooled", baseline: 0.06, value: 36.39}
-    - {label: "final (held-out variants of trained families) pass@1 %", baseline: 0.11, value: 48.78}
-    - {label: "final_unseen (3 held-out families) pass@1 %", baseline: 0.0, value: 24.0}
-    - {label: "final_blind (blind family, after checkpoint choice) pass@1 %, B1 3 seeds, base 1 seed", baseline: 0.0, value: 0.0}
-    - {label: "eval_final_600 mean grade, 3 seeds", baseline: 0.0078, value: 0.4586}
-    - {label: "eval_final_600 pass@1 %, independent retrain of the same recipe, 3 seeds", baseline: 0.06, value: 30.61}
-    - {label: "eval_final_600 mean grade, independent retrain of the same recipe, 3 seeds", baseline: 0.0078, value: 0.4334}
+    - {label: "Public rerun, pass@1 %", baseline: 0.05555555555555555, value: 36.388888888888886}
+    - {label: "Public rerun, final variants, pass@1 %", baseline: 0.1111111111111111, value: 48.666666666666664}
+    - {label: "Public rerun, final_unseen families, pass@1 %", baseline: 0.0, value: 24.11111111111111}
+    - {label: "Public rerun, mean grade", baseline: 0.008368556081806295, value: 0.4580874757331591}
+    - {label: "Original evaluation, pass@1 %", baseline: 0.05555555555555555, value: 36.388888888888886}
+    - {label: "Original evaluation, final variants, pass@1 %", baseline: 0.1111111111111111, value: 48.77777777777778}
+    - {label: "Original evaluation, final_unseen families, pass@1 %", baseline: 0.0, value: 24.0}
+    - {label: "Original evaluation, mean grade", baseline: 0.00784986881210761, value: 0.4586364891705566}
+    - {label: "Independent retrain, pass@1 %", baseline: 0.05555555555555555, value: 30.61111111111111}
+    - {label: "Independent retrain, mean grade", baseline: 0.00784986881210761, value: 0.4333837526738449}
+    - {label: "Blind bearing housings, base one seed and B1 three seeds, pass@1 %", baseline: 0.0, value: 0.0}
+    - {label: "Edited solid after STEP re-import, 51 equally stratified designs, seed 1, %", baseline: 0.0, value: 39.21568627450981}
+    - {label: "Independent six-family assessment, 36 designs, seed 1, pass@1 %", baseline: 0.0, value: 8.333333333333334}
+    - {label: "Development, B1 vs composition challenger, seed 1, pass@1 %", baseline: 75.66666666666667, value: 76.66666666666667}
+    - {label: "Independent six-family assessment, base vs composition challenger, seed 1, pass@1 %", baseline: 0.0, value: 0.0}
+    - {label: "Edited solid after STEP re-import, base vs retrain, 51 designs, seed 1, %", baseline: 0.0, value: 33.333333333333336}
+    - {label: "General screen, arc_challenge with system message, original base vs B1, seed 1, %", baseline: 88.0, value: 92.0}
+    - {label: "General screen, gsm8k with system message, original base vs B1, seed 1, %", baseline: 91.0, value: 96.0}
+    - {label: "General screen, tool_calling with system message, original base vs B1, seed 1, %", baseline: 92.5, value: 90.0}
+    - {label: "General screen, ifeval with system message, original base vs B1, seed 1, %", baseline: 57.5, value: 62.5}
+    - {label: "General screen, arc_challenge with system message, replay base vs B1, seed 1, %", baseline: 88.0, value: 92.0}
+    - {label: "General screen, gsm8k with system message, replay base vs B1, seed 1, %", baseline: 89.0, value: 96.0}
+    - {label: "General screen, tool_calling with system message, replay base vs B1, seed 1, %", baseline: 92.5, value: 90.0}
+    - {label: "General screen, ifeval with system message, replay base vs B1, seed 1, %", baseline: 57.5, value: 62.5}
   # points_format: - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -128,7 +145,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every GPU job (LoRA training on H200 in the stock Halo image, base-model GSM8K self-distillation, all CAD and general evaluations, data rendering) and the public demo (scale-to-zero A100 endpoint plus a Gradio UI on Modal); about 8.6 GPU-hours and $48 through Dec 9"          # which partner platforms you used, and for what
+  used: "Modal ran Halo SFT, GSM8K self-distillation and model evaluations on H200s. CPU workers rendered data and validated geometry. The demo uses an A100 40 GB and separate CPU services for Gradio and isolated CAD builds. Project app charges as of 2026-12-11 21:25 UTC were $61.84 gross before credits, about 11.30 estimated GPU-hours, excluding shared volume storage."
   url: "https://sybeeria--halo-cad-demo-ui.us-east.modal.run/"           # where to look at what you built, for example a demo
   video: "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
 
@@ -163,16 +180,17 @@ writeup: "https://huggingface.co/spaces/sybeeria/halo-cad"         # address of 
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: [competition/results/shipped, competition/results/base, competition/results/retrain, competition/results/checkpoint-choice]       # paths with logs, traces or profiles
+artifacts: [competition/results/base, competition/results/shipped, competition/results/retrain, competition/results/checkpoint-choice, competition/results/release, competition/results/challenger, competition/results/editability.json, competition/results/live-check.json]
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
   - {name: "Codex", model: "gpt-6.2-sol"}
   - {name: "Codex", model: "gpt-6.2-astra"}
+  - {name: "Codex", model: "gpt-6.3-astra"}
   - {name: "Claude Code", model: "claude-fable-5-2"}
   - {name: "Antigravity", model: "gemini-4-neon"}
 # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The shipped adapter is checkpoint-1267, the epoch-1 save of the 2-epoch v3b recipe (the recipe ends at step 2,534; take checkpoint-1267). It was chosen by a rule written before training (1 epoch unless 2 wins clearly on dev; dev 227 vs 232, sign test p = 0.18), but final, final_unseen and fresh scores were also visible when choosing; only final_blind was evaluated after the choice. An independent retrain of the same recipe and seed scored 30.61% instead of 36.39% (GPU training is not bitwise deterministic and outcomes flip per feature variant); see result.points and the writeup. In eval_command, MODEL is mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2 for the baseline and sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f for ours (the finetune.checkpoint URL is accepted too); SEED is 1, 2 and 3. Fresh items: python -m competition.cad.generate --split fresh --seed <new> --n 200 --out fresh.jsonl --dedupe-against <train.jsonl>. The 1,000 GSM8K rows are answers the base model wrote to GSM8K-train questions, kept only when the final number matched; competition/sft/distill.py generates them (modal run competition/venue/cad_app.py --mode distill --seed 42 --out distill.json), the archived receipt is v3/distill.json in sybeeria/halo-cad-sft@745840dda49620cd04cd4667ba0d75ae2f46b3c7, and competition/sft/render.py builds train_messages.jsonl from it."     # free form: anything else the judges should know
-limitations: "Exact-geometry pass@1 on a blind new part family (bearing_housing, 200 items) is 0% on every seed: the model gets the foot and holes right but the bore axis and housing width wrong. One held-out family (gusset) and four of eleven held-out variants stay at 0%. Spec text is templated per family, so the model is fit to this phrasing style; hand-written specs were not benchmarked. The general screen is small (40 BFCL simple, 100 GSM8K, 50 ARC, 40 IFEval, one seed)."     # free form: where it does not help, what it costs, what you did not test
+notes: "Use checkpoint-1267 (B1), epoch 1 of the two-epoch v3b cosine schedule ending at step 2,534. B2 won 7 and lost 2 paired dev cases against B1, p=0.1796875. The composition experiment scored 230/300 against 227/300 for B1, below the frozen promotion criteria. Selection preceded the independent assessment. Base, B1 and challenger passed 0, 3 and 0 of 36 there. The public 600-design rerun is primary. Original scores and fresh scores were visible in the original checkpoint decision. A pilot family-level summary informed data design. For eval_command use MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2 or MODEL=sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f with SEED=1, 2, 3. To draw fresh IDs use python -m competition.cad.generate --split fresh --seed <new> --n 200 --out fresh.jsonl --dedupe-against <train.jsonl>. The GSM8K responses are base-generated answers to train questions filtered by final number. competition/venue/CAD.md gives the pinned distillation receipt, commands and anonymous launch checks."
+limitations: "The original study and public rerun share prompts. Only two of six unseen variants accounted for the original unseen passes. B1 failed all 200 blind bearing housings on each seed. Missing bore rotations are common. The same recipe retrained at 30.61% and general screens use only 40-100 items per category at one seed. The separate six-family assessment is small. The edit test changes one literal in 51 designs at one seed. STEP preserves shape without Python parameters. The sampled checks do not certify fitness for fabrication."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

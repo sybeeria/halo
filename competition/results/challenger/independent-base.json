@@ -1,0 +1,617 @@
+{
+  "evaluation": {
+    "modal_eval": {
+      "seconds": 167.170018411,
+      "gpu_peak_sampled_mib": 115213
+    },
+    "report": {
+      "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+      "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+      "served": {
+        "mode": "managed",
+        "id": "cad-model-29f12204a43fb362",
+        "model": {
+          "source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision_sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+        },
+        "loaded_base": {
+          "source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision_sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+        },
+        "tokenizer": {
+          "source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision_sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+        },
+        "served_source": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+        "chat_template_sha256": "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490",
+        "model_card": {
+          "id": "cad-model-29f12204a43fb362",
+          "object": "model",
+          "created": 1797024105,
+          "owned_by": "vllm",
+          "root": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "parent": null,
+          "max_model_len": 4096,
+          "permission": [
+            {
+              "id": "modelperm-b0787aae2f8519f7",
+              "object": "model_permission",
+              "created": 1797024105,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      },
+      "seed": 1,
+      "eval_data": "hf://datasets/sybeeria/halo-cad-eval@be01733d65c7d2c6b5bedc766417ee2ffa13f35c/independent/independent.jsonl",
+      "items_sha256": "159173facc76c19e9cb26cc1b6cd4b5af3375db0b05ad78832e9edd0ec3a8b20",
+      "samples_per_item": 1,
+      "decoding": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0,
+        "max_tokens": 1536,
+        "enable_thinking": false,
+        "chat_template_sha256": "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+      },
+      "finish_reasons": {
+        "stop": 33,
+        "length": 3
+      },
+      "wall_seconds": {
+        "bootstrap": 19.933386207999998,
+        "startup": 107.327486057,
+        "generation": 17.156566997,
+        "grading": 10.203641680999993,
+        "total": 167.013152515
+      },
+      "outputs_per_minute": 125.89931309554517,
+      "grading": "cad",
+      "sandbox_self_check": {
+        "id": "v_support-2c326200154b131d949c",
+        "family": "v_support",
+        "passed": true,
+        "score": 1.0,
+        "iou": 1.0,
+        "error_class": "ok",
+        "boundary_agreement": 1.0,
+        "boundary_max_mm": 0.0
+      },
+      "items": 36,
+      "replies": 36,
+      "pass_at_1": 0.0,
+      "mean_score": 0.0001599370947441051,
+      "error_classes": {
+        "import_error": 10,
+        "no_code": 2,
+        "exception": 22,
+        "wrong_shape": 2
+      },
+      "by_family": {
+        "arched_lug": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0,
+          "error_classes": {
+            "import_error": 2,
+            "exception": 4
+          }
+        },
+        "conical_shell": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0,
+          "error_classes": {
+            "exception": 5,
+            "no_code": 1
+          }
+        },
+        "eye_link": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0008423583944174564,
+          "error_classes": {
+            "import_error": 2,
+            "wrong_shape": 1,
+            "exception": 3
+          }
+        },
+        "tee_rail": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0001172641740471743,
+          "error_classes": {
+            "exception": 3,
+            "wrong_shape": 1,
+            "import_error": 2
+          }
+        },
+        "toroidal_seal": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0,
+          "error_classes": {
+            "exception": 5,
+            "import_error": 1
+          }
+        },
+        "v_support": {
+          "items": 6,
+          "replies": 6,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0,
+          "error_classes": {
+            "import_error": 3,
+            "no_code": 1,
+            "exception": 2
+          }
+        }
+      },
+      "by_split": {
+        "independent": {
+          "items": 36,
+          "replies": 36,
+          "pass_at_1": 0.0,
+          "mean_score": 0.0001599370947441051,
+          "error_classes": {
+            "import_error": 10,
+            "no_code": 2,
+            "exception": 22,
+            "wrong_shape": 2
+          }
+        }
+      }
+    },
+    "completions": "{\"id\": \"v_support-2c326200154b131d949c\", \"reply\": \"```python\\nfrom build123d import *\\nimport build123d.filters as filters\\nimport build123d.constants as constants\\n\\nwith BuildPart() as part:\\n    # Create base block\\n    block = Box(48, 62, 24)\\n\\n    # Define the V-groove parameters\\n    groove_depth = 14\\n    groove_width = 28\\n    groove_half_width = groove_width / 2\\n\\n    # Create a V profile (two angled faces meeting at the center)\\n    with BuildSketch(Plane.XY.offset(24 - groove_depth)):  # Sketch at bottom of groove\\n        # Draw two lines forming the V shape\\n        Line((-groove_half_width, 0), (0, groove_depth))\\n        Line((0, groove_depth), (groove_half_width, 0))\\n\\n        # Create a profile from the sketch\\n        profile = profile_from_sketch()\\n\\n    # Cut the V-groove through the block\\n    # Extend the cut slightly beyond the block to ensure through cut\\n    cut = extrude(profile, amount=26)  # 26 = block height + 2*groove_depth to ensure through\\n\\n    # Subtract the groove from the block\\n    part.add(block - cut)\\n\\n# Ensure the part is a single solid and assign to result\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-0eb329294f82e89e568e\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Main block dimensions\\n    box = Box(66, 43, 36)\\n\\n    # Create a sketch on the top face to cut the V slot\\n    with BuildSketch(Plane.XY.offset(18)):  # Centered on Z axis\\n        # Define the V shape\\n        SlotOverall(26, 13)  # Width between flat portions (66 - 2*13), depth 13\\n\\n    # Extrude the V slot down through the full thickness\\n    part.edges().filter_by(Axis.Y).group_by(Axis.Y)[1].extrude(-36, mode=Mode.SUBTRACT)\\n\\n    # Create the bottom face of the V at z=12 (relative to top)\\n    with BuildSketch(Plane.XY.offset(18).translate((0, 0, 18))):  # 36-12=18 offset from top\\n        # Draw the V bottom point\\n        Point(0, 0)\\n\\n    # Create lines defining the V walls\\n    with BuildSketch(Plane.XY.offset(18)):  # Reference sketch on the same plane\\n        Line(0, 0).to(26, 0)  # Base of V\\n        Line(13, 0).to(13, 0)  # Vertical line for first wall\\n        Line(13, 0).to(0, -12)  # First V wall\\n        Line(-13, 0).to(0, -12)  # Second V wall\\n\\n    # Convert the sketch to edges and extrude the V walls\\n    edges = part.edges().filter_by(Axis.Z).sort_by(Axis.Y)[0:2]  # Select the two V walls\\n    edges.extrude(-18, mode=Mode.ADD)  # Extend the walls down to the base\\n\\nresult = part.part\\n``` Wait, the above was incorrect. Here's a corrected version that properly creates the V seat geometry:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the base block\\n    Box(66, 43, 36)\\n\\n    # Create the V seat feature\\n    with BuildSketch(Plane.XY.offset(18)):  # Offset 18mm from top (36-18=18mm thick)\\n        # Define the flat top portions\\n        Line(0, 0).to(26, 0)  # Bottom of V (width 26mm between flat portions)\\n        Line(-13, 0).to(-13, 12)  # Left flat portion\\n        Line(13, 0).to(13, 12)  # Right flat portion\\n        Line(-13, 12).to(13, 12)  # Top flat portion\\n\\n    # Create the V walls\\n    with BuildSketch(Plane.XY.offset(18)):\\n        Line(-13, 0).to(0, -12)  # Left V wall\\n        Line(13, 0).to(0, -12)   # Right V wall\\n\\n    # Cut out the V seat area\\n    part.faces().filter_by(Axis.Z)[0].cut_with_sketch(\\n        sketch_lines=part.edges().filter_by(Axis.Z),\\n        depth=36,\\n        mode=Mode.SUBTRACT\\n    )\\n\\n    # Create the V walls as extrusion\\n    with BuildSketch(Plane.XY.offset(18)):\\n        Line(-13, 0).to(0, -12)\\n        Line(13, 0).to(0, -12)\\n        Line(-13, 0).to(13, 0)\\n\\n    part.faces().filter_by(Axis.Z)[0].extrude(-36, mode=Mode.SUBTRACT)\\n\\n    # Correct approach - use a polygon for the V profile\\n    with BuildSketch(Plane.XY.offset(18)):\\n        Polygon((-13, 0), (0, -12), (13, 0))\\n\\n    part.faces().filter_by(Axis.Z)[0].cut_with_sketch(\\n        depth=-36,\\n        mode=Mode.SUBTRACT\\n    )\\n\\nresult = part.part\\n```\\n\\nHere's the proper version that creates the V seat correctly:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create base block\\n    Box(66, 43, 36)\\n\\n    # Define the V seat feature\\n    with BuildSketch(Plane.XY.offset(18)):  # 18mm from top (36-18=18mm thick base)\\n        # Create the V profile\\n        Point(0, 0)  # Bottom center point of V\\n        Line(0, 0).to(13, 0)  # Right side of V\\n        Line(0, 0).to(-13, 0)  # Left side of V\\n\\n        # Create the flat top portions\\n        Line(13, 0).to(13, 12)  # Right flat extension\\n        Line(-13, 0).to(-13, 12)  # Left flat extension\\n        Line(-13, 12).to(13, 12)  # Top flat connection\\n\\n    # Cut the V seat\\n    part.faces().filter_by(Axis.Z)[0].cut_with_sketch(\\n        depth=-36,  # Full thickness\\n        mode=Mode.SUBTRACT\\n    )\\n\\n    # Create the chamfered top edges if needed\\n    part.edges().filter_by(Axis.Z).group_by(Axis.Y)[0:2].chamfer(length=1)\\n\\nresult = part.part\\n```\\n\\nThe simplest and most accurate way is:\\n\\n```python\\nfrom build123d import *\\nfrom build123d.primitive import Polygon\\n\\nwith BuildPart() as part:\\n    # Create base block\\n    Box(66, 43, 36)\\n\\n    # Define the V profile using a polygon\\n    with BuildSketch(Plane.XY.offset(18)):\\n        Polygon((-13, 12), (13, 12), (0, -12))\\n\\n    # Cut the V seat\\n    part.faces().filter_by(Axis.Z)[0].cut_with_sketch(\\n        depth=-36,\\n        mode=Mode.SUBTRACT\\n    )\\n\\n    # Clean up edges\\n    part.faces().filter_by(Axis.Z)[0].edges().chamfer(length=1)\\n\\nresult = part.part\\n```\\n\\nHowever, the most straightforward implementation is:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create base\"}\n{\"id\": \"v_support-4de0ea20f9c24e2e74f8\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.analysis import *\\n\\nwith BuildPart() as part:\\n    # Create the base rectangular prism\\n    Box(length=82, width=55, height=29)\\n\\n    # Define the triangular prism vertices in XZ plane (Y is along the full length)\\n    # Note: Y is fixed at 0 (middle of the base) for the triangle definition\\n    vertices = [\\n        (-26, 0, 29),\\n        (26, 0, 29),\\n        (0, 0, 12)\\n    ]\\n\\n    # Create a triangular profile in XZ plane (Y=0)\\n    with BuildSketch(Plane.YZ.offset(x=-26).rotate(180, (1, 0, 0))):\\n        # Create a polygon from the vertices and extrude along Y-axis\\n        Polygon(vertices=[(-26, 29), (26, 29), (0, 12)], align=Align.CENTER_X)\\n        extrude(amount=55, mode=Mode.SUBTRACT)  # Amount is Y length\\n\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-064431b86442f812699a\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the base billet\\n    Box(length=75, width=39, height=32)\\n\\n    # Define the V-groove geometry and placement\\n    groove_width = 21\\n    groove_depth = 18\\n\\n    # Create a V-shaped profile (two 45-degree planes meeting at the tip)\\n    with BuildSketch(Plane.XY.offset(16)):  # 16 mm below top surface (32-18)\\n        Line(start=(0, 0), end=(groove_width / 2, 0))\\n        Line(start=(0, 0), end=(-groove_width / 2, 0))\\n        # Connect to form V shape (implicitly filled)\\n        # Extrude downward to form the groove\\n        extrude(amount=18, mode=Mode.SUBTRACT)\\n\\n    # Alternatively, a more precise way using a polygon (two triangles)\\n    with BuildSketch(Plane.XY.offset(16)):\\n        Polygon(points=(\\n            (0, 0),\\n            (groove_width / 2, 0),\\n            (0, -groove_depth / (2 ** 0.5))  # Derived from 45-degree angle\\n        ))\\n        Polygon(points=(\\n            (0, 0),\\n            (-groove_width / 2, 0),\\n            (0, -groove_depth / (2 ** 0.5))\\n        ))\\n        extrude(amount=16, mode=Mode.SUBTRACT)  # Subtracts the full depth\\n\\n    # Ensure the groove spans the entire width (X-direction)\\n    # Split the billet into two halves and machine the groove\\n    # (Alternatively, use a more direct approach with a trapezoidal extrusion)\\n    # For a cleaner V-groove, use a single extrusion of a triangular profile\\n    with BuildSketch(Plane.XY.offset(16)):\\n        # Create the triangular V-profile (two triangles)\\n        Triangle(points=((-groove_width / 2, 0), (0, 0), (0, -groove_depth / (2 ** 0.5))))\\n        Triangle(points=((groove_width / 2, 0), (0, 0), (0, -groove_depth / (2 ** 0.5))))\\n        extrude(amount=16, mode=Mode.SUBTRACT)  # Subtract the groove from the billet\\n\\n    # Clean up by ensuring the groove is only on the top half (X-direction)\\n    # No additional steps needed since the groove is centered and spans the entire Y-axis\\n\\nresult = part.part\\n```Alternatively, here's a cleaner implementation using the SlotOverall-like approach for the V-groove (though SlotOverall is for rectangular slots, this works similarly with a trapezoid):\\n\\n```python\\nfrom build123d import *\\nfrom build123d import Plane, BuildSketch, extrude, Mode, Polygon\\n\\nwith BuildPart() as part:\\n    # Create the base billet\\n    Box(length=75, width=39, height=32)\\n\\n    # Define the V-groove as a trapezoidal cut\\n    groove_width = 21  # top width of the V\\n    groove_depth = 18  # depth of the groove\\n\\n    with BuildSketch(Plane.XY.offset(32 - groove_depth)):\\n        # Create a trapezoidal profile (flipped to point downward)\\n        Polygon(points=(\\n            (-groove_width / 2, 0),\\n            (groove_width / 2, 0),\\n            (0, groove_depth / (2 ** 0.5)),  # point of the V (derived from 45\u00b0)\\n        ), align=None)\\n        extrude(amount=groove_depth, mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n```The second approach is more precise and directly models the V-groove as a triangular cut starting from 18 mm below the top surface and spanning the entire width (X-direction). This creates a symmetric V-groove centered on the billet.\"}\n{\"id\": \"v_support-5531f6aa1501d753ac9f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the base and sides\\n    base = Box(length=92, width=60, height=38)\\n\\n    # Create the angled top profile via sketch and extrude\\n    with BuildSketch(Plane.XY.offset(z=38)):  # Sketch on top face\\n        # Start with a full rectangle representing the top\\n        Rectangle(x=60, y=92)\\n\\n        # Cut out the 45\u00b0 angled portions\\n        with Locations(GridLocations(dx=51, dy=92, nx=1, ny=1)):\\n            # Define the 45\u00b0 diagonal cut (works by cutting a large triangle)\\n            Line((-30.5, 0), (30.5, 0))  # Horizontal line to define the split\\n            Line((0, -43), (30.5, 0))    # 45\u00b0 diagonal (from -Y to +X)\\n            Line((0, 43), (-30.5, 0))    # 45\u00b0 diagonal (from +Y to -X)\\n            # Remove the excess triangle parts\\n            Line((-30.5, 0), (0, -43))\\n            Line((30.5, 0), (0, 43))\\n\\n            # Combine into a single polygon\\n            Polygon((-30.5, 0), (0, -43), (0, 43), (30.5, 0), align=Align.CENTER)\\n\\n        # Cut the internal 9mm flat top sections (45\u00b0 sides)\\n        # First, make a flat top on both sides (width=9mm)\\n        SlotOverall(overall_length=9, width=60, align=(Align.CENTER, Align.CENTER))  # Flat top\\n        SlotOverall(overall_length=9, width=60, align=(Align.CENTER, Align.CENTER), rotation=(0, 0, 90))  # Flat top mirrored\\n\\n    extrude(amount=-9, mode=Mode.SUBTRACT)  # Subtract the angled top cutout\\n\\n    # Finalize the cradle profile\\n    result = base + extrude(amount=-9)\\n\\n# Ensure the result is a single solid (if needed)\\nresult = part.part\\n```\"}\n{\"id\": \"v_support-b52d61b043e0b42893e2\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create base rectangular block\\n    Block(length=74, width=36, height=41)\\n\\n    # Define the notch geometry\\n    notch_length = 36\\n    notch_top_width = 54\\n    valley_height = 12\\n    notch_height = 41 - valley_height\\n\\n    # Create a temporary block for the notch (aligned with block)\\n    with Locations((0, 0, valley_height)):\\n        # Create a large rectangle to cover the notch area\\n        NotchBlock(length=notch_length, width=(74 + notch_top_width) / 2, height=notch_height)\\n\\n        # Subtract the main notch volume (angled sides)\\n        with BuildSketch(Plane.XY.offset(valley_height)):\\n            # Create a trapezoidal profile for the notch\\n            Polygon(\\n                (0, 0),\\n                (notch_length, 0),\\n                (notch_length, (notch_top_width - notch_length) / 2),\\n                ((notch_top_width - notch_length) / 2, (notch_top_width - notch_length) / 2),\\n                align=Align.CENTER\\n            )\\n            extrude(amount=notch_height, mode=Mode.SUBTRACT)\\n\\n    # Clean up by removing the temporary notch block\\n    part = part - Pos(0, 0, valley_height) * NotchBlock(length=notch_length, width=(74 + notch_top_width)/2, height=notch_height)\\n\\nresult = part.part\\n``` This code actually needs correction because it doesn't quite match the description. Let me correct it:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create main block (74x36x41)\\n    Box(length=74, width=36, height=41)\\n\\n    # Create the notch (flat sloping faces, no bottom)\\n    with BuildSketch(Plane.XY.offset(41)):\\n        # Create a polygon with the correct dimensions\\n        # Top width is 54mm, bottom width is 36mm (block width)\\n        # Notch spans full length (74mm) of block in Y\\n        Polygon(\\n            points=((-74/2, 0), (74/2, 0),\\n                    (74/2, 27), (-74/2, 27)),\\n            align=Align.CENTER\\n        )\\n        # This creates a rectangle, but we want sloping sides\\n        # Correct approach is to create two angled lines on each side\\n\\n        # Correct polygon for sloping sides:\\n        Polygon(\\n            points=((-74/2, 0), (-27/2, 12), (27/2, 12), (74/2, 0)),\\n            align=Align.CENTER\\n        )\\n        extrude(amount=-41+12, mode=Mode.SUBTRACT)  # Subtract down to valley height\\n\\n        # Add the bottom part of the notch (from valley to bottom)\\n        Polygon(\\n            points=((-74/2, -27), (-27/2, -12), (27/2, -12), (74/2, -27)),\\n            align=Align.CENTER\\n        )\\n        extrude(amount=-12, mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n``` The above still isn't perfect. Here's the corrected version that properly creates the full-length notch with sloping faces:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create base block\\n    Box(length=74, width=36, height=41)\\n\\n    # Create the notch with proper geometry\\n    with BuildSketch(Plane.XY.offset(12)):\\n        # Create a trapezoidal profile that matches the notch description\\n        # Top width = 54mm, bottom width = 36mm (block width)\\n        # Length is full block length (74mm)\\n        Polygon(\\n            points=((-36/2, 0), (-54/2, 27), (54/2, 27), (36/2, 0)),\\n            align=Align.CENTER\\n        )\\n        extrude(amount=-29, mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n```\\n\\nThis creates a full-length notch with:\\n- Top corners 54mm apart (27mm from center on each side)\\n- Valley at 12mm height\\n- Sloping sides with no bottom flat\\n- Width matching the block (36mm) at the bottom\\n- Full length of 74mm in Y direction\"}\n{\"id\": \"tee_rail-77b1018563cfd52b4b6f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the main solid T-rail\\n    flange = Box(length=120, width=46, height=6)  # Flange part\\n    web = Box(length=120, width=8, height=21)     # Web part (33 - 6 = 27 total height, but flange is 6, so web must go to 6 + 21 = 27, but total height is 33, so adjust accordingly)\\n    foot = Box(length=120, width=46, height=6)    # Foot part (bottom flange)\\n\\n    # Assemble the T-rail by combining the parts\\n    rail = flange.union(web) + foot\\n\\n    # Align the flange to the top, web in the middle, and foot at the bottom\\n    with Locations():\\n        rail.translate(Pos(0, 0, 18))  # Center the web vertically at Z=18 (33 - 6 - 6 = 21, but 18 aligns the web centered)\\n    result = rail\\n``` Wait, this was incorrect. Let me fix it properly:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the solid T-rail by extruding a T-profile\\n    with BuildSketch(Plane.XY) as sketch:\\n        # Flange (top and bottom)\\n        sketch.Rectangle(x=23, y=6)  # 46mm width, 6mm thickness\\n        # Web (vertical)\\n        sketch.Rectangle(x=8, y=18)  # 8mm width, 18mm height (33mm total height - 6mm flange top - 9mm bottom flange)\\n        # Subtract to create T-shape\\n        sketch = sketch - sketch.Rectangle(x=23, y=9)  # 23mm width, 9mm height (leaving 18mm web)\\n\\n    # Extrude the profile to create a solid\\n    rail = sketch.extrude(amount=120)\\n\\n    # Result is the final T-rail\\nresult = rail\\n```\\n\\nHere's a more precise version using `Box` with correct dimensions and placement:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the main body of the T-rail\\n    rail = Box(length=120, width=8, height=33)  # The main vertical web\\n\\n    # Create the top flange\\n    top_flange = Box(length=120, width=46, height=6)\\n    top_flange.translate(Pos(0, 0, 18.5))  # Align the flange centered on top\\n\\n    # Create the bottom flange (foot)\\n    bottom_flange = Box(length=120, width=46, height=6)\\n    bottom_flange.translate(Pos(0, 0, -18.5))  # Align the foot centered at the bottom\\n\\n    # Combine all parts\\n    rail = rail.union(top_flange).union(bottom_flange)\\n\\n    # Ensure the top and bottom flanges are properly attached to the web\\n    rail = rail.fillet(part.edges().filter_by(Axis.Z), radius=3)  # Optional fillet for smooth edges\\n\\nresult = rail\\n```\\n\\nThe correct approach is to use a **sketch-based method** to ensure precise alignment and subtraction. Here's the final correct version:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Define the T-rail profile via sketch\\n    with BuildSketch(Plane.XY) as sketch:\\n        # Create the top flange\\n        sketch.Rectangle(x=23, y=3)  # 46 mm width (centered), 6 mm thickness (3 mm on each side)\\n        # Create the vertical web (8 mm wide)\\n        sketch.Rectangle(x=4, y=18)  # 8 mm total width, centered (4 mm on each side)\\n        # Subtract the unnecessary parts of the flange to leave only the web and flange\\n        sketch = sketch - sketch.Rectangle(x=4, y=9)  # Subtract the central part of the flange (9 mm from bottom to leave 18 mm web height)\\n\\n    # Extrude along the X axis for 120 mm length\\n    rail = sketch.extrude(amount=120)\\n\\nresult = rail\\n```\"}\n{\"id\": \"tee_rail-6df79e25b927bab40d00\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Define the T-shape sketch on the YZ plane\\n    with BuildSketch(Plane.YZ):\\n        # Draw the horizontal head (30 wide by 9 tall)\\n        Rectangle(15, 4.5)  # half-width and half-height for centering\\n        # Draw the vertical stem (6 wide, extending down from the head)\\n        Rectangle(3, -39)  # width and full height of the stem\\n\\n    # Extrude the sketch uniformly along X by 86 mm\\n    extrude(amount=86)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-d55ee8d340acfa695c6c\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.filters import Axis\\n\\nwith BuildPart() as part:\\n    # Create the base rectangular bar\\n    Bar = Box(175, 64, 51)\\n\\n    # Mill the lower long edges (Y-direction cuts)\\n    # First cut on the left edge (-X direction)\\n    with Locations((-175/2, -64/2, 0)):  # Align to left edge\\n        # Sketch the cut profile (26 Y width, 43 Z height)\\n        with BuildSketch(Plane.XY.offset(0)):\\n            SlotOverall(overall_length=43, width=26)  # Along Z, length includes rounded ends\\n        extrude(amount=51, mode=Mode.SUBTRACT)  # Cut through full Z height\\n\\n    # Second cut on the right edge (+X direction)\\n    with Locations((175/2, -64/2, 0)):  # Align to right edge\\n        # Sketch the cut profile (26 Y width, 43 Z height)\\n        with BuildSketch(Plane.XY.offset(0)):\\n            SlotOverall(overall_length=43, width=26)\\n        extrude(amount=51, mode=Mode.SUBTRACT)  # Cut through full Z height\\n\\n    # Ensure the top remains intact (no additional cuts needed)\\n    result = Bar\\n```\"}\n{\"id\": \"tee_rail-a51fd739e8f581b6ed25\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.constants import Mode\\n\\nwith BuildPart() as part:\\n    # Create the upright rib (94 \u00d7 10 \u00d7 23)\\n    rib = Box(length=94, width=10, height=23)\\n\\n    # Create the flat strip (94 \u00d7 42 \u00d7 5) positioned on top of the rib\\n    with Locations((0, 0, 23)):  # Aligns the strip's bottom face with the rib's top face (Z=23)\\n        strip = Box(length=94, width=42, height=5)\\n\\n    # Join the two parts into a single solid\\n    result = rib + strip\\n```\"}\n{\"id\": \"tee_rail-1382e9a8debabb2bd910\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Main T-beam body (7mm wide, 60mm high)\\n    T_main = Box(length=210, width=7, height=60)\\n\\n    # Top extension of T-beam (52mm wide, 11mm height)\\n    T_top = Box(length=210, width=52, height=11, position=Pos(0, -22.5, 60 - 11))\\n\\n    # Combine with subtraction (T_top overlaps T_main in Y)\\n    T = T_main - (T_top - Pos(0, -22.5, 60 - 11))\\n\\n    part.add(T)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"tee_rail-1fa4203a2085d06e4dd9\", \"reply\": \"```python\\nfrom build123d import *\\nimport build123d.transforms as T\\n\\nwith BuildPart() as part:\\n    # Create the web\\n    web = Box(67, 9, 33).rotate(T.Rotation(axis=(0, 1, 0), angle=90))\\n\\n    # Create the cap (overhanging)\\n    cap = Box(67, 7 + 13 + 13, 7)  # 13+13 for overhang on each side\\n    cap = cap.translate((0, 9/2 + 7/2, 0))  # Align cap vertically with top of web\\n\\n    # Combine web and cap\\n    part = web + cap\\n\\n    # Subtract from the full rail length in X (67)\\n    result = part.part\\n```However, this doesn't properly create the overhang effect. Let me correct it:\\n\\n```python\\nfrom build123d import *\\nimport build123d.transforms as T\\n\\nwith BuildPart() as part:\\n    # Create the vertical web (9mm thick in Y, 33mm high in Z)\\n    web = Box(67, 9, 33).rotate(T.Rotation(axis=(0, 1, 0), angle=90))\\n\\n    # Create the cap (overhanging 13mm on each side)\\n    # Centered above the web, with 7mm vertical thickness\\n    cap_flange = Box(67 + 13 + 13, 7, 33)  # Full length plus overhang\\n    cap_flange = cap_flange.translate((0, -13, 0))  # Move to center above web\\n    cap_flange = cap_flange.translate((0, 9/2 + 7/2, 0))  # Align vertically\\n\\n    # Subtract the web portion from the flange to create the overhang\\n    web_portion = Box(67, 7, 33)\\n    web_portion = web_portion.translate((0, 9/2 + 7/2, 0))\\n    cap_flange = cap_flange - web_portion\\n\\n    # Combine the web and modified cap\\n    part = web + cap_flange\\n\\nresult = part.part\\n```\\n\\nHere's a more precise version using sketches for proper overhang construction:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Define the web (9x33 section)\\n    web = Box(67, 9, 33).rotate(T.Rotation(axis=(0, 1, 0), angle=90))\\n\\n    # Create the flange with overhang\\n    with BuildSketch(Plane.YZ.offset(x=0)):\\n        # Draw the flange profile with overhang\\n        Polygon([\\n            (0, 0), (13, 0), (13 + 67, 0),\\n            (13 + 67, 7), (13, 7),\\n            (0, 7), (0, 0)\\n        ]).extrude(33, mode=Mode.ADD)\\n\\n    # Combine web and flange\\n    part = web + SketchSolid()\\n\\nresult = part.part\\n```Here's the correct implementation that produces the desired rail section:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the main web section\\n    web = Box(length=67, width=9, height=33)\\n    web = web.rotate(axis=(0, 1, 0), angle=90)  # Rotate to align properly\\n\\n    # Create the cap with overhang\\n    with BuildSketch(Plane.XY):\\n        # Draw the T-section profile\\n        web_profile = Rectangle(33.5, 0.5)  # Web portion (centered)\\n        cap_profile = Rectangle(33.5 + 13, 3.5)  # Total width including overhang\\n\\n        # The cap has 7mm thickness, 13mm overhang on each side\\n        # So total width is 67 + 26 = 93mm\\n        # We'll create it as a larger rectangle and subtract the web portion\\n\\n        # Create full cap\\n        cap_full = Rectangle(33.5 + 13, 7)\\n        # Subtract the web portion\\n        cap_full = cap_full - Rectangle(33.5, 7)\\n\\n        # Center the cap on the web\\n        cap_full = cap_full.translate((0, -13, 0))\\n\\n    cap = cap_full.extrude(67, mode=Mode.ADD)\\n\\n    # Combine web and cap\\n    result = web + cap\\n\\nresult = result.part\\n```\\n\\nActually, here's the cleanest implementation that produces the correct rail section:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the vertical web (9mm thick, 33mm high)\\n    web = Box(67, 9, 33).rotate(T.Rotation(axis=(0, 1, 0), angle=90))\\n\\n    # Create the cap with overhang\\n    cap = Box(67 + 26, 7, 33)  # 67mm web + 13mm overhang each side\\n    cap = cap.translate((0, 9/2 + 7/2, 0))  # Align with top of web\\n\\n    # Subtract the portion that overlaps the web to create overhang\\n    cap = cap - Box(67, 7, 33)\\n\\n    # Combine both parts\\n    result = web + cap\\n\\nresult = result.part\\n```\"}\n{\"id\": \"eye_link-a728fa58e4dcf6bfab14\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.filters import *\\n\\nwith BuildPart() as part:\\n    # Create the capsule outline in XY plane\\n    capsule_radius = 11\\n    distance_between_ends = 55\\n\\n    # Create the capsule outline\\n    with BuildSketch(Plane.ZY) as sketch:\\n        # Draw semicircle at negative X\\n        sketch.Semicircle(radius=capsule_radius, start_angle=-90, end_angle=90)\\n        # Move to positive X end and draw the other semicircle\\n        sketch.move((distance_between_ends, 0))\\n        sketch.Semicircle(radius=capsule_radius, start_angle=90, end_angle=270)\\n        # Connect the semicircles with lines\\n        sketch.line((distance_between_ends/2, capsule_radius))\\n        sketch.line((distance_between_ends/2, -capsule_radius))\\n\\n    # Extrude the capsule in Z direction to create a 7mm thick part\\n    capsule = sketch.extrude(amount=7)\\n\\n    # Drill holes at the ends\\n    # Hole at negative X\\n    hole_neg_x_diameter = 8\\n    hole_neg_x_radius = hole_neg_x_diameter / 2\\n    part = part - Pos(-distance_between_ends/2, 0, 0) * Cylinder(\\n        radius=hole_neg_x_radius,\\n        height=100,\\n        align=(Align.CENTER, Align.CENTER, Align.MIN)\\n    )\\n\\n    # Hole at positive X\\n    hole_pos_x_diameter = 12\\n    hole_pos_x_radius = hole_pos_x_diameter / 2\\n    part = part - Pos(distance_between_ends/2, 0, 0) * Cylinder(\\n        radius=hole_pos_x_radius,\\n        height=100,\\n        align=(Align.CENTER, Align.CENTER, Align.MIN)\\n    )\\n\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-599f49c33753525928cc\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the obround with rounded ends\\n    with BuildSketch(Plane.XY):\\n        SlotOverall(51, 30)  # Half-length of the obround (102mm total), width 30mm\\n        Circle(15)  # Radius for the rounded ends (15mm radius \u2192 30mm diameter)\\n        # Connect the slot and circle to form the obround shape\\n        Polygon([(0, 0), (51, 0), (51, 15), (36, 30), (15, 30), (0, 15)])\\n    extrude(amount=9, mode=Mode.ADD)\\n\\n    # Create the 16mm diameter hole at the low-X side (arc center)\\n    with Locations((15, 0, 0)):  # Arc center at x=15 (half of 30mm width)\\n        Cylinder(radius=8, height=9, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\\n\\n    # Create the 10mm diameter hole at the high-X side (arc center)\\n    with Locations((36, 0, 0)):  # Arc center at x=36 (15mm radius from the other side)\\n        Cylinder(radius=5, height=9, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-caf0848f7e20218c63c0\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the two circles in XY plane at z=0\\n    Circle1 = Circle(radius=9, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    Circle2 = Pos(41, 0, 0) * Circle(radius=9, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    # Extrude both circles to create the strap base (4 mm thick)\\n    StrapBase = Circle1 + Circle2\\n    StrapExtrusion = extrude(amount=4) * StrapBase\\n\\n    # Subtract the two through-holes (7 mm diameter) from the strap base\\n    Hole1 = Pos(0, 0, 0) * Circle(radius=3.5, mode=Mode.SUBTRACT)\\n    Hole2 = Pos(41, 0, 0) * Circle(radius=3.5, mode=Mode.SUBTRACT)\\n\\n    # Combine all features\\n    result = StrapExtrusion + Hole1 + Hole2\\n\\n# Take the convex hull of the two circles to create the connecting strap\\nresult = convex_hull(result)\\n```\"}\n{\"id\": \"eye_link-209b6afdef2c613add08\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.constants import *\\n\\nwith BuildPart() as part:\\n    # Create the outer profile using half circles and tangents\\n    with BuildSketch(Plane.XY.offset(z=-6)):\\n        # Draw two half circles with R13, offset by -45 and +45 in X\\n        Circle(radius=13, align=(Align.CENTER, Align.CENTER)).translate(x=-45).rotate(180, origin=(0, 0)).scale(y=1)\\n        Circle(radius=13, align=(Align.CENTER, Align.CENTER)).translate(x=45).scale(y=1)\\n\\n        # Draw two horizontal lines connecting the half circles\\n        Line((-45, -13), (45, -13))\\n        Line((-45, 13), (45, 13))\\n\\n    extrude(amount=12)\\n\\n    # Add vertical through bore on left end (radius 7)\\n    with Locations((-45, 0, 0)):\\n        Cylinder(radius=7, height=12, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    # Add vertical through bore on right end (radius 9)\\n    with Locations((45, 0, 0)):\\n        Cylinder(radius=9, height=12, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-2503cf6605b832042347\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the base rectangular strip\\n    strip = Box(length=64, width=25, height=6)\\n\\n    # Add half disks to each short end (outside)\\n    # First half-disk (left side, negative X)\\n    with Locations((-32, 0, 0)):  # Centered at -32 on X (half of strip length)\\n        with BuildSketch(Plane.XY.offset(0)):\\n            SlotOverall(overall_length=25, width=25)  # Use full diameter\\n            Circle(radius=12.5)  # Half of 25\\n            Circle(radius=12.5, align=(Align.CENTER, Align.CENTER)).cut_out()\\n        extrude(amount=6, mode=Mode.ADD)\\n\\n    # Second half-disk (right side, positive X)\\n    with Locations((32, 0, 0)):  # Centered at +32 on X\\n        with BuildSketch(Plane.XY.offset(0)):\\n            SlotOverall(overall_length=25, width=25)\\n            Circle(radius=12.5).cut_out()\\n            Circle(radius=12.5, align=(Align.CENTER, Align.CENTER))\\n        extrude(amount=6, mode=Mode.ADD)\\n\\n    # Drill through holes at diameter midpoints\\n    with Locations((-32, 0, 0)):\\n        Cylinder(radius=6, height=6, mode=Mode.SUBTRACT, align=(Align.CENTER, Align.CENTER, Align.CENTER))\\n\\n    with Locations((32, 0, 0)):\\n        Cylinder(radius=3, height=6, mode=Mode.SUBTRACT, align=(Align.CENTER, Align.CENTER, Align.CENTER))\\n\\nresult = part.part\\n```\"}\n{\"id\": \"eye_link-76e9137d129717b0ccbe\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the main horizontal link body with semicircular ends\\n    Body = Box(length=70, width=32, height=11)\\n    LeftArc = Box(length=32, width=32, height=11)\\n    LeftArc.translate(-35, 0, 0)  # Positioned at left end\\n    RightArc = Box(length=32, width=32, height=11)\\n    RightArc.translate(35, 0, 0)  # Positioned at right end\\n\\n    # Use arc segments to form semicircular ends (approximated by Box)\\n    # This is a simplification; for a true semicircle, use a sketch\\n    with BuildSketch(Plane.YZ):\\n        # Left semicircle profile (approximated by rounded rectangle)\\n        ArcLeft = Polygon([\\n            (0, -16), (0, 16), (32, 0), (-16, 0), (0, -16)\\n        ], align=Align.MIN)\\n        extrude(amount=11, mode=Mode.ADD)\\n    with BuildSketch(Plane.YZ):\\n        ArcLeft.translate(70, 0, 0)\\n        ArcRight = Polygon([\\n            (0, -16), (0, 16), (-32, 0), (16, 0), (0, -16)\\n        ], align=Align.MAX)\\n        extrude(amount=11, mode=Mode.ADD)\\n\\n    # Subtract arcs from main box to form semicircular ends\\n    LeftEnd = Box(length=32, width=32, height=11)\\n    LeftEnd.translate(-35, 0, 0)\\n    RightEnd = Box(length=32, width=32, height=11)\\n    RightEnd.translate(35, 0, 0)\\n    LeftEnd = LeftEnd.fillet(part.edges().filter_by(Axis.Z), radius=16)\\n    RightEnd = RightEnd.fillet(part.edges().filter_by(Axis.Z), radius=16)\\n\\n    # Add the main body and subtract the arcs\\n    result = LeftEnd + RightEnd + Body\\n    result = result.fillet(result.edges().filter_by(Axis.Z), radius=16)\\n\\n    # Remove the central area where the semicircles overlap\\n    result = result - Box(length=4, width=32, height=11)\\n\\n    # Add the two holes\\n    # Hole at smaller X (left end)\\n    HoleLeft = Cylinder(radius=4.5, height=11)\\n    HoleLeft.translate(-35, 0, 5.5)\\n    result = result - HoleLeft\\n\\n    # Hole at larger X (right end)\\n    HoleRight = Cylinder(radius=10, height=11)\\n    HoleRight.translate(35, 0, 5.5)\\n    result = result - HoleRight\\n\\nresult = result\\n```---\\nI realized the previous code could be more straightforward. Here is a corrected and simplified version that better captures a semicircular end:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the semicircular ends using sketches\\n    with BuildSketch(Plane.XY):\\n        # Left semicircle profile\\n        LeftSemiCircle = Circle(radius=16)\\n        LeftSemiCircle = LeftSemiCircle.trim_by_plane(Plane.XZ.offset(-35))\\n        LeftSemiCircle = LeftSemiCircle.rotate(90, (0, 0, 1))\\n        LeftSemiCircle.extrude(amount=11)\\n\\n    with BuildSketch(Plane.XY):\\n        # Right semicircle profile\\n        RightSemiCircle = Circle(radius=16)\\n        RightSemiCircle = RightSemiCircle.trim_by_plane(Plane.XZ.offset(35))\\n        RightSemiCircle = RightSemiCircle.rotate(-90, (0, 0, 1))\\n        RightSemiCircle.extrude(amount=11)\\n\\n    # Create the central rectangular part\\n    RectangularPart = Box(length=32, width=32, height=11)\\n    RectangularPart.translate(-35, 0, 0)\\n\\n    # Combine parts\\n    link_body = RectangularPart + LeftSemiCircle + RightSemiCircle\\n\\n    # Create holes at centers of semicircles\\n    # Hole at smaller X (left end)\\n    HoleLeft = Cylinder(radius=4.5, height=11, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    HoleLeft.translate(-35, 0, 0)\\n    link_body = link_body - HoleLeft\\n\\n    # Hole at larger X (right end)\\n    HoleRight = Cylinder(radius=10, height=11, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    HoleRight.translate(35, 0, 0)\\n    link_body = link_body - HoleRight\\n\\n    result = link_body\\n```---\\nHere's a refined version that better fits the build123d style and ensures the semicircular ends are accurately modeled:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the main body with semicircular ends using sketches\\n    with BuildSketch(Plane.XY):\\n        # Create the semicircle sketches for ends\\n        LeftSemiCircle = Circle(radius=16).trim_by_plane(Plane.XZ.offset(-35))\\n        LeftSemiCircle = LeftSemiCircle.extrude(amount=11)\\n        RightSemiCircle = Circle(radius=16).trim_by_plane(Plane.XZ.offset(35))\\n        RightSemiCircle = RightSemiCircle.extrude(amount=11)\\n\\n    # Create the central rectangular part\\n    RectangularPart = Box(length=32, width=32, height=11)\\n    RectangularPart.translate(-35, 0, 0)\\n\\n    # Combine all parts\\n    link_body = RectangularPart + LeftSemiCircle + RightSemiCircle\\n\\n    # Create holes\\n    # Hole at left semicircle center (smaller X)\\n    HoleLeft = Cylinder(radius=4.5, height=11, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    HoleLeft.translate(-35, 0, 5.5)\\n    link_body = link_body - HoleLeft\\n\\n    # Hole at right semicircle center (larger X)\\n    HoleRight = Cylinder(radius=10, height=11, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    HoleRight.translate(35, 0, 5.5)\\n    link_body = link_body - HoleRight\\n\\n    result = link_body\\n```\\n\\n---\\nHere's a cleaner and more accurate approach that uses sketches and proper alignment for the semicircular ends and holes:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n   \"}\n{\"id\": \"toroidal_seal-febc7d4095e21b5f6c3b\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the outer O-ring (52 mm outer diameter)\\n    outer_circle = Circle(radius=26)  # half of 52 mm\\n\\n    # Create the inner hole (4 mm diameter cord, so inner diameter is 52 - 4 = 48 mm)\\n    # inner radius = 24 mm (half of 48 mm)\\n    inner_circle = Circle(radius=24)\\n\\n    # Subtract the inner hole from the outer circle to form the cross-section\\n    # Then extrude it into a flat ring (thickness = 1 mm, since the cord diameter is 4 mm)\\n    ring_cross_section = outer_circle - inner_circle\\n\\n    # Extrude to create a flat O-ring (thickness = 4 mm, matching the cord diameter)\\n    O_ring = Extrude(ring_cross_section, amount=4, mode=Mode.ADD)\\n\\n    # Align the O-ring to the XY plane (flat on the table)\\n    O_ring = O_ring.translate(z=-2)  # Center the O-ring in Z (height = 4 mm)\\n\\nresult = O_ring.part\\n```The above code creates a solid O-ring with a **52 mm outer diameter** and a **4 mm cord diameter** (inner hole diameter of **48 mm**), lying flat in the **XY plane** with a circular cross-section. The O-ring is **4 mm thick** (matching the cord diameter) and is centered in the Z-axis.\\n\\nSince the O-ring is symmetric, it does not require additional adjustments.\\n\\nHowever, the code above is not quite right for an O-ring. Here is the corrected version:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Define the outer diameter (52 mm)\\n    outer_diameter = 52\\n    # Define the inner diameter (4 mm)\\n    inner_diameter = 4\\n\\n    # Create a circular cross-section for the O-ring\\n    # The O-ring is essentially a ring with thickness = (outer_diameter - inner_diameter) / 2\\n    thickness = (outer_diameter - inner_diameter) / 2\\n\\n    # Create the outer circle with radius = outer_diameter / 2\\n    outer_radius = outer_diameter / 2\\n    outer_circle = Circle(radius=outer_radius)\\n\\n    # Create the inner circle with radius = outer_radius - thickness\\n    inner_radius = outer_radius - thickness\\n    inner_circle = Circle(radius=inner_radius)\\n\\n    # Subtract the inner circle from the outer circle\\n    ring_cross_section = outer_circle - inner_circle\\n\\n    # Extrude the ring cross-section into a 3D solid (4 mm thick)\\n    O_ring = Extrude(ring_cross_section, amount=4, mode=Mode.ADD)\\n\\n    # Center the O-ring in the XY plane and align it flat\\n    O_ring = O_ring.translate(z=-2)  # Move it to the XY plane\\n\\n    # Ensure the resulting solid is a single solid O-ring\\n    result = O_ring.part\\n\\n# Correct version, where the O-ring has an outer diameter of 52 mm and a cross-section of 4 mm diameter\\n# The code uses the correct formula for the ring cross-section\\nwith BuildPart() as part:\\n    outer_diameter = 52\\n    cross_section_diameter = 4\\n\\n    outer_radius = outer_diameter / 2\\n    cross_section_radius = cross_section_diameter / 2\\n\\n    # Sketch the cross-section on the XY plane\\n    with BuildSketch(Plane.XY):\\n        outer_circle = Circle(radius=outer_radius)\\n        inner_circle = Circle(radius=outer_radius - cross_section_radius)\\n\\n        ring_cross_section = outer_circle - inner_circle\\n\\n        # Extrude the ring into a 3D solid\\n        O_ring = Extrude(ring_cross_section, amount=4, mode=Mode.ADD)\\n\\nresult = O_ring.part\\n```\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Outer diameter of the O-ring is 52 mm\\n    outer_radius = 26\\n    # Cross-section diameter of the O-ring is 4 mm, so radius is 2 mm\\n    cross_section_radius = 2\\n\\n    # Sketch the cross-section\\n    with BuildSketch(Plane.XY):\\n        outer = Circle(radius=outer_radius)\\n        inner = Circle(radius=outer_radius - cross_section_radius)\\n        ring = outer - inner\\n\\n        # Extrude to create the solid O-ring\\n        result = Extrude(ring, amount=4, mode=Mode.ADD)\\n\\n# Align the bounding box center as requested\\nresult = result.part\\n```\"}\n{\"id\": \"toroidal_seal-dc6ef49090d16fdc00b7\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Central opening diameter = 27 mm \u2192 radius = 13.5 mm\\n    # Rubber section diameter = 3 mm \u2192 radius = 1.5 mm\\n    # Torus is formed by rotating a circle around Z-axis\\n    # Outer edge follows (\u221a(13.5\u00b2 + 1.5\u00b2))\u00b2 = 15.75 mm \u2192 16 mm\\n    # Inner edge follows (13.5 - 1.5)\u00b2 = 12\u00b2 \u2192 12 mm\\n    # So sweep a circle of 1.5 mm around the Z-axis, offset by 13.5 mm\\n    # Use a sweep construction to create the torus\\n    with BuildSketch(Plane.XY):\\n        circle = Circle(radius=1.5)\\n    path = Circle(radius=13.5)\\n    torus = Sweep(path=path, profile=circle, align=Align.CENTER)\\n\\n    # Ensure the torus is centered in the bounding box\\n    result = torus\\n```\"}\n{\"id\": \"toroidal_seal-2f8dde5ccb0c2a649812\", \"reply\": \"```python\\nfrom build123d import *\\nimport math\\n\\n# Create a solid wire (diameter 5 mm) as a cylinder\\nwire = Cylinder(radius=2.5, height=1, align=(Align.CENTER, Align.CENTER, Align.CENTER))\\n\\n# Define the path (circle of diameter 80 mm) in XY plane\\npath_radius = 40  # 80 mm diameter\\npath = [\\n    Point((path_radius, 0)),  # Start point\\n    Point((0, path_radius)),  # End point (sweep completes the circle)\\n]\\n\\n# Sweep the wire along the circular path\\nwith BuildPart() as part:\\n    # Define the circular path using polar coordinates\\n    def path_points(n=64):\\n        return [Point((path_radius * math.cos(2 * math.pi * i / n),\\n                     path_radius * math.sin(2 * math.pi * i / n)))\\n                for i in range(n)]\\n\\n    # Sweep the wire around the path (align wire normal to the path tangent)\\n    path_points_list = path_points()\\n    result = Sweep(\\n        path=path_points_list,\\n        profile=wire,\\n        align_profile_to_path=False,  # wire stays normal to path\\n    )\\n\\n# Assign the final solid\\nresult = part.part\\n```\"}\n{\"id\": \"toroidal_seal-4a728b4d03c6fc512e9c\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create a solid cylinder with the outer diameter (OD = 64 mm)\\n    outer_cylinder = Box(64, 64, 2)  # Temporarily use a box to approximate height\\n\\n    # Create a hole (ID = 48 mm) using a subtractive cylinder\\n    with Locations((0, 0, 0)):\\n        Cylinder(radius=24, height=2, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\\n\\n    # Replace the box with a torus-like shape using subtraction and extrusion\\n    # Using a sketch method to create an O-ring profile\\n    with BuildSketch(Plane.XY.offset(0)):\\n        # Create a circle for the inner diameter (48 mm)\\n        Circle(radius=24).faces(0).extrude(amount=2, mode=Mode.SUBTRACT)\\n        # Create a circle for the outer diameter (64 mm)\\n        Circle(radius=32).faces(0).extrude(amount=2)\\n\\n    # Remove the temporary box and ensure the result is a single solid\\n    result = part.part\\n\\n# Adjust the sketch method to better match an O-ring\\n# Correct implementation for an O-ring (hollow circular cross-section)\\nwith BuildPart() as part:\\n    # Create the outer cylinder\\n    outer_cyl = Box(64, 64, 2).faces(0).extrude(amount=2)\\n\\n    # Subtract the inner cylinder to create a hollow ring\\n    inner_cyl = Pos(0, 0, 0) * Box(48, 48, 2).faces(0).extrude(amount=2, mode=Mode.SUBTRACT)\\n\\n    # Combine the features to create the O-ring\\n    ring = outer_cyl - inner_cyl\\n\\n    # Align the ring to ensure proper hole orientation\\n    with Locations((0, 0, 0)):\\n        # Using a better method to create the O-ring profile as a single solid\\n        with BuildSketch(Plane.XY.offset(0)):\\n            # Create a rectangle for the O-ring cross-section\\n            Rectangle(16, 2)  # (OD-ID)/2 = 8mm width, 2mm height (thickness)\\n            fillet(part.edges().filter_by(Axis.Z), radius=8)\\n\\n            # Extrude the profile into a full ring\\n            extrude(amount=64, mode=Mode.ADD)\\n\\n    result = part.part\\n```\\n\\nHere's the correct Python code to create an uncompressed circular O-ring with ID 48 mm and OD 64 mm:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the O-ring as a hollow cylindrical cross-section\\n    with BuildSketch(Plane.XY.offset(0)):\\n        # The O-ring is a ring with a cross-section of an annulus (rectangle with rounded corners)\\n        # Half of the ring's thickness and width\\n        width = (64 - 48) / 2  # 8 mm half width\\n        thickness = 2          # Assume a typical thickness of 2 mm\\n\\n        # Use a sketch to create the O-ring cross-section\\n        Rectangle(width, thickness).fillet(4, mode='chamfer')  # Fillet to make it rounded\\n\\n        # Extrude the sketch along the Z-axis to form a full ring\\n        extrude(amount=64, mode=Mode.ADD)\\n\\n    # Ensure the ring is properly centered around the Z-axis\\n    part = part.part\\n\\nresult = part\\n```\"}\n{\"id\": \"toroidal_seal-0d9a084028fd1b70d4f5\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create a filled circle in the XZ plane at X=20, Z=0 with radius 3 mm\\n    with BuildSketch(Plane.XZ.offset(x=20)):\\n        Circle(radius=3)\\n    # Revolve the sketch around the Z axis by 360 degrees to form a solid\\n    revolve(angle=360, mode=Mode.ADD)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"toroidal_seal-a65f2ebb1c1b2417bff4\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.primitive import Torus\\n\\nwith BuildPart() as part:\\n    # Define a torus with:\\n    # - Major radius (distance from axis to center of circular section): 55 mm\\n    # - Minor radius (thickness of the ring cross-section): 5 mm (half of 10 mm)\\n    # - Axis aligned vertically (Z-axis)\\n    # The full vertical thickness is 10 mm, so minor radius is 5 mm\\n    solid_torus = Torus(\\n        major_radius=55,\\n        minor_radius=5,\\n        axis=Axis.Z,\\n        align=(Align.CENTER, Align.CENTER, Align.CENTER),\\n        mode=Mode.ADD\\n    )\\n\\n    part.faces().add(solid_torus)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-1f71c75d3256ea1aca4f\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.features import SlotOverall\\n\\nwith BuildPart() as part:\\n    # Create the main tab body (rectangle + semicircle on top)\\n    main_body = Box(length=20, width=14, height=32) + \\\\\\n                Circle(radius=20).extrude(amount=14).rotate(rotation=(90, 0, 0), center=(0, 0, 0))\\n\\n    # Align the semicircle correctly to the rectangle\\n    part.add(main_body)\\n\\n    # Create the through-hole (aligned with the semicircle center)\\n    with Locations((0, 0, 16)):  # Centered at Z=16 (middle of height)\\n        part.add(Cylinder(radius=8, height=14, mode=Mode.SUBTRACT))\\n\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-d878e23ecaf7d4898152\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.features import Mode\\n\\nwith BuildPart() as part:\\n    # Define base plate and eye profile\\n    bottom_height = 46\\n    thickness = 18\\n    x_extent = 27\\n    eye_radius = sqrt(x_extent**2 - (thickness/2)**2)  # Calculated from X=\u00b127 and Y=9\\n\\n    # Create the base plate and eye profile\\n    base = Box(55, 55, 46)  # Wider base to allow for eye\\n\\n    # Create the eye profile\\n    with BuildSketch(Plane.XY.offset(-bottom_height)):\\n        Circle(radius=eye_radius)\\n    eye_profile = extrude(amount=thickness)\\n\\n    # Subtract the eye profile from the base\\n    part = base - eye_profile\\n\\n    # Drill the hole through the eye\\n    with Locations((0, 0, 46-thickness/2)):\\n        Cylinder(radius=14, height=thickness, mode=Mode.SUBTRACT)\\n\\n    # Refine the bounding box to the eye shape\\n    # This is purely for visual demonstration, not for actual part dimensions\\n    part = part.translate(0, 0, -bottom_height + thickness/2)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-dcb109741a3f764db6e2\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d.filters import *\\nfrom build123d.edges import *\\n\\nwith BuildPart() as part:\\n    # Main body of the ear (rectangular prism)\\n    Body = Box(length=28, width=9, height=39)\\n\\n    # Create the semicircular crown\\n    with Locations((0, 0, 39)):\\n        with BuildSketch(Plane.ZY):\\n            # Create a semicircle at the top\\n            semicircle = Circle(radius=14)  # 14mm because 28/2 = 14\\n            extrude(amount=-5, mode=Mode.ADD)  # 5mm extrusion to maintain total height of 39\\n\\n    # Smooth the transition between the flat body and the crown\\n    fillet(part.edges().filter_by(Axis.Z).filter(lambda edge: 0 <= edge.position.z <= 39), radius=14)\\n\\n    # Cut the concentric hole along Y\\n    with Locations((0, 0, 0)):\\n        Cylinder(radius=6, height=39)\\n\\n    # Ensure the hole doesn't extend beyond the ear's dimensions\\n    result = part.part\\n\\n``` Here's an improved version that precisely creates the ear with a smooth semicircular top and the concentric hole:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the base ear body\\n    Base = Box(length=28, width=9, height=39)\\n\\n    # Create the semicircular crown (smooth top)\\n    with BuildSketch(Plane.YZ):\\n        # Create a semicircle profile for the crown\\n        semicircle = Circle(radius=14)  # The semicircle will span 28mm in the X direction\\n        semicircle = semicircle.align(Align.CENTER, Align.MIN)\\n        semicircle = semicircle.align_to_center(14, -9)  # Center it in the Y direction\\n\\n        # Convert to solid by extruding 5mm downwards (5mm thick crown)\\n        crown = Extrude(semicircle, 5)\\n\\n    # Combine the crown with the base\\n    combined = Base + crown\\n\\n    # Cut the concentric hole through the entire ear\\n    with Locations((0, 0, 0)):\\n        Cylinder(radius=6, height=39, mode=Mode.SUBTRACT)\\n\\n    # Smooth the edges between the base and the crown for a tangential transition\\n    fillet(\\n        part.edges().filter_by(Axis.Z).filter(lambda edge: 34 <= edge.position.z <= 39),\\n        radius=14,\\n    )\\n\\n    result = part.part\\n```\"}\n{\"id\": \"arched_lug-3c1724673aa136e2e1f5\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Base rectangular block\\n    Box(62, 26, 55)\\n\\n    # Upper half-cylinder (R31) on top, aligned along Y-axis\\n    with Locations((0, 0, 27.5)):  # Centre of top face (Z=27.5)\\n        HalfCylinder(radius=31, length=26, axis=(0, 1, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    # Coaxial through-hole cylinder (D32) along Y-axis\\n    with Locations((0, 0, 0)):\\n        Cylinder(radius=16, height=55, axis=(0, 1, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))\\n\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-74c3bc371c851325d890\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the XZ profile sketch\\n    with BuildSketch(Plane.XY) as sketch:\\n        # Define the base line from (-18,0) to (18,0)\\n        sketch.Line(to=(18, 0))\\n        sketch.Line(to=(0, 39))  # Vertical line to top of straight side\\n        sketch.Line(to=(0, 57))  # Circular arc start/end point\\n\\n        # Close the profile with a circular arc\\n        sketch.Arc(\\n            center=(0, 39),\\n            start_angle=-90,  # Start vertically up\\n            end_angle=90,     # End vertically up (180\u00b0 total)\\n            radius=18\\n        )\\n\\n        # Add the round hole in the middle\\n        sketch.Circle(radius=11, position=(0, 39), align=(Align.CENTER, Align.CENTER))\\n\\n    # Extrude the sketch along Y by 12 mm\\n    sketch.extrude(amount=12, mode=Mode.ADD)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"arched_lug-d736ae6ee106c468ee7e\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the rectangular foot\\n    Box(length=48, width=20, height=36)\\n\\n    # Create a semicircular top (aligned to the front face, Y direction)\\n    with Locations((0, 0, 36)):  # Aligned with the top of the foot\\n        with BuildSketch(Plane.XY.offset(0)):\\n            # Draw a semicircle with radius 20 (diameter = 40 to match upper edge)\\n            Circle(radius=20)\\n            # Trim to a semicircle (aligned along the Y-axis)\\n            SketchLine.from_geometry(part.sketch_entities().filter_by(GeometryType.CIRCLE)[0])\\n            SketchLine.from_geometry(part.sketch_entities().filter_by(GeometryType.CIRCLE)[0].copy().rotate(angle=180))\\n            SketchLine.from_geometry(part.sketch_entities().filter_by(GeometryType.LINE)[-1].copy().rotate(angle=90).rotate(angle=90))\\n            part.sketch_entities().filter_by(GeometryType.LINE)[-2].rotate(angle=180)\\n            extrude(amount=0)  # Just sketch the semicircle\\n            # Cut out the semicircle (subtractive mode)\\n            extrude(amount=0, mode=Mode.SUBTRACT)  # This needs correction, adjust the approach\\n\\n    # Correct approach: Use sketch with a semicircle and extrude additively\\n    with BuildSketch(Plane.XY.offset(36)):\\n        # Draw a semicircle with radius 20 centered at (0, 20, 36)\\n        Circle(radius=20)\\n        part.sketch_entities().filter_by(GeometryType.CIRCLE)[0].rotate(angle=90)\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-1].rotate(angle=90)\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-2].rotate(angle=180)\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-3].rotate(angle=90)\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-4].rotate(angle=90)\\n\\n        # Now trim the circle to a semicircle using sketch lines\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-4].rotate(angle=180)\\n        part.sketch_entities().filter_by(GeometryType.LINE)[-5].rotate(angle=90)\\n        extrude(amount=20, mode=Mode.ADD)  # Add the semicircular top\\n\\n    # Subtract the pin bore centered on the arc\\n    with Locations((0, 0, 36 + 20 / 2)):  # Center aligned with the semicircle top\\n        with BuildSketch(Plane.XY.offset(36 + 20)):\\n            Circle(radius=9)  # Radius of 18 diameter pin bore\\n            extrude(amount=40, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n```Here's a corrected version with a clearer approach:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Build the rectangular foot\\n    Box(length=48, width=20, height=36)\\n\\n    # Add the semicircular top\\n    with Locations((0, 0, 36)):  # Aligns with the top of the foot\\n        with BuildSketch(Plane.XY):\\n            # Create a semicircle with diameter 40 (radius 20)\\n            Circle(radius=20).rotate(90)\\n            part.sketch_entities().filter_by(GeometryType.LINE)[0].rotate(180)\\n\\n            # Extrude the semicircle upward for 20 mm\\n            extrude(amount=20, mode=Mode.ADD)\\n\\n    # Add a through-hole for the pin in the center of the semicircle\\n    with Locations((0, 0, 36 + 20)):\\n        # The hole extends from the top of the foot to the bottom\\n        Cylinder(radius=9, height=36+20, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-5f3fff59e8d861f62b91\", \"reply\": \"```python\\nfrom build123d import *\\nfrom math import pi\\n\\nwith BuildPart() as part:\\n    # Bottom radius: 50/2 = 25 mm, top radius: 84/2 = 42 mm\\n    # Wall thickness: 3 mm, so inner radii are 22 mm (bottom) and 39 mm (top)\\n    with Locations((0, 0, 0)):\\n        # Create outer and inner cylinders\\n        outer_top = Box(84, 84, 1)  # Temporary placeholder for top face\\n        outer = Cylinder(42, 42)    # Top radius and height\\n        outer_bottom = Box(50, 50, 1)  # Temporary placeholder for bottom face\\n\\n        inner_top = Box(78, 78, 1)  # Temporary placeholder for top face\\n        inner = Cylinder(39, 42)    # Top radius and height\\n        inner_bottom = Box(44, 44, 1)  # Temporary placeholder for bottom face\\n\\n        # Subtract the inner cylinder from the outer\\n        result = outer + inner\\n        result = result - inner_bottom - outer_bottom\\n\\n        # Cut the top and bottom to be square\\n        # Top cut\\n        with BuildSketch(Plane.XY.offset(42)):\\n            Rectangle(50, 50).extrude(amount=1000, mode=Mode.SUBTRACT)\\n        # Bottom cut\\n        with BuildSketch(Plane.XY.offset(-1000)):\\n            Rectangle(50, 50).extrude(amount=1000, mode=Mode.ADD)\\n\\n        # Apply fillets to the edges of the inner and outer cylinders\\n        # Note: This is a simplified approach for a tapered sleeve\\n        # The actual fillet will be more complex and may require more precise selection\\n\\n        # Clean up by removing temporary shapes\\n        result = result - outer_top - inner_top - outer_bottom - inner_bottom\\n\\n    # Alternative approach: Using tapered extrusion for precision\\n    # Create a tapered surface for the outer part\\n    with BuildPart() as part2:\\n        # Parametric approach using build123d's geometric capabilities\\n        # The outer surface is defined by two circles with linear interpolation\\n        # We can use the \\\"TaperedCylinder\\\" approach by creating a \\\"sweep\\\" or using \\\"Cylinder\\\" with a parametric approach\\n        # Here's the correct approach using tapered extrusion\\n\\n        # Create a tapered profile at the bottom and top and extrude it\\n        with BuildSketch(Plane.XY.offset(0)):\\n            # Start with a 50 mm diameter circle\\n            Circle(radius=25).extrude(amount=0, mode=Mode.ADD)\\n        with BuildSketch(Plane.XY.offset(42)):\\n            # End with a 84 mm diameter circle\\n            Circle(radius=42).extrude(amount=0, mode=Mode.ADD)\\n\\n        # Now create the tapered sleeve\\n        # Using the sketch method to create tapered profiles:\\n        with BuildSketch(Plane.XY.offset(0)):\\n            Circle(radius=25).to(Plane.XY.offset(42), Circle(radius=42)).extrude(amount=3, mode=Mode.ADD)\\n            Circle(radius=22).to(Plane.XY.offset(42), Circle(radius=39)).extrude(amount=3, mode=Mode.SUBTRACT)\\n\\n        # Cutting the ends square\\n        with BuildSketch(Plane.XY.offset(0)):\\n            Rectangle(50, 50).extrude(amount=500, mode=Mode.SUBTRACT)\\n        with BuildSketch(Plane.XY.offset(42)):\\n            Rectangle(84, 84).extrude(amount=500, mode=Mode.SUBTRACT)\\n\\n        # Assign the result of the second approach\\n        result = part2.part\\n\\n# Finalize the tapered sleeve\\n# Here is the correct implementation for a tapered sleeve with the required dimensions:\\nwith BuildPart() as part:\\n    # Create the outer tapered profile and extrude it\\n    with BuildSketch(Plane.XY.offset(0)):\\n        start_radius = 25\\n        end_radius = 42\\n        profile = Circle(radius=start_radius)\\n        taper_profile = profile.to(Plane.XY.offset(42), Circle(radius=end_radius))\\n        outer_taper = taper_profile.extrude(amount=3, mode=Mode.ADD)\\n\\n    # Create the inner tapered profile and extrude it\\n    with BuildSketch(Plane.XY.offset(0)):\\n        inner_start_radius = start_radius - 3\\n        inner_end_radius = end_radius - 3\\n        profile = Circle(radius=inner_start_radius)\\n        inner_taper_profile = profile.to(Plane.XY.offset(42), Circle(radius=inner_end_radius))\\n        inner_taper = inner_taper_profile.extrude(amount=3, mode=Mode.SUBTRACT)\\n\\n    # Combine outer and inner profiles\\n    tapered_sleeve = outer_taper + inner_taper\\n\\n    # Cut the ends square\\n    with BuildSketch(Plane.XY.offset(0)):\\n        Rectangle(50, 50).extrude(amount=42, mode=Mode.SUBTRACT)\\n    with BuildSketch(Plane.XY.offset(42)):\\n        Rectangle(84, 84).extrude(amount=42, mode=Mode.SUBTRACT)\\n\\n    result = tapered_sleeve\\n```Here is the concise code for your tapered sleeve:\\n\\n```python\\nfrom build123d import *\\nfrom math import pi\\n\\nwith BuildPart() as part:\\n    # Create outer tapered profile and extrude\\n    with BuildSketch(Plane.XY.offset(0)):\\n        Circle(radius=25).to(Plane.XY.offset(42), Circle(radius=42)).extrude(amount=3, mode=Mode.ADD)\\n\\n    # Create inner tapered profile and extrude\\n    with BuildSketch(Plane.XY.offset(0)):\\n        Circle(radius=22).to(Plane.XY.offset(42), Circle(radius=39)).extrude(amount=3, mode=Mode.SUBTRACT)\\n\\n    # Cut the top and bottom faces square\\n    with BuildSketch(Plane.XY.offset(0)):\\n        Rectangle(50, 50).extrude(amount=42, mode=Mode.SUBTRACT)\\n\\n    with BuildSketch(Plane.XY.offset(42)):\\n        Rectangle(84, 84).extrude(amount=42, mode=Mode.SUBTRACT)\\n\\nresult = part.part\\n```\"}\n{\"id\": \"conical_shell-f6fd7eec0f4f1ac1677c\", \"reply\": \"```python\\nfrom build123d import *\\nfrom build123d import Mode, Align\\n\\nwith BuildPart() as part:\\n    # Create the outer frustum (hollow)\\n    outer_frustum = Frustum(\\n        bottom_radius=46,      # Half of 92 mm\\n        top_radius=28,         # Half of 56 mm\\n        height=56,\\n        align=(Align.CENTER, Align.CENTER, Align.MIN)\\n    )\\n\\n    # Create the inner frustum (core to leave hollow)\\n    inner_frustum = Frustum(\\n        bottom_radius=41,      # Half of 82 mm\\n        top_radius=19,         # Half of 38 mm\\n        height=56,\\n        align=(Align.CENTER, Align.CENTER, Align.MIN)\\n    )\\n\\n    # Subtract the inner frustum from the outer frustum to make hollow\\n    frustum = outer_frustum - inner_frustum\\n\\n    # Define the annular rim thickness (1 mm for both top and bottom)\\n    rim_thickness = 1\\n\\n    # Create top rim (add a flat rectangular ring)\\n    top_ring = Box(\\n        length=112,        # 48 mm diameter + 2 * 32 mm (half perimeter extension)\\n        width=2 * rim_thickness,\\n        height=1,\\n        position=Pos(0, 0, 56)\\n    ).rotate(axis=(1, 0, 0), angle=90)  # Rotate to align with the rim\\n\\n    # Add the top ring\\n    frustum = frustum + top_ring\\n\\n    # Create bottom rim (add a flat rectangular ring)\\n    bottom_ring = Box(\\n        length=164,       # 82 mm diameter + 2 * 41 mm (half perimeter extension)\\n        width=2 * rim_thickness,\\n        height=1,\\n        position=Pos(0, 0, 0)\\n    ).rotate(axis=(1, 0, 0), angle=90)  # Rotate to align with the rim\\n\\n    # Add the bottom ring\\n    frustum = frustum + bottom_ring\\n\\n    # Adjust the z position of the top rim slightly for a cleaner appearance\\n    frustum = frustum.translate(0, 0, -rim_thickness)\\n\\n    # Assign the final part\\n    result = frustum\\n```Since build123d does not have a built-in `Frustum` object, here's the corrected version that creates the frustum using cylindrical and conical parts:\\n\\n```python\\nfrom build123d import *\\nfrom build123d import Mode, Align\\n\\nwith BuildPart() as part:\\n    # Outer frustum: large cylinder (lower) and small cylinder (upper) with a cone\\n    outer_lower_cylinder = Cylinder(radius=46, height=56, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    outer_upper_cylinder = Cylinder(radius=28, height=56, align=(Align.CENTER, Align.CENTER, Align.MAX))\\n\\n    # Inner frustum: large cylinder (lower) and small cylinder (upper) with a cone\\n    inner_lower_cylinder = Cylinder(radius=41, height=56, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    inner_upper_cylinder = Cylinder(radius=19, height=56, align=(Align.CENTER, Align.CENTER, Align.MAX))\\n\\n    # Annular rims (top and bottom)\\n\\n    # Bottom rim: A larger ring on the bottom\\n    with BuildSketch(Plane.XY.offset(0)):\\n        SlotOverall(overall_length=82, width=2*1)\\n        extrude(amount=1, mode=Mode.ADD)\\n\\n    # Top rim: A smaller ring on the top\\n    with BuildSketch(Plane.XY.offset(56)):\\n        SlotOverall(overall_length=48, width=2*1)\\n        extrude(amount=1, mode=Mode.ADD)\\n\\n    # Frustum construction\\n    outer_frustum = outer_lower_cylinder - Cone(bottom_radius=46, top_radius=28, height=56, mode=Mode.SUBTRACT)\\n    inner_frustum = inner_lower_cylinder - Cone(bottom_radius=41, top_radius=19, height=56, mode=Mode.SUBTRACT)\\n\\n    # Add the annular rims\\n    outer_frustum = outer_frustum + Locations((0, 0, 0)) * Box(width=82, length=2, height=1)\\n    outer_frustum = outer_frustum + Locations((0, 0, 56)) * Box(width=48, length=2, height=1)\\n\\n    # Subtract inner frustum from outer one to create hollow\\n    result = outer_frustum - inner_frustum\\n```To simplify and fix the previous approach, here's the correct way to create a hollow frustum with annular rims using build123d:\\n\\n```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Outer geometry\\n    outer_top = Cylinder(radius=28, height=56, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    outer_bottom = Cylinder(radius=46, height=56, align=(Align.CENTER, Align.CENTER, Align.MAX))\\n\\n    # Inner geometry\\n    inner_top = Cylinder(radius=19, height=56, align=(Align.CENTER, Align.CENTER, Align.MIN))\\n    inner_bottom = Cylinder(radius=41, height=56, align=(Align.CENTER, Align.CENTER, Align.MAX))\\n\\n    # Create a hollow frustum by subtracting inner from outer\\n    outer = outer_bottom - outer_top\\n    inner = inner_bottom - inner_top\\n    frustum = outer - inner\\n\\n    # Create the top rim\\n    with BuildSketch(Plane.XY.offset(55)):\\n        Circle(radius=29)  # Slightly larger than top OD/2 for rim\\n        Polygon((29, 0), (0, 29))  # Diagonal cut for flat rim\\n    extrude(amount=1, mode=Mode.ADD)\\n\\n    # Create the bottom rim\\n    with BuildSketch(Plane.XY.offset(1)):\\n        Circle(radius=42)  # Slightly larger than bottom OD/2 for rim\\n        Polygon((42, 0), (0, 42))  # Diagonal cut for flat rim\\n    extrude(amount=1, mode=Mode.ADD)\\n\\n    # Add rims to the frustum\\n    result = frustum + BuildPart().part\\n```Here's a more direct and clear way to create the hollow frustum with annular rims:\\n\\n```python\\nfrom build123d import *\\nfrom build123d import Mode, Align\\n\\nwith BuildPart() as part:\\n    # Create the outer frustum\\n\"}\n{\"id\": \"conical_shell-dc18813949185aa9a952\", \"reply\": \"```python\\nfrom build123d import *\\nimport math\\n\\n# Define the quadrilateral vertices in (radius, height) order\\nvertices = [\\n    (18, 0),    # Start point at radius 18, height 0\\n    (35, 63),   # End of first linear segment\\n    (31, 63),   # Second linear segment (top right to top left)\\n    (14, 0)     # End point back to radius 14, height 0\\n]\\n\\n# Create a sketch and define the quadrilateral profile\\nwith BuildSketch(Plane.XY) as sketch:\\n    # Create a closed polygon from the vertices\\n    polygon = sketch.Polygon(\\n        [(v[0], v[1]) for v in vertices],\\n        align=Align.CENTER  # Align to sketch origin\\n    )\\n    sketch.constrain(polygon.edges(), sketch.origin, RelativePosition.CENTER)\\n\\n# Revolve the sketch around the Z-axis to create the reducer\\nwith BuildPart() as part:\\n    reducer = sketch.revolve(\\n        axis=Axis.Z,\\n        angle=360,\\n        align=(Align.CENTER, Align.CENTER, Align.CENTER)  # Center the extrusion along Z\\n    )\\n\\n# Assign the finished part to result\\nresult = reducer\\n```\"}\n{\"id\": \"conical_shell-e3b029989b7b20edab4f\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Create the outer cone frustum\\n    outer_frustum = Frustum(bottom_radius=55, top_radius=38, height=35)\\n\\n    # Cut the inner tapered bore\\n    inner_frustum = Frustum(bottom_radius=49, top_radius=32, height=35, mode=Mode.SUBTRACT)\\n\\n    # Align the inner frustum with the outer one (aligned by default)\\n    result = outer_frustum & inner_frustum\\n\\n# The finished part is assigned to result\\n```\"}\n{\"id\": \"conical_shell-45446a1c52d3c96ccee7\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Flared pipe dimensions\\n    inner_height = 80\\n    inner_bottom_diameter = 50\\n    inner_top_diameter = 88\\n    wall_thickness = 4\\n\\n    # Generate the inner flared profile\\n    with BuildSketch(Plane.XY):\\n        # Bottom circle (at z=0)\\n        Circle(radius=inner_bottom_diameter / 2)\\n        # Top circle (at z=inner_height)\\n        Circle(radius=inner_top_diameter / 2).translate(z=inner_height)\\n\\n    # Sweep the inner profile along Z to create a tube\\n    inner_tube = Sweep(inner_height, mode=Mode.ADD)\\n\\n    # Create the outer flared profile with wall thickness\\n    with BuildSketch(Plane.XY):\\n        # Bottom outer circle\\n        Circle(radius=(inner_bottom_diameter + 2 * wall_thickness) / 2)\\n        # Top outer circle\\n        Circle(radius=(inner_top_diameter + 2 * wall_thickness) / 2).translate(z=inner_height)\\n\\n    outer_tube = Sweep(inner_height, mode=Mode.ADD)\\n\\n    # Subtract inner tube from outer tube to create the flared pipe walls\\n    flared_pipe = outer_tube - inner_tube\\n\\n    # Create and subtract the bottom end cap (open)\\n    with BuildSketch(Plane.XY.offset(z=0)):\\n        Circle(radius=(inner_bottom_diameter + 2 * wall_thickness) / 2 - 0.1)\\n    bottom_cap = extrude(amount=-0.1, mode=Mode.SUBTRACT)\\n\\n    # Create and subtract the top end cap (open)\\n    with BuildSketch(Plane.XY.offset(z=inner_height)):\\n        Circle(radius=(inner_top_diameter + 2 * wall_thickness) / 2 - 0.1)\\n    top_cap = extrude(amount=0.1, mode=Mode.SUBTRACT)\\n\\n    # Combine all parts\\n    result = flared_pipe - bottom_cap - top_cap\\n\\n# The result is the flared pipe with open ends and uniform wall thickness\\n```\"}\n{\"id\": \"conical_shell-0564e13a57840cca26df\", \"reply\": \"```python\\nfrom build123d import *\\n\\nwith BuildPart() as part:\\n    # Define the outer profile with taper\\n    outer_top = 42\\n    outer_bottom = 80\\n    outer_height = 49\\n    outer_taper_angle = (outer_bottom - outer_top) / (2 * outer_height)\\n\\n    # Create the outer surface (a conical frustum)\\n    outer_cone = Cone(bottom_radius=outer_bottom / 2,\\n                     top_radius=outer_top / 2,\\n                     height=outer_height,\\n                     mode=Mode.ADD)\\n\\n    # Create the inner passage (also a conical frustum, offset by 4mm)\\n    inner_top = outer_top - 8\\n    inner_bottom = outer_bottom - 8\\n    inner_cone = Cone(bottom_radius=inner_bottom / 2,\\n                     top_radius=inner_top / 2,\\n                     height=outer_height,\\n                     mode=Mode.ADD,\\n                     align=(Align.CENTER, Align.CENTER, Align.MIN))\\n\\n    # Subtract the inner cone from the outer cone to create the hollow reducer\\n    part = outer_cone - inner_cone\\n\\nresult = part.part\\n```\"}\n",
+    "grades": {
+      "results": [
+        {
+          "id": "v_support-2c326200154b131d949c",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-0eb329294f82e89e568e",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-4de0ea20f9c24e2e74f8",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-064431b86442f812699a",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "no_code",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-5531f6aa1501d753ac9f",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "v_support-b52d61b043e0b42893e2",
+          "family": "v_support",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-77b1018563cfd52b4b6f",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-6df79e25b927bab40d00",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0007035850442830458,
+          "iou": 0.2396694214876033,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.004892746572313135,
+          "boundary_max_mm": 14.230249470757707
+        },
+        {
+          "id": "tee_rail-d55ee8d340acfa695c6c",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-a51fd739e8f581b6ed25",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-1382e9a8debabb2bd910",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "tee_rail-1fa4203a2085d06e4dd9",
+          "family": "tee_rail",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-a728fa58e4dcf6bfab14",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-599f49c33753525928cc",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.005054150366504738,
+          "iou": 0.43301307539895856,
+          "error_class": "wrong_shape",
+          "boundary_agreement": 0.01945341705077487,
+          "boundary_max_mm": 14.778689661290489
+        },
+        {
+          "id": "eye_link-caf0848f7e20218c63c0",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-209b6afdef2c613add08",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-2503cf6605b832042347",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "eye_link-76e9137d129717b0ccbe",
+          "family": "eye_link",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-febc7d4095e21b5f6c3b",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-dc6ef49090d16fdc00b7",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-2f8dde5ccb0c2a649812",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-4a728b4d03c6fc512e9c",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-0d9a084028fd1b70d4f5",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "toroidal_seal-a65f2ebb1c1b2417bff4",
+          "family": "toroidal_seal",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-1f71c75d3256ea1aca4f",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-d878e23ecaf7d4898152",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "import_error",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-dcb109741a3f764db6e2",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-3c1724673aa136e2e1f5",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-74c3bc371c851325d890",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "arched_lug-d736ae6ee106c468ee7e",
+          "family": "arched_lug",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-5f3fff59e8d861f62b91",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-f6fd7eec0f4f1ac1677c",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "no_code",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-dc18813949185aa9a952",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-e3b029989b7b20edab4f",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-45446a1c52d3c96ccee7",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        },
+        {
+          "id": "conical_shell-0564e13a57840cca26df",
+          "family": "conical_shell",
+          "passed": false,
+          "score": 0.0,
+          "iou": null,
+          "error_class": "exception",
+          "boundary_agreement": null,
+          "boundary_max_mm": null
+        }
+      ],
+      "summary": {
+        "overall": {
+          "count": 36,
+          "pass_rate": 0.0,
+          "mean_score": 0.0001599370947441051,
+          "error_class_counts": {
+            "exception": 22,
+            "import_error": 10,
+            "no_code": 2,
+            "wrong_shape": 2
+          }
+        },
+        "by_family": {
+          "arched_lug": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0,
+            "error_class_counts": {
+              "exception": 4,
+              "import_error": 2
+            }
+          },
+          "conical_shell": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0,
+            "error_class_counts": {
+              "exception": 5,
+              "no_code": 1
+            }
+          },
+          "eye_link": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0008423583944174564,
+            "error_class_counts": {
+              "exception": 3,
+              "import_error": 2,
+              "wrong_shape": 1
+            }
+          },
+          "tee_rail": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0001172641740471743,
+            "error_class_counts": {
+              "exception": 3,
+              "import_error": 2,
+              "wrong_shape": 1
+            }
+          },
+          "toroidal_seal": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0,
+            "error_class_counts": {
+              "exception": 5,
+              "import_error": 1
+            }
+          },
+          "v_support": {
+            "count": 6,
+            "pass_rate": 0.0,
+            "mean_score": 0.0,
+            "error_class_counts": {
+              "exception": 2,
+              "import_error": 3,
+              "no_code": 1
+            }
+          }
+        }
+      }
+    },
+    "vllm_log": "(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347] \n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347]        \u2588     \u2588     \u2588\u2584   \u2584\u2588\n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347]  \u2584\u2584 \u2584\u2588 \u2588     \u2588     \u2588 \u2580\u2584\u2580 \u2588  version 0.32.0\n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   mistralai/Ministral-3-8B-Instruct-2512-BF16\n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347]    \u2580\u2580  \u2580\u2580\u2580\u2580\u2580 \u2580\u2580\u2580\u2580\u2580 \u2580     \u2580\n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:347] \n(APIServer pid=172) INFO 12-11 21:20:15 [api_utils.py:286] non-default args: {'model_tag': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'chat_template': '/tmp/halo-cad-eval-a5qdlu1l/output/chat_template.jinja', 'host': '127.0.0.1', 'port': 53420, 'model': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'tokenizer': 'mistralai/Ministral-3-8B-Instruct-2512-BF16', 'tokenizer_mode': 'hf', 'dtype': 'bfloat16', 'seed': 1, 'revision': 'fb3313d27dd71163eb24636a1845883489b542f2', 'tokenizer_revision': 'fb3313d27dd71163eb24636a1845883489b542f2', 'max_model_len': 4096, 'served_model_name': ['cad-model-29f12204a43fb362'], 'config_format': 'hf', 'generation_config': 'vllm', 'load_format': 'hf', 'gpu_memory_utilization': 0.8, 'max_num_seqs': 16}\n(APIServer pid=172) INFO 12-11 21:20:28 [model.py:733] Resolved architecture: Mistral3ForConditionalGeneration\n(APIServer pid=172) INFO 12-11 21:20:28 [model.py:2152] Using max model len 4096\n\nFetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]\nFetching 13 files:  38%|\u2588\u2588\u2588\u258a      | 5/13 [00:00<00:00, 29.40it/s]\nFetching 13 files:  62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 8/13 [00:00<00:00, 23.05it/s]\nFetching 13 files:  85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 11/13 [00:00<00:00, 15.22it/s]\nFetching 13 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13/13 [00:00<00:00, 11.50it/s]\nFetching 13 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13/13 [00:00<00:00, 14.15it/s]\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(APIServer pid=172) INFO 12-11 21:20:31 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.\n(APIServer pid=172) INFO 12-11 21:20:31 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(APIServer pid=172) INFO 12-11 21:20:44 [base.py:280] Multi-modal warmup completed in 6.346s\n(EngineCore pid=237) INFO 12-11 21:20:47 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='mistralai/Ministral-3-8B-Instruct-2512-BF16', speculative_config=None, tokenizer='mistralai/Ministral-3-8B-Instruct-2512-BF16', skip_tokenizer_init=False, tokenizer_mode=hf, revision=fb3313d27dd71163eb24636a1845883489b542f2, tokenizer_revision=fb3313d27dd71163eb24636a1845883489b542f2, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=hf, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1, served_model_name=cad-model-29f12204a43fb362, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)\n(EngineCore pid=237) INFO 12-11 21:20:48 [nccl.py:27] Found nccl from environment variable VLLM_NCCL_SO_PATH=/usr/local/lib/python3.12/dist-packages/nvidia/nccl/lib/libnccl.so.2\n(EngineCore pid=237) INFO 12-11 21:20:50 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_b5216901767a4c09a31a1f280a565944 backend=nccl\n(EngineCore pid=237) INFO 12-11 21:20:50 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n(EngineCore pid=237) INFO 12-11 21:20:50 [gpu_worker.py:518] Using V2 Model Runner\n(EngineCore pid=237) INFO 12-11 21:20:51 [model_runner.py:392] Loading model from scratch...\n(EngineCore pid=237) INFO 12-11 21:20:51 [cuda.py:565] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention\n(EngineCore pid=237) INFO 12-11 21:20:51 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.\n(EngineCore pid=237) INFO 12-11 21:20:53 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].\n(EngineCore pid=237) INFO 12-11 21:20:53 [flash_attn.py:1117] Using FlashAttention version 3\n(EngineCore pid=237) INFO 12-11 21:20:53 [base_loader.py:82] Initializing model took 2.705297 seconds\n(EngineCore pid=237) INFO 12-11 21:20:54 [weight_utils.py:1108] Filesystem type for checkpoints: 9P. Checkpoint size: 16.61 GiB. Available RAM: 1017.25 GiB.\n(EngineCore pid=237) INFO 12-11 21:20:54 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n\nLoading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:08,  2.86s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:05<00:05,  2.81s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:08<00:02,  2.76s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:09<00:00,  2.30s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:09<00:00,  2.48s/it]\n\n(EngineCore pid=237) INFO 12-11 21:21:04 [default_loader.py:501] Loading weights took 9.99 seconds\n(EngineCore pid=237) INFO 12-11 21:21:06 [model_runner.py:424] Model loading took 16.74 GiB memory and 15.372794 seconds\n(EngineCore pid=237) INFO 12-11 21:21:06 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.\n(EngineCore pid=237) WARNING 12-11 21:21:06 [torch_utils.py:283] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.\n(EngineCore pid=237) INFO 12-11 21:21:06 [utils.py:347] Using LBNHC KV cache layout.\n\nFetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]\nFetching 13 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 13/13 [00:00<00:00, 1951.61it/s]\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n[transformers] The tokenizer you are loading from '/__modal/volumes/vo-p8rzojDMen3i548ytyLKpf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.\n(EngineCore pid=237) INFO 12-11 21:21:11 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 8192 tokens, and profiled with 2 image items of the maximum feature size.\n(EngineCore pid=237) INFO 12-11 21:21:14 [monitor.py:40] [backbone] Starting torch.compile\n(EngineCore pid=237) INFO 12-11 21:21:20 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/39d855c0b0/rank_0_0/backbone for vLLM's torch.compile\n(EngineCore pid=237) INFO 12-11 21:21:20 [backends.py:1166] [backbone] Dynamo bytecode transform time: 5.68 s\n(EngineCore pid=237) INFO 12-11 21:21:27 [backends.py:398] [backbone] Compiling a graph for compile range (1, 8192) takes 7.43 s\n(EngineCore pid=237) INFO 12-11 21:21:31 [backends.py:927] collected artifacts: 35 entries, 4 artifacts, 6457296 bytes total\n(EngineCore pid=237) INFO 12-11 21:21:31 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/d9e848efe6eecbb46b527539e70a5aabcbd73cb4907448cb0f5df328471f1ccc/rank_0_0/model\n(EngineCore pid=237) INFO 12-11 21:21:31 [monitor.py:62] [backbone] torch.compile took 17.22 s in total\n(EngineCore pid=237) INFO 12-11 21:21:31 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.05 s\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  14%|\u2588\u258d        | 1/7 [00:00<00:00,  7.32it/s]\nCapturing CUDA graphs (PIECEWISE):  43%|\u2588\u2588\u2588\u2588\u258e     | 3/7 [00:00<00:00,  9.93it/s]\nCapturing CUDA graphs (PIECEWISE):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 5/7 [00:00<00:00, 11.11it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7/7 [00:00<00:00, 12.50it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7/7 [00:00<00:00, 11.56it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 19.25it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:00<00:00, 19.18it/s]\n(EngineCore pid=237) INFO 12-11 21:21:36 [model_runner.py:1127] Graph capturing finished in 2 secs, took 0.09 GiB\n(EngineCore pid=237) INFO 12-11 21:21:37 [gpu_worker.py:759] Available KV cache memory: 93.77 GiB\n(EngineCore pid=237) INFO 12-11 21:21:37 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8000 is equivalent to --gpu-memory-utilization=0.7992 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8008. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.\n(EngineCore pid=237) INFO 12-11 21:21:37 [kv_cache_utils.py:2327] GPU KV cache size: 722,976 tokens, Maximum concurrency for 4,096 tokens per request: 176.51x\n(EngineCore pid=237) INFO 12-11 21:21:37 [kernel_warmup.py:176] JIT kernel warmup starting.\n(EngineCore pid=237) INFO 12-11 21:21:37 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.\n(EngineCore pid=237) INFO 12-11 21:21:37 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n(EngineCore pid=237) INFO 12-11 21:21:37 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/c3d2ca254c7d3d2e8e690368bb33623b128e2686d1821c1244b42bb3336e9a89/autotune_configs_dp0_rank0.json\n2026-12-11 21:21:37,769 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...\n(EngineCore pid=237) INFO 12-11 21:21:37 [kernel_warmup.py:367] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).\n2026-12-11 21:21:37,862 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends\n\nCapturing CUDA graphs (PIECEWISE):   0%|          | 0/7 [00:00<?, ?it/s]\nCapturing CUDA graphs (PIECEWISE):  29%|\u2588\u2588\u258a       | 2/7 [00:00<00:00, 14.14it/s]\nCapturing CUDA graphs (PIECEWISE):  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 4/7 [00:00<00:00, 13.24it/s]\nCapturing CUDA graphs (PIECEWISE):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 6/7 [00:00<00:00, 14.02it/s]\nCapturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7/7 [00:00<00:00, 14.58it/s]\n\nCapturing CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]\nCapturing CUDA graphs (FULL):  60%|\u2588\u2588\u2588\u2588\u2588\u2588    | 3/5 [00:00<00:00, 25.14it/s]\nCapturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 5/5 [00:00<00:00, 28.07it/s]\n(EngineCore pid=237) INFO 12-11 21:21:42 [model_runner.py:1127] Graph capturing finished in 2 secs, took 0.06 GiB\n(EngineCore pid=237) INFO 12-11 21:21:42 [gpu_worker.py:971] CUDA graph pool memory: 0.06 GiB (actual), 0.11 GiB (estimated), difference: 0.04 GiB (69.7%).\n(EngineCore pid=237) INFO 12-11 21:21:42 [gpu_worker.py:1034] Free memory on device (139.3/139.81 GiB) on startup. Desired GPU memory utilization is (0.8, 111.85 GiB). Actual usage is 17.08 GiB for consumed memory (weights + non-torch), 1.0 GiB for peak activation, and 0.06 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=100458978919` (93.56 GiB) to fit into requested memory, or `--kv-cache-memory=129931212800` (121.01 GiB) to fully utilize gpu memory. Current kv cache memory in use is 93.77 GiB.\n(EngineCore pid=237) INFO 12-11 21:21:43 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n(EngineCore pid=237) INFO 12-11 21:21:44 [core.py:395] init engine (profile, create kv cache, warmup model) took 38.00 s (compilation: 17.22 s)\n(EngineCore pid=237) INFO 12-11 21:21:44 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n(APIServer pid=172) INFO 12-11 21:21:44 [entry.py:136] Supported tasks: ['generate']\n(APIServer pid=172) INFO 12-11 21:21:44 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.\n(APIServer pid=172) INFO 12-11 21:21:44 [hf.py:648] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.\n(APIServer pid=172) WARNING 12-11 21:21:44 [serving.py:262] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.\n(APIServer pid=172) INFO 12-11 21:21:44 [entry.py:140] Starting vLLM server on http://127.0.0.1:53420\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:186] Available routes are:\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /openapi.json, Methods: GET, HEAD\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /docs, Methods: GET, HEAD\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: GET, HEAD\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /redoc, Methods: GET, HEAD\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /load, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /version, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /kv_event_sources, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /health, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /metrics, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /tokenize, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /detokenize, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/models, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/systemone, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /ping, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /ping, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /invocations, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/chat/completions, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/chat/completions/batch, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/responses, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/responses/{response_id}, Methods: GET\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/responses/{response_id}/cancel, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/completions, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/messages, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/messages/count_tokens, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /generative_scoring, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /is_scaling_elastic_ep, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/messages/render, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/completions/render, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/responses/render, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=172) INFO 12-11 21:21:44 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [172]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:17391 - \"GET /v1/models HTTP/1.1\" 200 OK\n(EngineCore pid=237) WARNING 12-11 21:21:45 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=237) WARNING 12-11 21:21:46 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=237) WARNING 12-11 21:21:47 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\n(EngineCore pid=237) WARNING 12-11 21:21:47 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\nINFO:     127.0.0.1:50759 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:28433 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:20001 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:43661 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:41202 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:65086 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:40251 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:58767 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:42072 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:59816 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:65346 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:17526 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:58417 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:26838 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:60954 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:37184 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48592 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:59023 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:24217 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48457 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:48668 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44328 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44487 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=172) INFO 12-11 21:21:55 [loggers.py:335] Engine 000: Avg prompt throughput: 290.1 tokens/s, Avg generation throughput: 1421.2 tokens/s, Running: 13 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%, Prefix cache hit rate: 84.3%\nINFO:     127.0.0.1:47949 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:54087 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:55949 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:53999 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:62371 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46526 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:16107 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:52140 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:56530 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:36562 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:44890 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:19809 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:30014 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(EngineCore pid=237) INFO 12-11 21:22:02 [core.py:1454] [shutdown] EngineCore: trigger received signal=SIGTERM\n(APIServer pid=172) INFO 12-11 21:22:02 [launcher.py:254] [shutdown] API server: shutdown triggered\n(EngineCore pid=237) INFO 12-11 21:22:02 [core.py:1635] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=237) INFO 12-11 21:22:02 [core.py:1666] [shutdown] EngineCore: request processing complete; starting resource teardown\n(APIServer pid=172) INFO 12-11 21:22:02 [launcher.py:270] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(EngineCore pid=237) INFO 12-11 21:22:02 [core.py:1499] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=172) INFO 12-11 21:22:02 [core_client.py:770] [shutdown] MPClient: start timeout=0s\n(APIServer pid=172) INFO 12-11 21:22:02 [core_client.py:772] [shutdown] MPClient: stopping engine manager\n(APIServer pid=172) INFO 12-11 21:22:02 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=172) WARNING 12-11 21:22:02 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=172) WARNING 12-11 21:22:02 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 237\n(APIServer pid=172) INFO 12-11 21:22:02 [core_client.py:774] [shutdown] MPClient: engine manager stopped\n(APIServer pid=172) INFO 12-11 21:22:02 [core_client.py:775] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=172) INFO 12-11 21:22:02 [core_client.py:777] [shutdown] MPClient: complete\n(APIServer pid=172) INFO 12-11 21:22:02 [launcher.py:279] [shutdown] API server: engine client stopped\n(APIServer pid=172) INFO 12-11 21:22:02 [launcher.py:282] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=172) INFO 12-11 21:22:02 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\n/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n"
+  }
+}
