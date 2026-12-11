@@ -1,0 +1,20 @@
+{
+  "training": "One composition run. Same v3b base, two-epoch schedule, seed 42 and general rows. Compare only checkpoint-1267 to B1.",
+  "train_cad_sha256": "8ffc8b46c0e586a35becaa00561a94039dbd8e56f8fe5c4d5a9dac549c135563",
+  "dev_sha256": "f677ac9beb79eb50307d439c7b2bdf2c5b92994459ac1985df73232616d617e9",
+  "dev_seed": 1,
+  "b1_passes": 227,
+  "dev_items": 300,
+  "selection": "Keep B1 unless the challenger gains at least 5 percentage points on dev and the two-sided exact paired sign test gives p < 0.05. A qualifying model must pass all four general regression screens both with and without a system prompt using the existing max(5 pp, 2 paired SE) drop threshold against base. No test split enters selection.",
+  "assessment": "After selection, compare the base, B1 and the challenger on the independent split at seed 1. Report all outcomes. No retries based on score.",
+  "independent_sha256": "159173facc76c19e9cb26cc1b6cd4b5af3375db0b05ad78832e9edd0ec3a8b20",
+  "independent_items": 36,
+  "families": {
+    "v_support": 6,
+    "tee_rail": 6,
+    "eye_link": 6,
+    "toroidal_seal": 6,
+    "arched_lug": 6,
+    "conical_shell": 6
+  }
+}
