@@ -1,0 +1,91 @@
+{
+  "command": [
+    "halo",
+    "launch",
+    "sft",
+    "competition/configs/cad-sft-ministral3-8b-lora-v3b.yaml",
+    "-n",
+    "1",
+    "--report_to=none",
+    "--max_steps=2"
+  ],
+  "checkpoints": [
+    {
+      "path": "/tmp/cad-release-9j42i6pe/checkpoints/checkpoint-2",
+      "steps": 2,
+      "epoch": 0.0015791551519936833,
+      "training_log": [
+        {
+          "entropy": 0.3437381077961749,
+          "epoch": 0.0007895775759968417,
+          "grad_norm": 3.09375,
+          "learning_rate": 0.0,
+          "loss": 0.48296135663986206,
+          "mean_token_accuracy": 0.8893072289156626,
+          "num_attended_tokens_seen": 5238.0,
+          "num_unmasked_output_tokens_seen": 1328,
+          "parallelism/dp_size": 1,
+          "step": 1
+        },
+        {
+          "entropy": 0.48994581590927816,
+          "epoch": 0.0015791551519936833,
+          "grad_norm": 4.1875,
+          "learning_rate": 1.5625e-06,
+          "loss": 0.6187314391136169,
+          "mean_token_accuracy": 0.8404746209624259,
+          "num_attended_tokens_seen": 10920.0,
+          "num_unmasked_output_tokens_seen": 2845,
+          "parallelism/dp_size": 1,
+          "step": 2
+        }
+      ]
+    }
+  ],
+  "seconds": 221.38761938800002,
+  "gpu_peak_sampled_mib": 26420,
+  "provenance": {
+    "started_at": "2026-12-11T20:42:20.744321+00:00",
+    "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "gpu_free_mib": "NVIDIA H200, 143166",
+    "modal_call": "fc-01M9KDESH7DRV50TWH746614GB",
+    "hf_token": false,
+    "empty_hf_home": true,
+    "vllm_no_usage_stats": true,
+    "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+    "manifest_sha256": "9f75f9200194c944d4e261b87ef62a52ef5a093fe1ab39a0d96e146f2fc5cc19",
+    "recipe_sha256": "678e2ebe393540cfbc29780b2d487224f891cda23264d0bc547ee350bbc86e48",
+    "runner_sha256": "6e2b8970f89e14e850cd9b91619291bec78be2525a110c7ff3a4c3cca340a245",
+    "venue_sha256": "776560e29a10bcf638a4ae5fde50967135642304a25e1c29abcb2b28598ae400",
+    "source_sha256": {
+      "competition/cad/README.md": "e46b9acb58cbeffa131763dfc9fe6791e79a406905aa494375530f029d0dd894",
+      "competition/cad/__init__.py": "ab3e7bae94fc5c8b9523929af7d0422461b0c893b4bca44f664406480d925cfa",
+      "competition/cad/_candidate.py": "0b9f9078dae16036ebcecc6b9ac2a080daf241b212e4e8b4f35bbe77fc116e60",
+      "competition/cad/_compare.py": "521f1a534df539055c39c37095ab012ffa9d7a30c753b8741dbb8fc2fbe13cd9",
+      "competition/cad/bootstrap.sh": "160dfb2081fd26b8c556a1cb51421a87af4dab7d79f9ec870f57e430a9922013",
+      "competition/cad/compose.py": "4d461facdf1c3c4eaa4f5a69a21f6d0d54ece2c9185402d3d9ae24c12cb1c533",
+      "competition/cad/debs-noble-amd64.txt": "69d1a90af8672b640df4842fd8d65a2ef66a52766b654573fd3b333e1f844031",
+      "competition/cad/families.py": "6a5c0e9ca17eadc4a42440b67ea3987cc808931a052b0866fe875939ff76eb3c",
+      "competition/cad/generate.py": "0ec6d97b85d7ce8df0079cd31284be1120b8041a14f0f06eb2f66442e91505ff",
+      "competition/cad/geometry.py": "96d9305f0a538b3ee66c968a8a2af61c4bd224c8a0a5010fd61e600a70fed79f",
+      "competition/cad/grade.py": "0dd92b3e21b4256d4d32422dc2e497ddacf9aebd8d2d0f967fcc4fa1e2098ea9",
+      "competition/cad/holdout.py": "9f84311bce68d9147d7770b80e4aed1cdcf3ae34ed4fafbb4d28ea4a623302af",
+      "competition/cad/prompt.py": "602d1384d2ba1e273a739ceabd0cdede0d5745801d22b13f0c8fb6b80f107988",
+      "competition/cad/requirements-linux-x86_64-py312.txt": "5a1d167c55517462b95df48050f25f6248b88ab458809556d55a092103f8a3f1",
+      "competition/configs/cad-sft-ministral3-8b-lora-compose.yaml": "5b4c8f6de95c2bb7d2ad27a4897dc00b96b0775caec448471f509e45314e1651",
+      "competition/configs/cad-sft-ministral3-8b-lora-hub.yaml": "ec6caec32e6095875f7c91043f0f2857556f762d046eb024b68fde99d3558109",
+      "competition/configs/cad-sft-ministral3-8b-lora-mix1.yaml": "3ceb204470671bd060e477254531f6622eeff3ee466d01b4e7a26acfe617854a",
+      "competition/configs/cad-sft-ministral3-8b-lora-mix2.yaml": "377cf1b342e0d992322813b0f1a4c114c6a28fee2e541f6039efaa525d5fc492",
+      "competition/configs/cad-sft-ministral3-8b-lora-v3a.yaml": "1327d386c11b8e0dd0b1189a49bf79d597ed6fc084c93d6de2af2e56725d2637",
+      "competition/configs/cad-sft-ministral3-8b-lora-v3b.yaml": "678e2ebe393540cfbc29780b2d487224f891cda23264d0bc547ee350bbc86e48",
+      "competition/sft/distill.py": "853fce05c8419783fa09fdbcef38333fae87a1ecc1406cdc30eec8b806de1af3",
+      "competition/sft/render.py": "56453c10b293b757760735d02b641e1a592f8b1db7c67394f4bc627cfbab72f3",
+      "competition/sft/toolace.py": "80e8fcf96eaf3001a1a23d4ff34bf3ae6e9156ea2f87f0569322969565707c30",
+      "competition/submission.yaml": "9f75f9200194c944d4e261b87ef62a52ef5a093fe1ab39a0d96e146f2fc5cc19"
+    },
+    "command": "halo launch sft competition/configs/cad-sft-ministral3-8b-lora-v3b.yaml -n 1 --report_to=none",
+    "seed": 42,
+    "dataset": "hf://datasets/sybeeria/halo-cad-sft@9d061d60cd225f0f00b1e2eecfc246b82d9ecab7/v3/train_messages.jsonl",
+    "smoke_adapter_sha256": "df32809654d8f68eacea153d0e55341c44530ed72d3db7163d6ae95593c40af6"
+  }
+}

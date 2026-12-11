@@ -97,12 +97,12 @@
     <div>
       <p class="eyebrow"><i></i> First attempt · 600 designs</p>
       <h2>How often did it build the right shape?</h2>
-      <p>We scored every attempt, including broken programs. The same 600 designs ran at three sampling seeds. A separate training run shows how much the result can move.</p>
+      <p>We scored every attempt, including broken programs. We ran the public base and adapter on the same 600 designs at three sampling seeds. Training the same recipe again gave a lower score.</p>
     </div>
     <div>
       <div class="bars">@@BARS@@</div>
-      <small>Original study · 1,800 attempts per model · 0–100% scale</small>
-      <p>We saw first-seed results for these designs during checkpoint selection. On a blind set of 200 bearing housings the adapter passed zero designs on all three seeds.</p>
+      <small>1,800 attempts per model · 0–100% scale</small>
+      <p>The public adapter matched the original total in a clean rerun. We saw results on these designs during checkpoint selection. B1 passed zero of 200 blind bearing housings on every seed.</p>
       <a class="plain" href="#methods">See transfer tests and reruns ↓</a>
     </div>
   </div>
@@ -129,6 +129,7 @@
       <a href="https://huggingface.co/sybeeria/halo-cad-ministral3-8b-lora" target="_blank" rel="noopener">Adapter ↗</a>
       <a href="https://huggingface.co/datasets/sybeeria/halo-cad-sft" target="_blank" rel="noopener">Training data ↗</a>
       <a href="https://huggingface.co/datasets/sybeeria/halo-cad-eval" target="_blank" rel="noopener">Evaluation data ↗</a>
+      <a href="scores.csv" download>Per-design scores ↓</a>
       <a href="writeup.md" download>Full report ↓</a>
     </div>
     @@ARTICLE@@

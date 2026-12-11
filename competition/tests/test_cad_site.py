@@ -1,14 +1,19 @@
+import csv
 import json
 from html import unescape
 
 import pytest
 
 pytest.importorskip("markdown_it")
-from competition.demo.build_site import RESULTS, article, bars, bracket, edit_marks  # noqa: E402
+from competition.demo.build_site import RESULTS, article, benchmark, bracket, edit_marks  # noqa: E402
 
 
 def test_site_counts_archived_designs():
-    chart = bars()
+    chart, export = benchmark()
+    rows = list(csv.DictReader(export.splitlines()))
+    assert len(rows) == 9000
+    assert len({(r["run"], r["model"], r["seed"], r["id"]) for r in rows}) == 9000
+    assert sum(r["passed"] == "True" for r in rows if r["model"] == "B1" and r["run"] == "public") == 655
     assert [label.split("</b>")[0] for label in chart.split("<b>")[1:]] == [
         "1 / 1,800 &nbsp; 0.06%",
         "655 / 1,800 &nbsp; 36.39%",
