@@ -8,6 +8,7 @@ import argparse
 import csv
 import json
 import re
+from collections import Counter
 from html import escape
 from io import StringIO
 from pathlib import Path
@@ -19,7 +20,22 @@ from markdown_it import MarkdownIt
 HERE = Path(__file__).resolve().parent
 SPACE = HERE / "space"
 RESULTS = HERE.parent / "results"
-MEDIA = ("pocket-block.png", "edit-height.png", "live.jpg", "halo-cad-demo.mp4", "bracket-proof.json")
+MEDIA = (
+    "pocket-block.png",
+    "edit-height.png",
+    "live.jpg",
+    "halo-cad-demo.mp4",
+    "bracket-proof.json",
+    "repair-proof.json",
+)
+PLANS = {
+    "first": "One program",
+    "repair1": "One + optional repair",
+    "rank2": "Best of two",
+    "rank4": "Best of four",
+    "repair4": "Four + optional repair",
+    "rank5": "Best of five",
+}
 
 
 def read_json(path):
@@ -65,21 +81,122 @@ def benchmark():
 
 
 def edit_marks():
-    cases = read_json(RESULTS / "editability.json")["cases"]
-    states = []
-    for case in cases:
+    trial = read_json(RESULTS / "study/editor.json")
+    pilot = read_json(RESULTS / "editability.json")["cases"]
+    rows = {(case["id"], row["seed"]): row for case in trial["cases"] for row in case["models"]["shipped/b1"]}
+    if (
+        len(trial["cases"]) != 600
+        or len(rows) != 1800
+        or any([row["seed"] for row in case["models"]["shipped/b1"]] != [1, 2, 3] for case in trial["cases"])
+    ):
+        raise ValueError("Expected one B1 reply per design and seed")
+    for case in pilot:
         result = case["models"]["shipped/b1"]
-        if result["original"] != "ok":
-            states.append("failed")
-        elif result["outcome"] == "ambiguous_spec":
-            states.append("ambiguous")
-        elif result["outcome"] == "ok" and result["step"]["passed"]:
-            states.append("passed")
+        if result["outcome"] != rows[case["id"], 1]["outcome"] or (
+            result["outcome"] == "ok" and not result["step"]["passed"]
+        ):
+            raise ValueError("The editor replay differs from the original pilot")
+    totals = Counter()
+    pilot_counts = Counter(case["models"]["shipped/b1"]["outcome"] for case in pilot)
+    for row in rows.values():
+        if row["original"] != "ok":
+            totals["failed"] += 1
+        elif row["outcome"] == "ambiguous_spec":
+            totals["ambiguous"] += 1
+        elif row["outcome"] == "ok" and row["edited"]["passed"]:
+            exports = (row["before_export"], row["after_export"])
+            if (
+                any(
+                    "error" in res or res["iou"] < 0.9999 or not re.fullmatch("[a-f0-9]{64}", res["step_sha256"])
+                    for res in exports
+                )
+                or exports[0]["step_sha256"] == exports[1]["step_sha256"]
+            ):
+                raise ValueError("Check both re-imported STEP files")
+            totals["passed"] += 1
         else:
-            raise ValueError(f"Check edit result for {case['id']}")
-    if (len(states), states.count("passed"), states.count("ambiguous")) != (51, 20, 1):
-        raise ValueError("Update the edit totals in the writeup and gallery")
-    return "".join(f'<i class="{state}"></i>' for state in sorted(states, key=("passed", "ambiguous", "failed").index))
+            raise ValueError(f"Check edit result {row['outcome']}")
+    if (len(pilot), pilot_counts["ok"], pilot_counts["ambiguous_spec"]) != (51, 20, 1):
+        raise ValueError("Update the edit pilot figures")
+    if totals != {"passed": 624, "ambiguous": 31, "failed": 1145}:
+        raise ValueError("Update the editor totals in the writeup and gallery")
+    # Paint one square per trial without adding 1,800 DOM nodes.
+    spans = []
+    start = 0
+    for state in ("passed", "ambiguous", "failed"):
+        stop = start + totals[state]
+        while start < stop:
+            row, col = divmod(start, 60)
+            n = min(60 - col, stop - start)
+            spans.append(f'<rect class="{state}" x="{5 * col}" y="{5 * row}" width="{5 * n}" height="5"/>')
+            start += n
+    return (
+        '<svg viewBox="0 0 300 150" width="100%" aria-hidden="true">'
+        '<defs><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse">'
+        '<rect width="4" height="4" fill="white"/></pattern>'
+        '<mask id="grid"><rect width="300" height="150" fill="url(#dot)"/></mask></defs>'
+        + '<g mask="url(#grid)">'
+        + "".join(spans)
+        + "</g></svg>"
+    )
+
+
+def study_table():
+    results = read_json(RESULTS / "study/summary.json")
+    endpoints = [
+        ("Workshop · closed solid", "shop_closed", 120),
+        ("Workshop · correct shape", "shop", 120),
+        ("Revised · correct shape", "shop_change", 30),
+        ("CADBench · closed solid", "cadbench", 105),
+        ("Text2CAD · closed solid", "text2cad_bench", 105),
+        ("L1 subset · correct shape", "audit", 33),
+    ]
+    plans = []
+    for key, name in PLANS.items():
+        arms = [results[model][key] for model in ("base", "b1")]
+        rows = []
+        for label, metric, total in endpoints:
+            cells = []
+            for arm in arms:
+                if metric == "shop_closed":
+                    count = arm[metric]
+                else:
+                    count = arm[metric]["passed"]
+                    if arm[metric]["n"] != total or sum(arm[metric]["per_seed"]) != count:
+                        raise ValueError(f"Mismatched study result for {key} {metric}")
+                if not 0 <= count <= total:
+                    raise ValueError(f"Invalid study count for {key} {metric}")
+                cells.append(f"<td><b>{count}</b> / {total}</td>")
+            rows.append(f'<tr><th scope="row">{label}</th>{"".join(cells)}</tr>')
+        totals = [sum(group["programs"] for group in arm["usage"].values()) for arm in arms]
+        caption = f"Programs sampled across 360 trials · Base {totals[0]:,} · B1 {totals[1]:,}"
+        hidden = "" if key == "first" else " hidden"
+        plans.append(
+            f'<table data-plan="{key}" aria-label="{name}"{hidden}>'
+            f"<caption>{caption}</caption><thead><tr><th>Test</th><th>Base</th><th>B1</th></tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table>"
+        )
+    return {
+        "PLANS": "".join(f'<option value="{key}">{label}</option>' for key, label in PLANS.items()),
+        "STUDY": "\n".join(plans),
+    }
+
+
+def workbench_url(value):
+    if value == "/editor/":
+        return value
+    url = urlsplit(value)
+    if (
+        url.scheme != "https"
+        or not url.hostname
+        or url.username is not None
+        or url.password is not None
+        or url.path not in ("", "/", "/editor", "/editor/")
+        or url.query
+        or url.fragment
+    ):
+        raise ValueError("Use an HTTPS demo origin without credentials, or /editor/ for local previews")
+    return f"https://{url.netloc}/editor/"
 
 
 def article(source):
@@ -118,18 +235,17 @@ def bracket(gallery):
 
 
 def build_site(writeup, gallery, output, ui_url, embed=False):
-    url = urlsplit(ui_url)
-    if url.scheme != "https" or not url.hostname or url.username or url.password:
-        raise ValueError("Use an HTTPS demo URL without credentials")
+    ui_url = workbench_url(ui_url)
     source = writeup.read_text(encoding="utf-8")
     bars, scores = benchmark()
     params = {
         **bracket(gallery),
+        **study_table(),
         "BARS": bars,
         "MARKS": edit_marks(),
         "ARTICLE": article(source),
         "URL": escape(ui_url, quote=True),
-        "EMBED": '<button type="button" id="load" class="plain">Load here ↓</button>' if embed else "",
+        "EMBED": '<button type="button" id="load" class="plain">Open below ↓</button>' if embed else "",
     }
     page = re.sub(r"@@(\w+)@@", lambda hit: params[hit[1]], (SPACE / "index.html").read_text())
     media = [*MEDIA, *(f"bracket-{h}.{ext}" for h in (48, 62) for ext in ("step", "py"))]
@@ -138,6 +254,8 @@ def build_site(writeup, gallery, output, ui_url, embed=False):
     for name in set(media + images):
         copyfile(gallery / name, output / "gallery" / name)
     copyfile(RESULTS / "editability.json", output / "gallery/editability.json")
+    for name in ("trials.csv", "summary.json", "editor.json", "controls.json"):
+        copyfile(RESULTS / "study" / name, output / "gallery" / name)
     for name in ("README.md", "style.css", "viewer.js"):
         copyfile(SPACE / name, output / name)
     copyfile(writeup, output / "writeup.md")

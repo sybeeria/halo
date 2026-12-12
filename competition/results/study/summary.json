@@ -1,0 +1,2120 @@
+{
+  "b1": {
+    "first": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 28,
+        "n": 105,
+        "passed": 58,
+        "per_seed": [
+          21,
+          22,
+          15
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 2,
+          "n": 24,
+          "passed": 5,
+          "per_seed": [
+            2,
+            2,
+            1
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 5,
+        "per_seed": [
+          2,
+          2,
+          1
+        ]
+      },
+      "shop": {
+        "ever": 6,
+        "n": 120,
+        "passed": 15,
+        "per_seed": [
+          5,
+          5,
+          5
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 82,
+      "text2cad_bench": {
+        "ever": 24,
+        "n": 105,
+        "passed": 57,
+        "per_seed": [
+          20,
+          16,
+          21
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 105
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 120
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 30
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 105
+        }
+      }
+    },
+    "inspection": {
+      "correct": {
+        "count": 34,
+        "either": 0,
+        "mismatch": 0,
+        "unused": 0
+      },
+      "wrong": {
+        "count": 98,
+        "either": 21,
+        "mismatch": 1,
+        "unused": 20
+      }
+    },
+    "rank2": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 30,
+        "n": 105,
+        "passed": 73,
+        "per_seed": [
+          26,
+          24,
+          23
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 6,
+        "per_seed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "shop": {
+        "ever": 6,
+        "n": 120,
+        "passed": 16,
+        "per_seed": [
+          5,
+          5,
+          6
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 97,
+      "text2cad_bench": {
+        "ever": 25,
+        "n": 105,
+        "passed": 67,
+        "per_seed": [
+          24,
+          22,
+          21
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 210
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 240
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 60
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 210
+        }
+      }
+    },
+    "rank4": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 32,
+        "n": 105,
+        "passed": 87,
+        "per_seed": [
+          31,
+          28,
+          28
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 6,
+        "per_seed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "shop": {
+        "ever": 6,
+        "n": 120,
+        "passed": 16,
+        "per_seed": [
+          5,
+          5,
+          6
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 102,
+      "text2cad_bench": {
+        "ever": 26,
+        "n": 105,
+        "passed": 71,
+        "per_seed": [
+          25,
+          24,
+          22
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 420
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 480
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 120
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 420
+        }
+      }
+    },
+    "rank5": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 33,
+        "n": 105,
+        "passed": 92,
+        "per_seed": [
+          32,
+          30,
+          30
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 6,
+        "per_seed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "shop": {
+        "ever": 6,
+        "n": 120,
+        "passed": 16,
+        "per_seed": [
+          5,
+          5,
+          6
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 102,
+      "text2cad_bench": {
+        "ever": 26,
+        "n": 105,
+        "passed": 72,
+        "per_seed": [
+          25,
+          24,
+          23
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 525
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 600
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 150
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 525
+        }
+      }
+    },
+    "repair1": {
+      "accepted": 26,
+      "attempted": 168,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 29,
+        "n": 105,
+        "passed": 61,
+        "per_seed": [
+          22,
+          23,
+          16
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 3,
+          "n": 24,
+          "passed": 8,
+          "per_seed": [
+            2,
+            3,
+            3
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 6,
+        "per_seed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "shop": {
+        "ever": 7,
+        "n": 120,
+        "passed": 18,
+        "per_seed": [
+          5,
+          6,
+          7
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 88,
+      "text2cad_bench": {
+        "ever": 24,
+        "n": 105,
+        "passed": 58,
+        "per_seed": [
+          21,
+          16,
+          21
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 3,
+          "attempted": 50,
+          "programs": 155
+        },
+        "shop": {
+          "accepted": 18,
+          "attempted": 56,
+          "programs": 176
+        },
+        "shop_change": {
+          "accepted": 2,
+          "attempted": 9,
+          "programs": 39
+        },
+        "text2cad_bench": {
+          "accepted": 3,
+          "attempted": 53,
+          "programs": 158
+        }
+      }
+    },
+    "repair4": {
+      "accepted": 14,
+      "attempted": 94,
+      "audit": {
+        "ever": 4,
+        "n": 33,
+        "passed": 10,
+        "per_seed": [
+          4,
+          3,
+          3
+        ]
+      },
+      "cadbench": {
+        "ever": 32,
+        "n": 105,
+        "passed": 87,
+        "per_seed": [
+          31,
+          28,
+          28
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 2,
+          "n": 24,
+          "passed": 4,
+          "per_seed": [
+            1,
+            1,
+            2
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 3,
+          "n": 24,
+          "passed": 8,
+          "per_seed": [
+            2,
+            3,
+            3
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 2,
+          "n": 24,
+          "passed": 6,
+          "per_seed": [
+            2,
+            2,
+            2
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 6,
+        "per_seed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "shop": {
+        "ever": 7,
+        "n": 120,
+        "passed": 18,
+        "per_seed": [
+          5,
+          6,
+          7
+        ]
+      },
+      "shop_change": {
+        "ever": 3,
+        "n": 30,
+        "passed": 9,
+        "per_seed": [
+          3,
+          3,
+          3
+        ]
+      },
+      "shop_closed": 104,
+      "text2cad_bench": {
+        "ever": 26,
+        "n": 105,
+        "passed": 71,
+        "per_seed": [
+          25,
+          24,
+          22
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 2,
+          "attempted": 21,
+          "programs": 441
+        },
+        "shop": {
+          "accepted": 9,
+          "attempted": 32,
+          "programs": 512
+        },
+        "shop_change": {
+          "accepted": 3,
+          "attempted": 5,
+          "programs": 125
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 36,
+          "programs": 456
+        }
+      }
+    },
+    "unscored": {
+      "programs": 15,
+      "trials": 15
+    }
+  },
+  "base": {
+    "first": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 1,
+        "n": 33,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "cadbench": {
+        "ever": 2,
+        "n": 105,
+        "passed": 2,
+        "per_seed": [
+          1,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 0,
+        "n": 120,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop_closed": 15,
+      "text2cad_bench": {
+        "ever": 6,
+        "n": 105,
+        "passed": 10,
+        "per_seed": [
+          3,
+          3,
+          4
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 105
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 120
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 30
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 105
+        }
+      }
+    },
+    "inspection": {
+      "correct": {
+        "count": 1,
+        "either": 0,
+        "mismatch": 0,
+        "unused": 0
+      },
+      "wrong": {
+        "count": 22,
+        "either": 0,
+        "mismatch": 0,
+        "unused": 0
+      }
+    },
+    "rank2": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 1,
+        "n": 33,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "cadbench": {
+        "ever": 2,
+        "n": 105,
+        "passed": 3,
+        "per_seed": [
+          2,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            0,
+            1
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 1,
+        "n": 120,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop_closed": 22,
+      "text2cad_bench": {
+        "ever": 9,
+        "n": 105,
+        "passed": 15,
+        "per_seed": [
+          5,
+          5,
+          5
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 210
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 240
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 60
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 210
+        }
+      }
+    },
+    "rank4": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 3,
+        "n": 33,
+        "passed": 4,
+        "per_seed": [
+          1,
+          1,
+          2
+        ]
+      },
+      "cadbench": {
+        "ever": 3,
+        "n": 105,
+        "passed": 4,
+        "per_seed": [
+          3,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            0,
+            1
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 1,
+        "n": 120,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_change": {
+        "ever": 1,
+        "n": 30,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_closed": 38,
+      "text2cad_bench": {
+        "ever": 11,
+        "n": 105,
+        "passed": 24,
+        "per_seed": [
+          8,
+          7,
+          9
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 420
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 480
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 120
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 420
+        }
+      }
+    },
+    "rank5": {
+      "accepted": 0,
+      "attempted": 0,
+      "audit": {
+        "ever": 3,
+        "n": 33,
+        "passed": 4,
+        "per_seed": [
+          1,
+          1,
+          2
+        ]
+      },
+      "cadbench": {
+        "ever": 3,
+        "n": 105,
+        "passed": 4,
+        "per_seed": [
+          3,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            0,
+            1
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 1,
+        "n": 120,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_change": {
+        "ever": 1,
+        "n": 30,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_closed": 44,
+      "text2cad_bench": {
+        "ever": 12,
+        "n": 105,
+        "passed": 27,
+        "per_seed": [
+          9,
+          9,
+          9
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 525
+        },
+        "shop": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 600
+        },
+        "shop_change": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 150
+        },
+        "text2cad_bench": {
+          "accepted": 0,
+          "attempted": 0,
+          "programs": 525
+        }
+      }
+    },
+    "repair1": {
+      "accepted": 16,
+      "attempted": 332,
+      "audit": {
+        "ever": 2,
+        "n": 33,
+        "passed": 2,
+        "per_seed": [
+          0,
+          1,
+          1
+        ]
+      },
+      "cadbench": {
+        "ever": 3,
+        "n": 105,
+        "passed": 3,
+        "per_seed": [
+          2,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            0,
+            1
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            1,
+            0
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 2,
+        "n": 120,
+        "passed": 2,
+        "per_seed": [
+          0,
+          1,
+          1
+        ]
+      },
+      "shop_change": {
+        "ever": 1,
+        "n": 30,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_closed": 22,
+      "text2cad_bench": {
+        "ever": 7,
+        "n": 105,
+        "passed": 14,
+        "per_seed": [
+          4,
+          5,
+          5
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 1,
+          "attempted": 103,
+          "programs": 208
+        },
+        "shop": {
+          "accepted": 7,
+          "attempted": 105,
+          "programs": 225
+        },
+        "shop_change": {
+          "accepted": 4,
+          "attempted": 29,
+          "programs": 59
+        },
+        "text2cad_bench": {
+          "accepted": 4,
+          "attempted": 95,
+          "programs": 200
+        }
+      }
+    },
+    "repair4": {
+      "accepted": 9,
+      "attempted": 287,
+      "audit": {
+        "ever": 3,
+        "n": 33,
+        "passed": 5,
+        "per_seed": [
+          1,
+          2,
+          2
+        ]
+      },
+      "cadbench": {
+        "ever": 4,
+        "n": 105,
+        "passed": 5,
+        "per_seed": [
+          4,
+          0,
+          1
+        ]
+      },
+      "groups": {
+        "cable_management": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "electronics_enclosures": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "motor_mounting_plates": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "parametric_spacers": {
+          "ever": 1,
+          "n": 24,
+          "passed": 1,
+          "per_seed": [
+            0,
+            0,
+            1
+          ]
+        },
+        "sensor_brackets": {
+          "ever": 0,
+          "n": 24,
+          "passed": 0,
+          "per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "paired_change": {
+        "ever": 0,
+        "n": 30,
+        "passed": 0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "shop": {
+        "ever": 1,
+        "n": 120,
+        "passed": 1,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "shop_change": {
+        "ever": 2,
+        "n": 30,
+        "passed": 2,
+        "per_seed": [
+          0,
+          0,
+          2
+        ]
+      },
+      "shop_closed": 41,
+      "text2cad_bench": {
+        "ever": 11,
+        "n": 105,
+        "passed": 25,
+        "per_seed": [
+          8,
+          8,
+          9
+        ]
+      },
+      "usage": {
+        "cadbench": {
+          "accepted": 1,
+          "attempted": 101,
+          "programs": 521
+        },
+        "shop": {
+          "accepted": 3,
+          "attempted": 83,
+          "programs": 563
+        },
+        "shop_change": {
+          "accepted": 4,
+          "attempted": 22,
+          "programs": 142
+        },
+        "text2cad_bench": {
+          "accepted": 1,
+          "attempted": 81,
+          "programs": 501
+        }
+      }
+    },
+    "unscored": {
+      "programs": 15,
+      "trials": 15
+    }
+  },
+  "comparison": {
+    "first": {
+      "audit": {
+        "gain_pp": 27.27,
+        "losses": 1,
+        "paired_prompt_95_pp": [
+          0.0,
+          54.55
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 10
+      },
+      "cadbench": {
+        "gain_pp": 53.33,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          40.95,
+          65.71
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 56
+      },
+      "paired_change": {
+        "gain_pp": 16.67,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          40.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 5
+      },
+      "shop": {
+        "gain_pp": 12.5,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          3.33,
+          23.33
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 15
+      },
+      "shop_change": {
+        "gain_pp": 30.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          60.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 9
+      },
+      "text2cad_bench": {
+        "gain_pp": 44.76,
+        "losses": 1,
+        "paired_prompt_95_pp": [
+          31.43,
+          58.1
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 48
+      }
+    },
+    "repair1_vs_first": {
+      "audit": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 0
+      },
+      "cadbench": {
+        "gain_pp": 2.86,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          7.62
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 3
+      },
+      "paired_change": {
+        "gain_pp": 3.33,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          10.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 1
+      },
+      "shop": {
+        "gain_pp": 2.5,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          6.67
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 3
+      },
+      "shop_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "text2cad_bench": {
+        "gain_pp": 0.95,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          2.86
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 1
+      }
+    },
+    "repair1_vs_rank2": {
+      "audit": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 0
+      },
+      "cadbench": {
+        "gain_pp": -11.43,
+        "losses": 14,
+        "paired_prompt_95_pp": [
+          -19.05,
+          -4.76
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 2
+      },
+      "paired_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "shop": {
+        "gain_pp": 1.67,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          5.0
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 2
+      },
+      "shop_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "text2cad_bench": {
+        "gain_pp": -8.57,
+        "losses": 9,
+        "paired_prompt_95_pp": [
+          -13.33,
+          -3.81
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 0
+      }
+    },
+    "repair4": {
+      "audit": {
+        "gain_pp": 15.15,
+        "losses": 3,
+        "paired_prompt_95_pp": [
+          -12.12,
+          45.45
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 8
+      },
+      "cadbench": {
+        "gain_pp": 78.1,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          66.67,
+          88.57
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 82
+      },
+      "paired_change": {
+        "gain_pp": 20.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          50.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 6
+      },
+      "shop": {
+        "gain_pp": 14.17,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          5.0,
+          25.0
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 17
+      },
+      "shop_change": {
+        "gain_pp": 23.33,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          46.67
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 7
+      },
+      "text2cad_bench": {
+        "gain_pp": 43.81,
+        "losses": 5,
+        "paired_prompt_95_pp": [
+          25.71,
+          60.95
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 51
+      }
+    },
+    "repair4_vs_rank4": {
+      "audit": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 0
+      },
+      "cadbench": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 0
+      },
+      "paired_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "shop": {
+        "gain_pp": 1.67,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          5.0
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 2
+      },
+      "shop_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "text2cad_bench": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 0
+      }
+    },
+    "repair4_vs_rank5": {
+      "audit": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 11,
+        "trials": 33,
+        "wins": 0
+      },
+      "cadbench": {
+        "gain_pp": -4.76,
+        "losses": 5,
+        "paired_prompt_95_pp": [
+          -9.52,
+          -0.95
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 0
+      },
+      "paired_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "shop": {
+        "gain_pp": 1.67,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          5.0
+        ],
+        "prompts": 40,
+        "trials": 120,
+        "wins": 2
+      },
+      "shop_change": {
+        "gain_pp": 0.0,
+        "losses": 0,
+        "paired_prompt_95_pp": [
+          0.0,
+          0.0
+        ],
+        "prompts": 10,
+        "trials": 30,
+        "wins": 0
+      },
+      "text2cad_bench": {
+        "gain_pp": -0.95,
+        "losses": 1,
+        "paired_prompt_95_pp": [
+          -2.86,
+          0.0
+        ],
+        "prompts": 35,
+        "trials": 105,
+        "wins": 0
+      }
+    }
+  }
+}

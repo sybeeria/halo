@@ -1,11 +1,22 @@
 import csv
 import json
+from collections import Counter
 from html import unescape
+from xml.etree import ElementTree
 
 import pytest
 
 pytest.importorskip("markdown_it")
-from competition.demo.build_site import RESULTS, article, benchmark, bracket, edit_marks  # noqa: E402
+from competition.demo import build_site  # noqa: E402
+from competition.demo.build_site import (  # noqa: E402
+    RESULTS,
+    article,
+    benchmark,
+    bracket,
+    edit_marks,
+    study_table,
+    workbench_url,
+)
 
 
 def test_site_counts_archived_designs():
@@ -19,8 +30,56 @@ def test_site_counts_archived_designs():
         "655 / 1,800 &nbsp; 36.39%",
         "551 / 1,800 &nbsp; 30.61%",
     ]
-    marks = edit_marks()
-    assert tuple(marks.count(f'class="{state}"') for state in ("passed", "ambiguous", "failed")) == (20, 1, 30)
+    marks = ElementTree.fromstring(edit_marks())
+    pixels = {}
+    for block in marks.findall("./g/rect"):
+        start = int(block.get("x"))
+        for x in range(start, start + int(block.get("width")), 5):
+            key = (x // 5, int(block.get("y")) // 5)
+            assert key not in pixels
+            pixels[key] = block.get("class")
+    assert set(pixels) == {(x, y) for x in range(60) for y in range(30)}
+    assert Counter(pixels.values()) == {"passed": 624, "ambiguous": 31, "failed": 1145}
+    pilot = json.loads((RESULTS / "editability.json").read_text())["cases"]
+    assert len(pilot) == 51 and sum(r["models"]["shipped/b1"]["outcome"] == "ok" for r in pilot) == 20
+
+
+def test_edit_chart_rejects_reused_or_failed_exports(monkeypatch):
+    read = build_site.read_json
+    trial = read(RESULTS / "study/editor.json")
+    rows = trial["cases"][0]["models"]["shipped/b1"]
+    monkeypatch.setattr(build_site, "read_json", lambda path: trial if path.name == "editor.json" else read(path))
+    before, after = rows[0]["before_export"], rows[0]["after_export"]
+    rows[0]["after_export"] = before
+    with pytest.raises(ValueError, match="re-imported"):
+        edit_marks()
+    rows[0]["after_export"] = {**after, "error": "step_wrong_shape"}
+    with pytest.raises(ValueError, match="re-imported"):
+        edit_marks()
+    rows.append(rows[0])
+    with pytest.raises(ValueError, match="one B1 reply"):
+        edit_marks()
+
+
+def test_sampling_modes_render_separate_denominators_and_counts():
+    study = study_table()
+    assert study["PLANS"].count("<option") == study["STUDY"].count("<table") == 6
+    assert study["STUDY"].count(" hidden>") == 5
+    assert "Base 360 · B1 360" in study["STUDY"]
+    assert "Base 692 · B1 528" in study["STUDY"]
+    first, repair, *_ = study["STUDY"].split("</table>")
+    assert "<td><b>82</b> / 120</td>" in first
+    assert "<td><b>15</b> / 120</td>" in first and "<td><b>18</b> / 120</td>" in repair
+    assert "<td><b>58</b> / 105</td>" in first and "<td><b>10</b> / 33</td>" in first
+
+
+def test_approved_workbench_link_shapes():
+    assert workbench_url("/editor/") == "/editor/"
+    assert workbench_url("https://sample.example/") == "https://sample.example/editor/"
+    assert workbench_url("https://sample.example/editor/") == "https://sample.example/editor/"
+    for url in ("//example.org", "/other", "http://x.test", "https://u:p@x.test", "https://x.test/?token=x"):
+        with pytest.raises(ValueError, match="HTTPS"):
+            workbench_url(url)
 
 
 def test_notes_keep_tables_inside_their_section():

@@ -5,6 +5,7 @@
       "masked": 0,
       "max_fivegram_jaccard": 0.1164021164021164,
       "n": 11,
+      "portable_sha256": "5ae4ef8eb968482c9bb15e0d38fad94f394f1e6bfe3038750efba65463ffc925",
       "sha256": "74071c20d528663cb51492acad89734b37be6ee3666a2b33ec729d0f1e1324b4"
     },
     "cadbench.jsonl": {

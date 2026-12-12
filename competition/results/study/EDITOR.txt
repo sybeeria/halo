@@ -1,0 +1,24 @@
+Retrospective extension of competition/results/editability-protocol.txt.
+Keep the original 51-item pilot and report that seed-one subset separately.
+Use every final and final_unseen description, in archive order, for each of
+base/base, shipped/b1 and retrain/rerun, seeds 1, 2 and 3. The denominator
+per model is 1,800 replies to 600 prompts. Seeds repeat the same prompts.
+
+Use the frozen dimension and +2 mm change even for ambiguous or absent
+bindings. No retries or substitutions. Reproduce each original reference
+from the recipe and require wrong_shape for each unchanged control against
+the regenerated target. Abort for invalid controls or archive misalignment.
+
+Only archived successes with a unique binding under the pilot policy may
+advance. Require that named control and submit all control values to revise,
+changing only the requested value. The editor sends whole numbers as JSON
+integers. Accept only that equivalent integer spelling of the selected float
+literal. Every other byte must match the frozen edit. Grade the editor output
+against the new reference and run both versions through the interactive
+sandbox with mesh and STEP artifacts enabled. Count grade success separately
+from end-to-end success, which also requires both exports and STEP round trips.
+The interactive STEP check compares closed solid, volume and bounds after
+reimport. After the first replay, we extended the offline check to grade the
+re-imported solid against its intended original or edited target as well.
+The reported end-to-end count requires both of those strict passes.
+Report failure counts at every stage. Retain no generated source or artifacts.

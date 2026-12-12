@@ -1,0 +1,465 @@
+{
+  "sha256": "f039fd87558295eb1219c7aba5d7b8e42eabd76f52d2819f3840905bcbb3094b",
+  "programs": [
+    {
+      "id": "shop-01",
+      "truth": "correct",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-01",
+      "truth": "wrong",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-02",
+      "truth": "correct",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-02",
+      "truth": "wrong",
+      "error_type": "overall_size",
+      "frozen": [
+        "Envelope Y"
+      ],
+      "editor": [
+        "Envelope Y"
+      ]
+    },
+    {
+      "id": "shop-03",
+      "truth": "correct",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-03",
+      "truth": "wrong",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-04",
+      "truth": "correct",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-04",
+      "truth": "wrong",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-05",
+      "truth": "correct",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-05",
+      "truth": "wrong",
+      "error_type": "overall_size",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-06",
+      "truth": "correct",
+      "error_type": "bore_diameter",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-06",
+      "truth": "wrong",
+      "error_type": "bore_diameter",
+      "frozen": [
+        "Bore diameter"
+      ],
+      "editor": [
+        "Bore diameter"
+      ]
+    },
+    {
+      "id": "shop-07",
+      "truth": "correct",
+      "error_type": "bore_diameter",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-07",
+      "truth": "wrong",
+      "error_type": "bore_diameter",
+      "frozen": [
+        "Bore diameter"
+      ],
+      "editor": [
+        "Bore diameter"
+      ]
+    },
+    {
+      "id": "shop-08",
+      "truth": "correct",
+      "error_type": "bore_diameter",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-08",
+      "truth": "wrong",
+      "error_type": "bore_diameter",
+      "frozen": [
+        "Bore diameter"
+      ],
+      "editor": [
+        "Bore diameter"
+      ]
+    },
+    {
+      "id": "shop-09",
+      "truth": "correct",
+      "error_type": "bore_diameter",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-09",
+      "truth": "wrong",
+      "error_type": "bore_diameter",
+      "frozen": [
+        "Bore diameter"
+      ],
+      "editor": [
+        "Bore diameter"
+      ]
+    },
+    {
+      "id": "shop-10",
+      "truth": "correct",
+      "error_type": "bore_diameter",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-10",
+      "truth": "wrong",
+      "error_type": "bore_diameter",
+      "frozen": [
+        "Bore diameter"
+      ],
+      "editor": [
+        "Bore diameter"
+      ]
+    },
+    {
+      "id": "shop-11",
+      "truth": "correct",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-11",
+      "truth": "wrong",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-12",
+      "truth": "correct",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-12",
+      "truth": "wrong",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-13",
+      "truth": "correct",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-13",
+      "truth": "wrong",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-14",
+      "truth": "correct",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-14",
+      "truth": "wrong",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-15",
+      "truth": "correct",
+      "error_type": "bore_count",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-15",
+      "truth": "wrong",
+      "error_type": "bore_count",
+      "frozen": [
+        "Bore count"
+      ],
+      "editor": [
+        "Bore count"
+      ]
+    },
+    {
+      "id": "shop-16",
+      "truth": "correct",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-16",
+      "truth": "wrong",
+      "error_type": "bore_axis",
+      "frozen": [
+        "Bore axis"
+      ],
+      "editor": [
+        "Bore axis"
+      ]
+    },
+    {
+      "id": "shop-17",
+      "truth": "correct",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-17",
+      "truth": "wrong",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-18",
+      "truth": "correct",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-18",
+      "truth": "wrong",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-19",
+      "truth": "correct",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-19",
+      "truth": "wrong",
+      "error_type": "bore_axis",
+      "frozen": [
+        "Bore axis"
+      ],
+      "editor": [
+        "Bore axis"
+      ]
+    },
+    {
+      "id": "shop-20",
+      "truth": "correct",
+      "error_type": "bore_axis",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-20",
+      "truth": "wrong",
+      "error_type": "bore_axis",
+      "frozen": [
+        "Bore axis"
+      ],
+      "editor": [
+        "Bore axis"
+      ]
+    },
+    {
+      "id": "shop-21",
+      "truth": "correct",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-21",
+      "truth": "wrong",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-22",
+      "truth": "correct",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-22",
+      "truth": "wrong",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-23",
+      "truth": "correct",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-23",
+      "truth": "wrong",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-24",
+      "truth": "correct",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-24",
+      "truth": "wrong",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-25",
+      "truth": "correct",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-25",
+      "truth": "wrong",
+      "error_type": "bore_position",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-26",
+      "truth": "correct",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-26",
+      "truth": "wrong",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-27",
+      "truth": "correct",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-27",
+      "truth": "wrong",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-28",
+      "truth": "correct",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-28",
+      "truth": "wrong",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-29",
+      "truth": "correct",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-29",
+      "truth": "wrong",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-30",
+      "truth": "correct",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    },
+    {
+      "id": "shop-30",
+      "truth": "wrong",
+      "error_type": "pocket",
+      "frozen": [],
+      "editor": []
+    }
+  ]
+}

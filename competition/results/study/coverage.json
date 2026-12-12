@@ -1,0 +1,1 @@
+{"archive":{"exception":242,"invalid_solid":92,"ok":655,"wrong_shape":811},"by_grade":{"ok":{"any_measurement":115,"either":13,"mismatch":0,"total":655,"unused":13},"wrong_shape":{"any_measurement":191,"either":129,"mismatch":0,"total":811,"unused":129}},"paired_valid":1466,"rebuilt":{"exception":242,"invalid_solid":92,"ok":1466},"total":1800,"validity_disagreements":0}

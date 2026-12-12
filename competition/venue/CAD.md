@@ -117,28 +117,45 @@ done
 modal run competition/venue/rehearse.py --mode train --out "$OUT/train-1.json"
 ```
 
-## Live demo and gallery
+## Workbench and gallery
 
-The default deployment downloads pinned public snapshots at image build and
-checks the adapter weights at startup. It needs a Modal secret named
-`halo-cad-demo` containing the gateway key `HALO_CAD_DEMO_KEY`. The Gradio
-interface and gateway share one daily counter. A generated solid can have the
-wrong geometry. The unused-variable warning is advisory and never changes scoring.
+For a private workbench, run the first command below and open `http://127.0.0.1:8741/editor/`.
+It binds to loopback. The archived examples, numeric edits, inspection and STEP exports use isolated Modal
+CPU workers. Use the second command instead for fresh H200 generation and one optional correction.
+Both assume the Modal CLI is authenticated and a v2 volume named `halo-hf-cache` exists.
+The launcher uses `uv` and installs its pinned Python dependencies outside the checkout.
 
 ```bash
-MODAL_IMAGE_BUILDER_VERSION=2025.06 modal deploy competition/demo/modal_demo.py
+bash competition/demo/preview.sh
+bash competition/demo/preview.sh --live
+```
+
+The workbench accepts descriptions and numeric controls. Original programs stay in temporary
+server sessions. Changing a value rebuilds the source, mesh and STEP on CPU. The inspection panel
+compares only recognized dimensions. The browser cannot check every feature. Review a generated
+program before running it and verify the exported geometry independently.
+
+The [supplementary study](../results/study/README.md) gives the input fingerprints, external
+benchmark attributions, reference-grade STEP replay and reproduction commands. All of these paths
+are independent of the judge command.
+
+To rebuild the static presentation, place the supplied gallery assets (including the walkthrough,
+poster and repair proof) and `writeup.md` in `CAD_DIR`. Regenerate the bracket exports. The builder
+embeds the verified mesh data and copies the evidence tables from the repository.
+
+```bash
 python -m competition.demo.bracket --out "$CAD_DIR/gallery"
-```
-
-To rebuild the static site, copy the published Space gallery and `writeup.md` to
-`$CAD_DIR` before regenerating the bracket. The generated meshes stay local and
-the builder embeds the verified vertex data in the page. Run from the checkout root
-
-```bash
 uv run --script competition/demo/build_site.py --writeup "$CAD_DIR/writeup.md" \
-  --gallery "$CAD_DIR/gallery" --out "$CAD_DIR/site" --embed \
-  --ui-url https://sybeeria--halo-cad-demo-ui.us-east.modal.run/
+  --gallery "$CAD_DIR/gallery" --out "$CAD_DIR/site" --embed --ui-url /editor/
+bash competition/demo/preview.sh --site "$CAD_DIR/site"
 ```
+
+For a hosted build use the HTTPS UI origin as `--ui-url` after the workbench is available there.
+The hosted configuration downloads pinned public snapshots at image build, verifies the adapter at
+startup and requires a Modal secret named `halo-cad-demo` containing `HALO_CAD_DEMO_KEY`.
+The original Gradio interface, workbench and gateway share a daily inference counter. Each generation
+and each correction consumes a request. No inference is needed for numeric edits or downloads.
+The deployment entry point is `competition/demo/modal_demo.py`. The preview commands above do not deploy it.
 
 ## Modal modes
 

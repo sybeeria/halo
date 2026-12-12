@@ -14,14 +14,14 @@
     <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="m2 10 14-8 6 3.5-14 8v10l-6-3.5Z" fill="#138d82"/><path d="m8 13.5 14-8v10l-14 8Z" fill="#07584f"/><path d="m8 23.5 14-8 12 7-14 8Z" fill="#37b6a5"/><path d="m2 20 18 10.5 14-8v4L20 35 2 24.5Z" fill="#063e3a"/></svg>
     Halo CAD
   </a>
-  <nav aria-label="Main"><a href="#results">Results</a><a href="#methods">Methods</a><a class="live-link" href="#live">Live demo <span>↗</span></a></nav>
+  <nav aria-label="Main"><a href="#results">Results</a><a href="#methods">Methods</a><a class="live-link" href="@@URL@@" target="_blank" rel="noopener">Workbench <span>↗</span></a></nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="title">
   <div class="intro">
     <p class="eyebrow"><i></i> White Circle Halo Competition</p>
-    <h1 id="title">From a sentence<br>to an <em>editable</em><br>CAD&nbsp;part.</h1>
-    <p class="lead">Ministral 3 8B wrote the Python for this bracket. Raise the upright without moving any of the six holes.</p>
+    <h1 id="title">From a spec<br>to an <em>editable</em><br>CAD&nbsp;part.</h1>
+    <p class="lead">We fine-tuned Ministral 3 8B to write CAD programs. Our B1 adapter made this bracket. Raise the upright without moving any of the six holes.</p>
   </div>
   <figure id="drawing">
     <div class="view">
@@ -39,6 +39,7 @@
     <div class="downloads">
       <a class="primary" download href="gallery/bracket-48.step" id="step"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download STEP</a>
       <a class="plain" href="#source" id="show">View Python <span>↓</span></a>
+      <a class="plain watch" href="#live"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path fill="currentColor" d="M2 1l10 6-10 6z"/></svg> Watch demo · 1:22</a>
     </div>
     <span class="sr" role="status" id="feedback"></span>
   </div>
@@ -62,24 +63,40 @@
       <pre><code id="program">@@PROGRAM@@</code></pre>
     </div>
   </details>
+  <section id="live" class="section split">
+    <div>
+      <p class="eyebrow"><i></i> Workbench · Modal</p>
+      <h2>Try your own part.</h2>
+      <p>Describe a single solid in millimetres. Inspect the holes, try one repair or change a dimension directly. Sliders rebuild the Python on a CPU without calling the model again.</p>
+      <p class="muted">A cold GPU can take a few minutes. The hosted workbench shares 40 generation requests per UTC day. The examples, edits and recording use none.</p>
+      <div class="downloads"><a class="primary" href="@@URL@@" target="_blank" rel="noopener">Open workbench ↗</a>@@EMBED@@</div>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" poster="gallery/live.jpg" src="gallery/halo-cad-demo.mp4" aria-label="Recorded B1 outputs. Repair the drilling axis on a block, then edit and export the bracket."></video>
+      <figcaption>1:22 &nbsp; / &nbsp; Repair a bore axis, edit a bracket and export STEP</figcaption>
+      <p class="muted">Selected B1 responses replayed in the workbench. Waiting time removed. <a href="gallery/repair-proof.json">Check the solids ↗</a></p>
+    </figure>
+  </section>
+  <div id="embed"></div>
   <section class="section split" id="results">
     <div>
-      <p class="eyebrow"><i></i> The edit test</p>
+      <p class="eyebrow"><i></i> The edit test · 600 designs</p>
       <h2>Can the part survive a change?</h2>
-      <p>We picked three designs from each of 17 feature variants and asked for a single 2 mm change. The same rule picked the dimension for every model.</p>
-      <p>Of 21 correct originals, 20 edited parts passed again after STEP export and re-import. In the remaining case, both plate thickness and boss height were 10 mm. The edit rule could not tell them apart.</p>
-      <a href="gallery/editability.json" class="plain" target="_blank" rel="noopener">Inspect all 51 cases ↗</a>
+      <p>We asked for a 2 mm change to one named dimension. B1 produced 655 correct originals across three seeds. Of those, 624 passed the edit. On 31, the requested value matched more than one dimension.</p>
+      <p>For each edit we changed one number through the workbench controls. Both the original and revised STEP files had to match their reference shapes after re-import.</p>
+      <p class="muted">That works out to 95.3% of correct originals, or 34.7% of all attempts. Most failures happened before the edit. <a href="gallery/editability.json">See the earlier 51-design pilot ↗</a></p>
+      <a href="gallery/editor.json" class="plain" target="_blank" rel="noopener">Inspect all 1,800 attempts ↗</a>
     </div>
     <div class="tally">
-      <p class="big">20<span> / 51</span></p>
-      <p class="tally-lead">requested edits succeeded end to end</p>
+      <p class="big">624<span> / 1,800</span></p>
+      <p class="tally-lead">requests produced a correct, editable part</p>
       <div id="marks" aria-hidden="true">@@MARKS@@</div>
       <ul class="key">
-        <li><i></i><span>Passed the edit and STEP check</span><b>20</b></li>
-        <li><i></i><span>Ambiguous dimension</span><b>1</b></li>
-        <li><i></i><span>Original shape failed</span><b>30</b></li>
+        <li><i></i><span>Passed the edit and STEP check</span><b>624</b></li>
+        <li><i></i><span>Ambiguous dimension</span><b>31</b></li>
+        <li><i></i><span>Original shape failed</span><b>1,145</b></li>
       </ul>
-      <small>One seed · B1 · One edit per design · Equal weight per variant</small>
+      <small>Three seeds · B1 · One square per original attempt</small>
     </div>
   </section>
   <section class="section split failure">
@@ -88,7 +105,8 @@
       <p class="eyebrow"><i></i> A failure worth seeing</p>
       <h2>Two cuts became one.</h2>
       <p>The program declared offsets of −16 and +16 mm, then placed both cuts in the centre. The part built successfully. It failed the shape test.</p>
-      <p>The live demo now flags numeric variables that the program never reads. This catches some mistakes and can also flag correct parts. It never blocks the STEP download.</p>
+      <p>The workbench flags unused dimensions. It caught 129 of 811 incorrect solids and also flagged 13 correct ones. On a separate set of 30 deliberately flawed parts, dimension checks caught 10. A clean inspection can still miss a defect.</p>
+      <a class="plain" href="gallery/controls.json">See the 30 paired checks ↗</a>
     </div>
   </section>
 </div>
@@ -103,25 +121,27 @@
       <div class="bars">@@BARS@@</div>
       <small>1,800 attempts per model · 0–100% scale</small>
       <p>The public adapter matched the original total in a clean rerun. We saw these designs’ scores during checkpoint selection. On six new families, B1 passed 3 of 36 designs, all conical shells. It passed zero of 200 blind bearing housings on every seed.</p>
-      <a class="plain" href="#methods">See transfer tests and reruns ↓</a>
+      <a class="plain" href="#transfer">Compare sampling plans ↓</a>
     </div>
   </div>
 </section>
 <div class="sheet">
-  <section id="live" class="section split">
+  <section class="section split" id="transfer">
     <div>
-      <p class="eyebrow"><i></i> Live on Modal</p>
-      <h2>Try your own part.</h2>
-      <p>Give the dimensions in millimetres, name the axes and describe each cut. Start with a single solid. Inspect the result before using it.</p>
-      <p class="muted">Unchanged examples use seed 42. Everyone shares 40 requests per UTC day. A cold GPU can take a few minutes. The recording uses no quota.</p>
-      <div class="downloads"><a class="primary" href="@@URL@@" target="_blank" rel="noopener">Open live demo ↗</a>@@EMBED@@</div>
+      <p class="eyebrow"><i></i> 40 new workshop drawings</p>
+      <h2>What did a second attempt fix?</h2>
+      <p>B1 built a closed solid on 82 of 120 first attempts. Only 15 matched the drawing. A targeted repair raised that to 18, the same total as four candidates with a repair.</p>
+      <p>Those three extra passes could be sampling variation. The paired 95% interval spans 0 to 6.7 percentage points.</p>
+      <p class="muted">CADBench and Text2CAD-Bench use 35 public prompts each, at three seeds. We checked shapes separately on 11 Text2CAD drawings with independent reference solids. These are unofficial tests.</p>
+      <a class="plain" href="gallery/trials.csv" download>Download every trial ↓</a>
     </div>
-    <figure>
-      <video controls playsinline preload="none" poster="gallery/live.jpg" src="gallery/halo-cad-demo.mp4" aria-label="Recorded generation of the 57 mm right-angle bracket"></video>
-      <figcaption>Recorded demo &nbsp; / &nbsp; A different bracket, 94 × 45 × 57 mm</figcaption>
-    </figure>
+    <div class="study">
+      <label for="plan">Sampling plan</label>
+      <select id="plan">@@PLANS@@</select>
+      <div aria-live="polite" aria-atomic="true">@@STUDY@@</div>
+      <small>Both models get the same limit. Repair runs only when a check flags a problem.</small>
+    </div>
   </section>
-  <div id="embed"></div>
   <section class="section" id="methods">
     <p class="eyebrow"><i></i> Research notes</p>
     <h2>Methods &amp; evidence</h2>
@@ -130,6 +150,7 @@
       <a href="https://huggingface.co/datasets/sybeeria/halo-cad-sft" target="_blank" rel="noopener">Training data ↗</a>
       <a href="https://huggingface.co/datasets/sybeeria/halo-cad-eval" target="_blank" rel="noopener">Evaluation data ↗</a>
       <a href="scores.csv" download>Per-design scores ↓</a>
+      <a href="gallery/summary.json" download>Workshop results ↓</a>
       <a href="writeup.md" download>Full report ↓</a>
     </div>
     @@ARTICLE@@

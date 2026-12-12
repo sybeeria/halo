@@ -77,6 +77,7 @@
       <p id="changes" hidden></p>
       <p id="roundtrip" class="note" hidden>STEP re-import matched the solid’s dimensions and volume.</p>
       <p id="selection" class="note" hidden></p>
+      <p id="history" class="note" hidden></p>
       <p id="warning"></p>
       <div id="fix" hidden>
         <button id="repair" class="border">Try AI repair</button>
@@ -103,9 +104,12 @@
     <textarea id="prompt" rows="8" maxlength="2000" required autofocus></textarea>
     <div class="row"><button id="reuse" type="button">Use current specification</button><span id="length"></span></div>
     <p class="note">Ministral 3 8B can take several minutes to start. Each attempt uses one request from the shared daily budget.</p>
-    <label class="automatic"><input id="batch" type="checkbox"> Compare four programs <small>4 requests total</small></label>
-    <label class="automatic"><input id="auto" type="checkbox"> Try one repair if a check fails <small>+1 request</small></label>
-    <button class="primary" id="generate" disabled>Generate part</button>
+    <label class="automatic"><input id="batch" type="checkbox"> Generate four programs and keep the best by partial checks</label>
+    <label class="automatic"><input id="auto" type="checkbox"> Try one repair if a check fails</label>
+    <div class="row submit">
+      <button class="primary" id="generate" disabled>Generate part</button>
+      <output id="cost" class="note" for="batch auto"></output>
+    </div>
   </form>
 </dialog>
 </body>

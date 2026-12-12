@@ -46,10 +46,12 @@ def _step(solid, original):
         return None
     if any(abs(a - b) > 0.001 for a, b in zip(original["bbox"], result["bbox"], strict=True)):
         return None
-    return base64.b64encode(stream.getbuffer()).decode("ascii")
+    return base64.b64encode(stream.getbuffer()).decode("ascii"), imported
 
 
-def inspect_brep(data, artifacts):
+def inspect_brep(data, artifacts, readback=False):
+    from OCP.BRepTools import BRepTools  # noqa: PLC0415
+
     from competition.cad.geometry import read_brep, stats  # noqa: PLC0415
     from competition.cad.metrology import measure, recesses  # noqa: PLC0415
 
@@ -70,18 +72,25 @@ def inspect_brep(data, artifacts):
     vertices, faces = solid.tessellate(max(0.05, max(metrics["bbox"]) / 1000), 0.15)
     if not vertices or not faces or len(vertices) > MAX_VERTICES or len(faces) > MAX_TRIANGLES:
         return {"error": "mesh_limit"}
-    step = _step(solid, metrics)
-    if not step:
+    result = _step(solid, metrics)
+    if not result:
         return {"error": "step_failed"}
+    step, imported = result
     metrics["step_roundtrip"] = True
-    return {
+    output = {
         "metrics": metrics,
         "step": step,
         "mesh": {"vertices": [[round(value, 6) for value in vertex] for vertex in vertices], "faces": faces},
     }
+    if readback:
+        # Only the offline trial sends the re-imported geometry to a separate comparison worker.
+        buffer = BytesIO()
+        BRepTools.Write_s(imported.wrapped, buffer)
+        output["readback"] = base64.b64encode(buffer.getbuffer()).decode("ascii")
+    return output
 
 
-def _inspect_child(data, artifacts):
+def _inspect_child(data, artifacts, readback):
     from competition.cad._candidate import BREP_LIMIT, audit, limits, linux_lockdown, wait_for  # noqa: PLC0415
 
     # The candidate cannot write into this process. Treat its BREP as untrusted too.
@@ -99,7 +108,10 @@ def _inspect_child(data, artifacts):
                 limits(16)
                 linux_lockdown()
                 sys.addaudithook(audit)
-                encoded = json.dumps(inspect_brep(data, artifacts), allow_nan=False, separators=(",", ":")).encode()
+                output = inspect_brep(data, artifacts, readback)
+                encoded = json.dumps(output, allow_nan=False, separators=(",", ":")).encode()
+                if len(encoded) > BREP_LIMIT:
+                    os._exit(1)
                 result.write(encoded)
                 result.flush()
             except BaseException:
@@ -130,7 +142,7 @@ def main():
         runtime = preload()
         print("ready", file=output, flush=True)  # noqa: T201
         for line in sys.stdin:
-            source, artifacts = json.loads(line)
+            source, artifacts, readback = json.loads(line)
             if not source or len(source.encode()) > SOURCE_LIMIT:
                 record = {"error": "no_code"}
             else:
@@ -140,7 +152,7 @@ def main():
                 elif _checked_brep(data)[0] != "ok":
                     record = {"error": "invalid_solid"}
                 else:
-                    record = _inspect_child(data, artifacts)
+                    record = _inspect_child(data, artifacts, readback)
             print(json.dumps(record, allow_nan=False, separators=(",", ":")), file=output, flush=True)  # noqa: T201
 
 

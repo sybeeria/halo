@@ -135,7 +135,7 @@ class Workbench:
             return self._result(
                 revised,
                 attempt,
-                note="The repair improved the partial checks. Previously flagged. " + feedback(job.report),
+                note="Before repair\n" + feedback(job.report),
             )
         return self._result(
             token,

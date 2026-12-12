@@ -27,9 +27,15 @@ for the base. We sampled at temperature 0.7 and top-p 0.95 on one H200. The orig
 A separate retrain passed 551/1,800 (30.61%). The grader requires one valid solid after centre alignment,
 IoU ≥ 0.9999, extent errors ≤ 0.01 mm and sampled bidirectional boundary deviation ≤ 0.02 mm.
 
-The edit pilot passed 20/51 requests end to end, including STEP re-import. Only 21 original answers passed.
+On the original archive, **624/1,800** B1 attempts passed a 2 mm dimension edit and strict comparison
+of both re-imported STEP files with their respective targets. Edits run on CPU without further inference.
+
+On 40 new synthetic workshop requests, B1 passed 15/120 first attempts versus 0/120 for base.
+One conditional repair gave B1 18/120. Our [supplementary study](results/study/README.md) credits
+CADForge for the benchmark pairing and reports build validity on CADBench and Text2CAD-Bench separately.
+
 [Writeup and downloadable parts](https://huggingface.co/spaces/sybeeria/halo-cad) ·
-[Live demo](https://sybeeria--halo-cad-demo-ui.us-east.modal.run/) · [Evidence](results/release/README.md)
+[Gradio demo](https://sybeeria--halo-cad-demo-ui.us-east.modal.run/) · [Rerun evidence](results/release/README.md)
 
 ## How to reproduce
 

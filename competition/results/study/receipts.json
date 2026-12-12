@@ -1,0 +1,227 @@
+{
+  "b1": [
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 91.71,
+        "finish": {
+          "length": 8,
+          "stop": 597
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "d6c85212b0436fb5733246af1b080f8568d1a01c4eb7b0b958d8ffd99fd4b851",
+        "responses_sha256": "f2c316913f7a20d3fe71339d037ce95e1e5de1b49ae862716e78c49af5d3a0ae",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "7c87e4480b212c3f2794819c1391b68f09df99ad4b768c0bd8f59b47e3e9e746",
+      "repairs": {
+        "count": 50,
+        "decode_s": 25.76,
+        "finish": {
+          "length": 1,
+          "stop": 49
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "c9624872130a1a3e967bb08f0dcd7bba2aa58f0f88fb373f5546622c1005b82a",
+        "responses_sha256": "6e8ee39587974b82b10a521724cb90952592ef3aa55fdadcafd9fea92e15d432",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 1,
+      "selection_sha256": "29454428d302114a88809e1e9a3da2f98a37b42c133148af6a4f4c4fbfdc3160"
+    },
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 86.61,
+        "finish": {
+          "length": 12,
+          "stop": 593
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "495685d56def43a18a54475d460679f975e3c804a465d4e198410a9e58bb2c00",
+        "responses_sha256": "6e6eca8ea92ffc89d50199026c4091bc22dac51b58c6a1afd916af4bbeff0a27",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "dd791ede33f8533ed8c83f4900af0b56ab99658cbf685c1c0108fada703232bd",
+      "repairs": {
+        "count": 65,
+        "decode_s": 24.77,
+        "finish": {
+          "stop": 65
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "f1585881d3c071a5ea050f97fa8877d0e7d73ebd695fc3ca4a59cf9b5d2eeb67",
+        "responses_sha256": "6c42343d0baf7c3249925b88d807a4c12312043cc28d97d5d878de3b5cf665e6",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 2,
+      "selection_sha256": "f64242d4d289ff5c20051054ffab48e7d1fce57531fd2e2984fe1bdc25ce41e8"
+    },
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 78.77,
+        "finish": {
+          "length": 3,
+          "stop": 602
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "fbe90c2acafd24e21371c93197422d8970ffdb1608f10949e1b78d2b13b66734",
+        "responses_sha256": "a7821990949fd5544442acb4c772fd44cb065c3c81e7e8b5488b94b469389814",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "a2a2379a1b80b1294d6d367d77355df67eb502d2a7f8f64cadbf44d9487073a0",
+      "repairs": {
+        "count": 63,
+        "decode_s": 24.05,
+        "finish": {
+          "length": 1,
+          "stop": 62
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "40b16b540314bed154dfd34d1213f65c028dbbbd53eb1e6fb11f1ebc069dcd80",
+        "responses_sha256": "60911105b1dde0771fdd011533f2135734d0edb6b04c6e9006e1a5bee6f4113f",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 3,
+      "selection_sha256": "349b8c776e2143ee74c8fda7945b99347201230060a7e7a663e571c243d6a0fa"
+    }
+  ],
+  "base": [
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 169.82,
+        "finish": {
+          "length": 56,
+          "stop": 549
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "5c9f196bd43ecac7dffcd161c9e0299cfd05b9a7c64bae660dddec02e5c90561",
+        "responses_sha256": "35c6c0c193fa0e25e2989bd3b6918c8f13eaf3c913b8725b33687f176baf3dc0",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "65ada2dd07e6d71e87b895e2dd4af88e931a646a87123301f19795cc54b3d160",
+      "repairs": {
+        "count": 113,
+        "decode_s": 51.12,
+        "finish": {
+          "length": 7,
+          "stop": 106
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "a4391865c71dc4aa782dc7fc32e0a75aefdc3e973fcc6e15a66b36bb88b69f21",
+        "responses_sha256": "4aa7980bf15d98ee2fce2eedf1405c34db3232af3b1c6c4cc17db54c9e62d083",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 1,
+      "selection_sha256": "6dcc49ce755b2a59fc272a24edac5f897ff4a3091ebc1610628e3df92b2d96dd"
+    },
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 162.25,
+        "finish": {
+          "length": 46,
+          "stop": 559
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "5ef87cf5d0f42daaa5e23d0e647967077c895f67a2cef8546094f37551a6255f",
+        "responses_sha256": "40383f482065d3728829e5ce1da63800ceb941ffd470f217dfac1217110a0d93",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "ccee7618946a691ea867a4ee46811eb89585d18e4e2f1cbba39527bb80e4344a",
+      "repairs": {
+        "count": 110,
+        "decode_s": 43.34,
+        "finish": {
+          "length": 6,
+          "stop": 104
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "3e92ccfc9962c45bd1afe72209750f435bc0024017aaef13e921b871b4cd3eed",
+        "responses_sha256": "5a1e38b3cdb7ebffae956f39fb5de78e540dd2ff622eb04542d3eb25ef732128",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 2,
+      "selection_sha256": "401f5b4fb13411279c93d81c0904b0ec8e2cf67edcd17f5624459eb823cd2cec"
+    },
+    {
+      "generation": {
+        "count": 605,
+        "decode_s": 156.21,
+        "finish": {
+          "length": 48,
+          "stop": 557
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "b475740f7d32081546730fedb40d62faa1628005b04fe2499fbc104fddb7a135",
+        "responses_sha256": "58c23bc432a23f3330ee7c9c63dd32fb4a3d1827de63dd2916ae527d82b1922a",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "grades_sha256": "443a30726931f15833ca7fe8f92da5cb12992ed71c69875e545e219fe432f9f7",
+      "repairs": {
+        "count": 110,
+        "decode_s": 50.31,
+        "finish": {
+          "length": 7,
+          "stop": 103
+        },
+        "gpu": [
+          "NVIDIA H200, 143771 MiB"
+        ],
+        "inspection_sha256": "a77e1b9c4e91961c617c8121b4a170e8b7103d5ef590119de328c86243ef6ee1",
+        "responses_sha256": "755d47ebc974c02fe359377476460e77582827674a793b673eca19fc6df3e3fd",
+        "template_sha256": [
+          "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
+        ]
+      },
+      "seed": 3,
+      "selection_sha256": "c27cb4233b159ef141d18bf40b1e4580574e4f37054a15cf41bde09f501ea408"
+    }
+  ]
+}

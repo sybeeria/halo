@@ -54,13 +54,14 @@ function inspection(result) {
   const differences = checks.filter(check => check.status === "mismatch").length;
   byId("inspection").hidden = false;
   byId("inspect").hidden = false;
-  const review = differences || result.unused_dimensions?.length || result.can_repair;
+  const review = Boolean(differences || result.unused_dimensions?.length || result.error ||
+    (result.origin === "archive" && result.repair_note));
   byId("inspect").textContent = review ? "Review ↓" : "Inspection ↓";
   byId("inspect").classList.toggle("issue",Boolean(review));
-  byId("summary").classList.toggle("issue", differences > 0);
-  byId("summary").textContent = differences ? differences+(differences === 1 ? " differs" : " differ") :
-    matches ? matches+(matches === 1 ? " match" : " matches") : "Unverified";
-  byId("summary").classList.toggle("unchecked",!matches && !differences);
+  byId("summary").classList.toggle("issue", review);
+  byId("summary").textContent = differences ? differences+(differences === 1 ? " mismatch" : " mismatches") :
+    review ? "Review needed" : matches ? matches+(matches === 1 ? " match" : " matches") : "Unverified";
+  byId("summary").classList.toggle("unchecked",!matches && !review);
   const edited = result.changes || [];
   byId("changes").hidden = !edited.length;
   byId("changes").textContent = edited.map(change => {
@@ -84,9 +85,12 @@ function inspection(result) {
   byId("selection").hidden = !pick;
   if (pick) byId("selection").textContent = "Started with program "+pick.selected+" of "+pick.count+" based on partial checks." + (pick.limited ? " Request limit reached." : "");
   const unused = result.unused_dimensions;
+  const history = byId("history");
+  history.hidden = result.origin !== "repaired" || !result.repair_note;
+  history.textContent = history.hidden ? "" : result.repair_note;
   byId("warning").textContent = [
     unused?.length ? "Unused in the code — "+unused.join(", ")+". Check for missing features." : "",
-    result.repair_note
+    history.hidden ? result.repair_note : ""
   ].filter(Boolean).join("\n");
   byId("fix").hidden = !(live && result.token && result.can_repair);
 }
@@ -299,6 +303,13 @@ byId("inspect").onclick = () => {
   byId("inspection").scrollIntoView({block:"start"});
 };
 byId("source").onclick = () => byId("program").showModal();
+function requestCost() {
+  const count = byId("batch").checked ? 4 : 1;
+  const extra = byId("auto").checked;
+  byId("cost").textContent = extra ? "Up to "+(count+1)+" requests" : count+(count === 1 ? " request" : " requests");
+}
+byId("batch").onchange = byId("auto").onchange = requestCost;
+requestCost();
 byId("spec-toggle").onclick = event => {
   const toggle = event.currentTarget;
   toggle.setAttribute("aria-expanded",toggle.getAttribute("aria-expanded") !== "true");

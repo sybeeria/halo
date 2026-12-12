@@ -208,11 +208,19 @@ document.querySelectorAll('input[name="height"]').forEach(input => {
 new ResizeObserver(render).observe(canvas);
 byId("show").onclick = () => { byId("source").open = true; };
 if (location.hash === "#source") byId("source").open = true;
+const plan = byId("plan");
+function setPlan() {
+  document.querySelectorAll("table[data-plan]").forEach(table => {
+    table.hidden = table.dataset.plan !== plan.value;
+  });
+}
+plan.addEventListener("change", setPlan);
+setPlan();
 const launch = byId("load");
 if (launch) launch.onclick = () => {
   if (!byId("embed").firstChild) {
     const demo = document.createElement("iframe");
-    demo.title = "Live Halo CAD demo";
+    demo.title = "Halo CAD workbench";
     demo.src = launch.previousElementSibling.href;
     byId("embed").append(demo);
   }

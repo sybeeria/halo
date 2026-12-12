@@ -48,8 +48,8 @@ def builder():
                 if _read_reply(child, 60) != b"ready\n":
                     raise RuntimeError("Inspection worker unavailable")
 
-                def build(code, *, artifacts=False):
-                    child.stdin.write(json.dumps([code, artifacts]).encode() + b"\n")
+                def build(code, *, artifacts=False, readback=False):
+                    child.stdin.write(json.dumps([code, artifacts, readback]).encode() + b"\n")
                     child.stdin.flush()
                     return json.loads(_read_reply(child, 80))
 

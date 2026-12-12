@@ -92,6 +92,9 @@ def main():
     if hashlib.sha256(json.dumps(level, sort_keys=True).encode()).hexdigest() != L1_SHA256:
         parser.error("L1 prompts or order changed. Supply the frozen Text2CAD-Bench sample")
     audit = [build_row(row) for row in level if row["source_id"] not in excluded]
+    # Kernel integrations can differ in the last decimal across platforms. The scorer uses the program.
+    for row in audit:
+        del row["ref_stats"]
     args.out.write_text("".join(json.dumps(row) + "\n" for row in audit), encoding="utf-8")
     for key, reason in excluded.items():
         print(key, reason)  # noqa: T201

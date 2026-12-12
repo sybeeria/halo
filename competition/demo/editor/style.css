@@ -133,6 +133,7 @@ input[type=range]::-moz-range-thumb {width:13px; height:13px; border:0; backgrou
 #feature-list small {display:block; color:var(--muted); font:12px/1.6 var(--mono)}
 .note, #warning {font-size:13px; margin-top:6px; color:var(--muted)}
 #warning:not(:empty) {color:var(--warn); margin-top:10px; white-space:pre-line}
+#history {white-space:pre-line; border-left:2px solid var(--line); padding-left:10px; margin-top:10px}
 #fix {margin-top:14px; flex-wrap:wrap}
 #fix .note {margin:0}
 #checks {list-style:none; padding:5px 0 0}
@@ -152,7 +153,9 @@ dialog[open] {animation:enter .18s ease-out}
 pre {font:14px/1.6 var(--mono); color:#e4f2ed; background:#112f30; overflow:auto; max-height:60vh; padding:18px; border-radius:4px}
 form label {display:block; margin-top:10px}
 textarea {display:block; padding:12px; width:100%; margin-top:8px; background:white; border:1px solid #96aea3; border-radius:5px; resize:vertical}
-dialog .primary {margin-top:20px}
+dialog .primary, .submit {margin-top:20px}
+.submit .primary {margin-top:0}
+#cost {margin:0; text-align:right; font-weight:600}
 @media (max-height:840px) and (min-width:821px) {
   header {height:64px}
   aside section {padding-block:12px}
@@ -203,11 +206,12 @@ dialog .primary {margin-top:20px}
 }
 @media (max-width:345px) {
   .metrics {font-size:10px}
+  .selector {font-size:17px}
+  #new svg {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
   * {animation:none!important; transition:none!important}
 }
 
-.automatic {display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:14px;margin:14px 0}
-.automatic input {width:17px;height:17px;accent-color:var(--accent);margin:0}
-.automatic small {font-size:12px;color:var(--muted)}
+.automatic {display:flex;align-items:flex-start;gap:9px;font-size:14px;margin:14px 0;cursor:pointer}
+.automatic input {width:17px;height:17px;flex-shrink:0;accent-color:var(--accent);margin:1px 0 0}

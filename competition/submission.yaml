@@ -34,7 +34,7 @@ partner_tracks: [modal]
 title: "From a sentence to an editable CAD part"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Halo LoRA SFT turns Ministral 3 8B into a single-part build123d code generator. On 600 designs at three sampling seeds the public checkpoint passed 655/1,800 attempts and the base passed 1/1,800. A separate retrain passed 551/1,800. In a 51-design edit test, 21 originals were correct and 20/51 requests succeeded through a 2 mm edit and STEP re-import. The blind bearing-housing family scored zero."
+description: "Halo LoRA SFT teaches Ministral 3 8B to write editable build123d programs. The public rerun on 600 designs at three seeds gave 655/1,800 strict passes for B1 and 1/1,800 for the base. A separate retrain passed 551/1,800. On the original archive, 624/1,800 B1 replies passed a 2 mm edit and strict checks on both STEP exports, including 20/51 in the pilot. The pilot had 21 correct originals. The blind bearing-housing family scored zero."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -92,6 +92,20 @@ result:
     - {label: "Independent retrain, mean grade", baseline: 0.00784986881210761, value: 0.4333837526738449}
     - {label: "Blind bearing housings, base one seed and B1 three seeds, pass@1 %", baseline: 0.0, value: 0.0}
     - {label: "Edited solid after STEP re-import, 51 equally stratified designs, seed 1, %", baseline: 0.0, value: 39.21568627450981}
+    - {label: "Both STEP exports after one edit, all 1,800 archived replies, base vs B1, %", baseline: 0.0, value: 34.666666666666664}
+    - {label: "Both STEP exports after one edit, all 1,800 archived replies, base vs retrain, %", baseline: 0.0, value: 29.0}
+    - {label: "Workshop strict, 120 trials, first, %", baseline: 0.0, value: 12.5}
+    - {label: "Workshop one closed solid, first, 120 trials, %", baseline: 12.5, value: 68.33333333333333}
+    - {label: "Revised descriptions, strict, first, 30 trials, %", baseline: 0.0, value: 30.0}
+    - {label: "Both original and revision, strict, first, 30 trials, %", baseline: 0.0, value: 16.666666666666668}
+    - {label: "CADBench sample, one closed solid, first, 105 trials, %", baseline: 1.9047619047619047, value: 55.23809523809524}
+    - {label: "Text2CAD-Bench sample, one closed solid, first, 105 trials, %", baseline: 9.523809523809524, value: 54.285714285714285}
+    - {label: "Reconstructed L1 subset, strict, first, 33 trials, %", baseline: 3.0303030303030303, value: 30.303030303030305}
+    - {label: "Workshop strict, 120 trials, rank two, %", baseline: 0.8333333333333334, value: 13.333333333333334}
+    - {label: "Workshop strict, 120 trials, first plus optional repair, %", baseline: 1.6666666666666667, value: 15.0}
+    - {label: "Workshop strict, 120 trials, rank four, %", baseline: 0.8333333333333334, value: 13.333333333333334}
+    - {label: "Workshop strict, 120 trials, rank five, %", baseline: 0.8333333333333334, value: 13.333333333333334}
+    - {label: "Workshop strict, 120 trials, rank four plus optional repair, %", baseline: 0.8333333333333334, value: 15.0}
     - {label: "Independent six-family assessment, 36 designs, seed 1, pass@1 %", baseline: 0.0, value: 8.333333333333334}
     - {label: "Development, B1 vs composition challenger, seed 1, pass@1 %", baseline: 75.66666666666667, value: 76.66666666666667}
     - {label: "Independent six-family assessment, base vs composition challenger, seed 1, pass@1 %", baseline: 0.0, value: 0.0}
@@ -145,7 +159,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal ran Halo SFT, GSM8K self-distillation and model evaluations on H200s. CPU workers rendered data and validated geometry. The demo uses an A100 40 GB and separate CPU services for Gradio and isolated CAD builds. Project app charges as of 2026-12-11 21:25 UTC were $61.84 gross before credits, about 11.30 estimated GPU-hours, excluding shared volume storage."
+  used: "Modal ran Halo SFT, GSM8K self-distillation and model evaluations on H200s. CPU workers rendered data and validated geometry. The published Gradio demo uses an A100 40 GB and separate CPU services. The new workbench ran privately on H200 for generation and isolated CPU workers for CAD, including STEP re-import. Project app charges as of 2026-12-11 21:25 UTC were $61.84 gross before credits, about 11.30 estimated GPU-hours, excluding shared volume storage and later experiments."
   url: "https://sybeeria--halo-cad-demo-ui.us-east.modal.run/"           # where to look at what you built, for example a demo
   video: "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
 
@@ -174,13 +188,18 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  # Evaluation descriptions only. Selection and licenses are in competition/eval/external.md.
+  - "https://huggingface.co/datasets/FreedomIntelligence/CADBench/tree/62ab9da214eb305d41229a69c91df75b9d4f543e"
+  - "https://huggingface.co/datasets/AICAD/Text2CAD-Bench/tree/76428d5fe6efc3daa4ed93d4e8a3e5b8e32939c0"
+  # The published benchmark pairing and multi-candidate experiment motivated the supplementary study.
+  - "https://huggingface.co/spaces/PratikBuilds/cadforge-8b"
 writeup: "https://huggingface.co/spaces/sybeeria/halo-cad"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: [competition/results/base, competition/results/shipped, competition/results/retrain, competition/results/checkpoint-choice, competition/results/release, competition/results/challenger, competition/results/editability.json, competition/results/live-check.json]
+artifacts: [competition/results/base, competition/results/shipped, competition/results/retrain, competition/results/checkpoint-choice, competition/results/release, competition/results/challenger, competition/results/editability.json, competition/results/live-check.json, competition/results/study]
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
   - {name: "Codex", model: "gpt-6.2-sol"}
@@ -189,8 +208,8 @@ agents:
   - {name: "Claude Code", model: "claude-fable-5-2"}
   - {name: "Antigravity", model: "gemini-4-neon"}
 # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Use checkpoint-1267 (B1), epoch 1 of the two-epoch v3b cosine schedule ending at step 2,534. B2 won 7 and lost 2 paired dev cases against B1, p=0.1796875. The composition experiment scored 230/300 against 227/300 for B1, below the frozen promotion criteria. Selection preceded the independent assessment. Base, B1 and challenger passed 0, 3 and 0 of 36 there. The public 600-design rerun is primary. Original scores and fresh scores were visible in the original checkpoint decision. A pilot family-level summary informed data design. For eval_command use MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2 or MODEL=sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f with SEED=1, 2, 3. To draw fresh IDs use python -m competition.cad.generate --split fresh --seed <new> --n 200 --out fresh.jsonl --dedupe-against <train.jsonl>. The GSM8K responses are base-generated answers to train questions filtered by final number. competition/venue/CAD.md gives the pinned distillation receipt, commands and anonymous launch checks."
-limitations: "The original study and public rerun share prompts. Only two of six unseen variants accounted for the original unseen passes. B1 failed all 200 blind bearing housings on each seed. Missing bore rotations are common. The same recipe retrained at 30.61% and general screens use only 40-100 items per category at one seed. The separate six-family assessment is small. The edit test changes one literal in 51 designs at one seed. STEP preserves shape without Python parameters. The sampled checks do not certify fitness for fabrication."
+notes: "Use checkpoint-1267 (B1), epoch 1 of the two-epoch v3b cosine schedule ending at step 2,534. B2 won 7 and lost 2 paired dev cases against B1, p=0.1796875. The composition experiment scored 230/300 against 227/300 for B1, below the frozen promotion criteria. Selection preceded the independent assessment. Base, B1 and challenger passed 0, 3 and 0 of 36 there. The public 600-design rerun is primary. Original scores and fresh scores were visible in the original checkpoint decision. A pilot family-level summary informed data design. For eval_command use MODEL=mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2 or MODEL=sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f with SEED=1, 2, 3. To draw fresh IDs use python -m competition.cad.generate --split fresh --seed <new> --n 200 --out fresh.jsonl --dedupe-against <train.jsonl>. The GSM8K responses are base-generated answers to train questions filtered by final number. competition/venue/CAD.md gives the pinned distillation receipt, commands and anonymous launch checks. In the separate three-seed study, B1 passed 15/120 first attempts on 40 synthetic workshop requests versus 0/120 for base. One conditional correction gave B1 18/120 from 176 candidates. B1 built one closed solid on 58/105 CADBench and 57/105 Text2CAD-Bench descriptions counted across seeds. See competition/results/study for both models, all policies and denominators. The original editor archive gave 0/1,800 for base and 522/1,800 for the retrain."
+limitations: "The original study and public rerun share prompts. Only two of six unseen variants accounted for the original unseen passes. B1 failed all 200 blind bearing housings on each seed. Missing bore rotations are common. The same recipe retrained at 30.61% and general screens use only 40-100 items per category at one seed. The separate six-family assessment is small. The edit test changes one literal per design on the original three seeds. Repeated seeds share prompts. The workshop set is synthetic, repair gains are uncertain and the two external validity samples do not measure official benchmark performance or shape accuracy. STEP preserves shape without Python parameters. The sampled checks do not certify fitness for fabrication."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

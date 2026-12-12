@@ -68,7 +68,7 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
 
     now = datetime(2026, 12, 9, tzinfo=UTC)
     today = now.date().isoformat()
-    counter = {"usage": {"day": today, "used": 36}}
+    counter = {"usage": {"day": today, "used": 35}}
     example = EXAMPLES["Counterbored washer"]
     code = "x, offset = 2, -3\nresult = Box(x, x, x)"
     step = b"ISO-10303-21;\nEND-ISO-10303-21;"
@@ -86,14 +86,14 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
         assert source in {code, "result = Box(2, 2, 2)"}
         return {
             "step": base64.b64encode(step).decode(),
-            "metrics": {"bbox": [2, 2, 2], "volume": 8, "solid_count": 1},
+            "metrics": {"bbox": [2, 2, 2], "volume": 8, "solid_count": 1, "closed": True, "step_roundtrip": True},
             "mesh": {"vertices": [[0, 0, 0], [2, 0, 0], [0, 2, 0]], "faces": [[0, 1, 2]]},
         }
 
     generate_part = modal_demo.generate_part.local
 
-    async def generate_locally(payload):
-        return generate_part(payload)
+    async def generate_locally(payload, correction=None):
+        return generate_part(payload, correction)
 
     monkeypatch.setattr(modal_demo, "datetime", SimpleNamespace(now=now.astimezone))
     monkeypatch.setattr(modal_demo, "quota", counter)
@@ -111,6 +111,17 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
         return json.loads(event.text.split("data: ", 1)[1])
 
     with TestClient(modal_demo.gateway.local()) as gateway, TestClient(modal_demo.ui.local()) as ui:
+        assert "Halo CAD · Workbench" in ui.get("/editor/").text
+        catalog = ui.get("/editor/examples").json()
+        assert catalog["live"] and len(catalog["examples"]) == 4
+        assert set(catalog["examples"][0]) == {"id", "label", "spec"}
+        ticket = ui.post("/editor/generate", headers={"Prefer": "respond-async"}, json={"spec": "Custom"})
+        assert ticket.status_code == 202 and set(ticket.json()) == {"ticket"}
+        generated = ui.post("/editor/poll", json=ticket.json())
+        assert generated.status_code == 200
+        assert generated.json()["step"] == base64.b64encode(step).decode()
+        assert generated.json()["code"] == "result = Box(2, 2, 2)"
+        assert ui.post("/editor/poll", json=ticket.json()).status_code == 410
         auth = {"Authorization": "Bearer demo-test-only"}
         scripted = gateway.post("/", headers=auth, json={"spec": "Scripted part", "seed": 7})
         assert scripted.status_code == 200
@@ -147,8 +158,16 @@ def test_gateway_and_gradio_share_daily_cap(monkeypatch):
         denied = gateway.post("/", headers=auth, json={"spec": "Another scripted part"})
         assert denied.status_code == 429
         assert denied.json() == {"error": limit_message}
+        editing = ui.post("/editor/generate", json={"spec": "Over quota", "samples": 4})
+        assert editing.status_code == 429 and editing.json() == denied.json()
 
-    assert completions == [("Scripted part", 7), ("Browser part", None), ("Custom", None), (example, 42)]
+    assert completions == [
+        ("Custom", None),
+        ("Scripted part", 7),
+        ("Browser part", None),
+        ("Custom", None),
+        (example, 42),
+    ]
     assert counter == {"usage": {"day": today, "used": 40}}
 
 

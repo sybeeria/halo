@@ -7,6 +7,7 @@ import pytest
 
 from competition.cad.prompt import fenced
 from competition.demo.revision import needs_repair, rank, repair_messages, review
+from competition.eval import study
 from competition.eval.study import assess, corrections, flatten, initial, select, write_once
 
 SPEC = "Plate 80 x 35 x 7 mm."
@@ -23,6 +24,22 @@ def _inputs():
     item = {"id": "a", "spec": SPEC, "split": "shop", "reference_code": "SECRET", "ref_stats": {"test": 123}}
     ask = {**item, "id": "b", "split": "shop_underspecified", "spec": "A plate"}
     return {"a": item, "b": ask}
+
+
+def test_pinned_portable_audit_accepts_only_the_same_source(tmp_path, monkeypatch):
+    audit = tmp_path / "audit.jsonl"
+    original = {"id": "p", "spec": SPEC, "reference_code": CODE, "ref_stats": {"volume": 0.123}}
+    portable = {k: v for k, v in original.items() if k != "ref_stats"}
+    forms = [json.dumps(row).encode() for row in (original, portable)]
+    hashes = {"sha256": study.digest(forms[0]), "portable_sha256": study.digest(forms[1]), "n": 1}
+    (tmp_path / "inputs.json").write_text(json.dumps({"files": {audit.name: hashes}}))
+    monkeypatch.setattr(study, "RESULTS", tmp_path)
+    for form in forms:
+        audit.write_bytes(form)
+        assert study.load_rows(tmp_path, "audit") == [json.loads(form)]
+    audit.write_text(json.dumps({**portable, "reference_code": CODE + " "}))
+    with pytest.raises(ValueError, match="Changed audit"):
+        study.load_rows(tmp_path, "audit")
 
 
 def test_blind_requests_and_response_alignment(tmp_path: Path):

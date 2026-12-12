@@ -38,7 +38,7 @@ def write_once(path, value):
 def load_rows(directory, name):
     expected = json.loads((RESULTS / "inputs.json").read_text())["files"][f"{name}.jsonl"]
     data = (directory / f"{name}.jsonl").read_bytes()
-    if digest(data) != expected["sha256"]:
+    if digest(data) not in (expected["sha256"], expected.get("portable_sha256")):
         raise ValueError(f"Changed {name} data")
     rows = [json.loads(line) for line in data.splitlines()]
     if len(rows) != expected["n"] or len({row["id"] for row in rows}) != len(rows):
@@ -141,3 +141,38 @@ def select(items, originals, repairs):
     if {name for row in decisions.values() for name in row["attempted"].values()} != set(repairs):
         raise ValueError("Unexpected repairs")
     return decisions
+
+
+def check_training_overlap(directory, training_file):
+    from competition.cad.generate import _nearest_specs, mask_spec  # noqa: PLC0415
+
+    manifest = json.loads((RESULTS / "inputs.json").read_text())
+    raw = training_file.read_bytes()
+    train = [json.loads(line) for line in raw.splitlines()]
+    if len(train) != manifest["train_count"] or digest(raw) != manifest["train_sha256"]:
+        raise ValueError("Expected the frozen training descriptions")
+    exact = {item["spec"] for item in train}
+    masked = {mask_spec(value) for value in exact}
+    results = {}
+    for name in (*FILES, "audit"):
+        rows = load_rows(directory, name)
+        specs = {row["spec"] for row in rows}
+        stats = {
+            "exact": len(specs & exact),
+            "masked": len({mask_spec(value) for value in specs} & masked),
+            "max_fivegram_jaccard": max(m["jaccard"] for m in _nearest_specs(train, rows)),
+        }
+        if any(manifest["files"][f"{name}.jsonl"][k] != v for k, v in stats.items()):
+            raise ValueError(f"Unexpected training overlap in {name}")
+        results[name] = stats
+    return results
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Validate frozen inputs and their training overlap.")
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("training", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(check_training_overlap(args.directory, args.training), indent=2))  # noqa: T201
