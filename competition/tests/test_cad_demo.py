@@ -240,3 +240,15 @@ def test_demo_model_pins(monkeypatch, tmp_path):
     weights.write_bytes(b"changed")
     with pytest.raises(RuntimeError, match="Adapter SHA-256"):
         modal_demo.verify_adapter(tmp_path)
+
+
+def test_inspection_failures_are_explained_in_gradio():
+    pytest.importorskip("gradio", minversion="6.15.1")
+    from competition.demo.space.app import format_result  # noqa: PLC0415
+
+    for code, message in {
+        "mesh_limit": "The preview mesh was empty or too large.",
+        "inspection_failed": "The geometry could not be safely inspected.",
+        "step_failed": "STEP export or the re-import check failed.",
+    }.items():
+        assert format_result({"error": code}) == ("", None, None, None, message)

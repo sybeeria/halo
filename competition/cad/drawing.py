@@ -13,13 +13,17 @@ _NUM = rf"(\d{{1,2}}|{'|'.join(_WORDS)})"
 _STOCK = r"\b(?:plate|blank|stock|block|box|envelope|cuboid)\b"
 _CUT = r"\b(?:pocket|recess|window|slot|aperture|opening)\b"
 _DRILL = r"\b(?:holes?|bores?|drill(?:ing|ed)?)\b"
+_STOCK_CHANGE = (
+    r"\b(?:rotat\w*|mirror\w*|scal\w*|trim\w*|saw\w*|reduce\w*|remove\w*|shorten\w*|resize\w*|"
+    r"finish\w* to|machin\w* to|fac(?:e[ds]?|ing) (?:to|off|down)|mill\w* down|taper\w*|"
+    r"widen\w*|enlarge\w*|extrud\w*|bend\w*|weld\w*|join\w*)\b"
+)
 _UNCERTAIN = (
     r"""["'″′±°/]|(?<![a-z])(?:cm|m|ft|inches|inch|µm|μm|um|mils?)\b|\d *in\b(?! (?:[xyz]\b|from|off|diameter))"""
     r"|\d,\d|\d{8}|\b(?:or|no|not|instead|approx\w*|about \d\w*|imperial|feet|centimet\w*|met(?:er|re)s?|"
     r"boss\w*|fins?|pads?|ribs?|hub|posts?|upright|raise\w*|add\w*|extend\w*|project\w*|stack\w*|"
-    r"rotate\w*|degree\w*|mirror\w*|scale\w*|trim\w*|saw\w*|shift\w*|move\w*|reduce\w*|remove\w*|shorten\w*|resize\w*|"
-    r"finish\w* to|machine\w* to|face (?:to|off|down)|taper\w*|at least|at most|up to|"
-    r"flange|web|step\w*|walls?|shell|deepen\w*|widen\w*|enlarge\w*|extrud\w*|bend\w*|weld\w*|join\w*)\b"
+    r"degree\w*|shift\w*|move\w*|at least|at most|up to|flange|web|step\w*|walls?|shell|deepen\w*)\b"
+    rf"|{_STOCK_CHANGE}"
 )
 
 
@@ -234,14 +238,47 @@ def additional_checks(spec: str, metrics: dict, *, previous=None) -> list[dict]:
     return [r for r in rows if r["feature"] not in prior]
 
 
+def _ambiguous_pitch(feature, bores):
+    if feature == "Bore pitch":
+        group = bores
+    elif re.fullmatch("[XYZ] bore pitch", feature):
+        group = [b for b in bores if b["axis"] == feature[0]]
+    else:
+        return False
+    if len(group) < 3:
+        return False
+    # A single sorted list of holes cannot distinguish pitch from spacing between rows.
+    for index, axis in enumerate(_AXES):
+        if axis != group[0]["axis"]:
+            values = [b["center"][index] for b in group]
+            if max(values) - min(values) <= 0.01:
+                return False
+    return True
+
+
+def _supported_checks(spec, metrics, checks):
+    uncertain = re.search(_STOCK_CHANGE, " ".join(spec.lower().split()))
+    envelope_flagged = False
+    for check in checks:
+        feature = check["feature"]
+        if uncertain and feature.startswith("Envelope "):
+            if not envelope_flagged:
+                yield {"feature": "Envelope", "status": "unknown", "detail": "Finished dimensions are ambiguous."}
+                envelope_flagged = True
+        elif _ambiguous_pitch(feature, metrics.get("bores") or []):
+            yield {"feature": feature, "status": "unknown", "detail": "Cannot assign the bores to one row."}
+        else:
+            yield check
+
+
 def extend_report(spec, metrics, report):
     """Apply extra parsing only to the editor. The paired study always uses its frozen checker."""
     if not metrics or report.get("error"):
         return report
-    checks = report["checks"]
+    checks = list(_supported_checks(spec, metrics, report["checks"]))
     extra = additional_checks(spec, metrics, previous=checks)
     if not extra:
-        return report
+        return {**report, "checks": checks}
     redundant = {"Specification"}
     if any(c["feature"] == "Bore count" for c in extra):
         redundant.add("Bores")

@@ -124,11 +124,11 @@ class Workbench:
         messages = repair_messages(job.spec, job.code, job.report)
         try:
             attempt = await self.generate(job.spec, messages)
-        except RequestError as error:
-            if error.status != 429:
-                raise
-            job.repairable = True
-            return self._result(token, first or await self._original(job), note=str(error))
+        except Exception as error:
+            # Only a rejected reservation is known not to have consumed a generation.
+            job.repairable = isinstance(error, RequestError) and error.status == 429
+            note = str(error) if job.repairable else "The repair service did not respond. Kept the original program."
+            return self._result(token, first or await self._original(job), note=note)
         candidate = assess(job.spec, attempt.get("code"), attempt)
         if rank(candidate) > rank(job.report):
             revised = self._save(job.spec, attempt.get("code"), attempt, "repaired", allow_repair=False)
@@ -199,20 +199,22 @@ class Workbench:
         for _ in range(samples):
             try:
                 programs.append(await self.generate(spec, None))
-            except RequestError as error:
-                if not programs or error.status != 429:
+            except Exception as error:
+                if not programs:
                     raise
-                limited = True
+                limited = isinstance(error, RequestError) and error.status == 429
                 break
         index = max(range(len(programs)), key=lambda i: rank(assess(spec, programs[i].get("code"), programs[i])))
         output = programs[index]
         token = self._save(spec, output.get("code"), output, "generated")
-        if auto and not limited and self.sessions[token].repairable:
+        if auto and len(programs) == samples and self.sessions[token].repairable:
             result = await self._repair(token, first=output)
         else:
             result = self._result(token, output)
         if samples > 1:
             result["selection"] = {"count": len(programs), "selected": index + 1, "limited": limited}
+            if not limited and len(programs) < samples:
+                result["selection"]["interrupted"] = True
         return result
 
 

@@ -110,6 +110,9 @@ def _checked(model, root, seed, tasks, *, repaired):
         if response != {"id": ident, "reply": row["reply"]} or extract_code(row["reply"]) != row["code"]:
             raise ValueError("Completion order, contents or extraction changed")
     return candidates, {
+        **requested,
+        "base": BASE,
+        "decoding": DECODING,
         "count": len(completions),
         "responses_sha256": digest(canonical(completions)),
         "inspection_sha256": digest(canonical(candidates)),

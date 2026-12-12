@@ -29,4 +29,6 @@ The workbench uses Modal for model inference and isolated CAD builds.
 A correction uses a second model call. Numeric edits run on CPU without inference.
 The [walkthrough](gallery/halo-cad-demo.mp4) replays a selected repair
 and a separate bracket edit. The [study](gallery/trials.csv) includes failures.
+When using B1 directly, keep the [full system instruction](gallery/b1-messages.json)
+and replace the second message with your part description.
 Treat generated Python as untrusted and verify the dimensions before use.

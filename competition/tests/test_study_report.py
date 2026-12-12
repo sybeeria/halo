@@ -77,6 +77,8 @@ def test_verified_receipt_rejects_changed_order_identity_and_response(tmp_path):
 
     result, receipt = check()
     assert result == records
+    assert (receipt["model"], receipt["base"], receipt["decoding"]) == (ADAPTER, BASE, DECODING)
+    assert receipt["requests_sha256"] == digest(canonical(tasks))
     assert receipt["count"] == 2 and receipt["finish"] == {"stop": 2}
     for change in ({"model": snapshot(BASE)}, {"gpu": "L4"}, {"seed": 2}, {"finish": {"error": 2}}):
         with pytest.raises(ValueError, match="Unexpected inference"):

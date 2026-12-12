@@ -13,6 +13,7 @@ from gradio.utils import get_upload_folder
 from PIL import Image
 
 from competition.demo.protocol import DAILY_LIMIT, MAX_SPEC_CHARS
+from competition.demo.revision import EXPLANATIONS
 
 from .examples import EXAMPLES
 
@@ -20,6 +21,7 @@ EXAMPLE_SEED = 42
 RECORDING = "https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4"
 COLD_SECONDS = os.getenv("HALO_CAD_COLD_SECONDS", "165")
 BUILD_ERRORS = {
+    **EXPLANATIONS,
     "no_code": "The model did not return a complete Python code block.",
     "import_error": "The code could not import a supported CAD module.",
     "exception": "The generated code raised an error while building the part.",

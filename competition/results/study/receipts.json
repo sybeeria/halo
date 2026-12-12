@@ -2,8 +2,15 @@
   "b1": [
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 91.71,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 8,
           "stop": 597
@@ -12,6 +19,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "d6c85212b0436fb5733246af1b080f8568d1a01c4eb7b0b958d8ffd99fd4b851",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "f2c316913f7a20d3fe71339d037ce95e1e5de1b49ae862716e78c49af5d3a0ae",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -19,8 +28,15 @@
       },
       "grades_sha256": "7c87e4480b212c3f2794819c1391b68f09df99ad4b768c0bd8f59b47e3e9e746",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 50,
         "decode_s": 25.76,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 1,
           "stop": 49
@@ -29,6 +45,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "c9624872130a1a3e967bb08f0dcd7bba2aa58f0f88fb373f5546622c1005b82a",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "48200a4665d93d399da073dbfd95f27d0c48621adb7f1410d0f581fbbca674c9",
         "responses_sha256": "6e8ee39587974b82b10a521724cb90952592ef3aa55fdadcafd9fea92e15d432",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -39,8 +57,15 @@
     },
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 86.61,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 12,
           "stop": 593
@@ -49,6 +74,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "495685d56def43a18a54475d460679f975e3c804a465d4e198410a9e58bb2c00",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "6e6eca8ea92ffc89d50199026c4091bc22dac51b58c6a1afd916af4bbeff0a27",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -56,8 +83,15 @@
       },
       "grades_sha256": "dd791ede33f8533ed8c83f4900af0b56ab99658cbf685c1c0108fada703232bd",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 65,
         "decode_s": 24.77,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "stop": 65
         },
@@ -65,6 +99,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "f1585881d3c071a5ea050f97fa8877d0e7d73ebd695fc3ca4a59cf9b5d2eeb67",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "465b749929c9a6ccea94d940e7e7fc12fc9b37345c3fb43feecadfca0432a369",
         "responses_sha256": "6c42343d0baf7c3249925b88d807a4c12312043cc28d97d5d878de3b5cf665e6",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -75,8 +111,15 @@
     },
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 78.77,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 3,
           "stop": 602
@@ -85,6 +128,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "fbe90c2acafd24e21371c93197422d8970ffdb1608f10949e1b78d2b13b66734",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "a7821990949fd5544442acb4c772fd44cb065c3c81e7e8b5488b94b469389814",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -92,8 +137,15 @@
       },
       "grades_sha256": "a2a2379a1b80b1294d6d367d77355df67eb502d2a7f8f64cadbf44d9487073a0",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 63,
         "decode_s": 24.05,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 1,
           "stop": 62
@@ -102,6 +154,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "40b16b540314bed154dfd34d1213f65c028dbbbd53eb1e6fb11f1ebc069dcd80",
+        "model": "sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f",
+        "requests_sha256": "aa64ac10f37b87ca976ea66c6ceae0163058347600725ad3623b001dbf4c9173",
         "responses_sha256": "60911105b1dde0771fdd011533f2135734d0edb6b04c6e9006e1a5bee6f4113f",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -114,8 +168,15 @@
   "base": [
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 169.82,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 56,
           "stop": 549
@@ -124,6 +185,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "5c9f196bd43ecac7dffcd161c9e0299cfd05b9a7c64bae660dddec02e5c90561",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "35c6c0c193fa0e25e2989bd3b6918c8f13eaf3c913b8725b33687f176baf3dc0",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -131,8 +194,15 @@
       },
       "grades_sha256": "65ada2dd07e6d71e87b895e2dd4af88e931a646a87123301f19795cc54b3d160",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 113,
         "decode_s": 51.12,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 7,
           "stop": 106
@@ -141,6 +211,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "a4391865c71dc4aa782dc7fc32e0a75aefdc3e973fcc6e15a66b36bb88b69f21",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "0a98aef276d84efdde28f17d8af0083d830396b1d17ad832d9d04435475ae399",
         "responses_sha256": "4aa7980bf15d98ee2fce2eedf1405c34db3232af3b1c6c4cc17db54c9e62d083",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -151,8 +223,15 @@
     },
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 162.25,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 46,
           "stop": 559
@@ -161,6 +240,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "5ef87cf5d0f42daaa5e23d0e647967077c895f67a2cef8546094f37551a6255f",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "40383f482065d3728829e5ce1da63800ceb941ffd470f217dfac1217110a0d93",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -168,8 +249,15 @@
       },
       "grades_sha256": "ccee7618946a691ea867a4ee46811eb89585d18e4e2f1cbba39527bb80e4344a",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 110,
         "decode_s": 43.34,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 6,
           "stop": 104
@@ -178,6 +266,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "3e92ccfc9962c45bd1afe72209750f435bc0024017aaef13e921b871b4cd3eed",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "d222ce328bd6b089e39b5e33367980d4d61826e6d0b7e83179b13ce6b23c3e76",
         "responses_sha256": "5a1e38b3cdb7ebffae956f39fb5de78e540dd2ff622eb04542d3eb25ef732128",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -188,8 +278,15 @@
     },
     {
       "generation": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 605,
         "decode_s": 156.21,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 48,
           "stop": 557
@@ -198,6 +295,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "b475740f7d32081546730fedb40d62faa1628005b04fe2499fbc104fddb7a135",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "a5e21e442f265c6dbbb64df5e80f5b926740948cc8386cd3762fcdeb7a7bd9f5",
         "responses_sha256": "58c23bc432a23f3330ee7c9c63dd32fb4a3d1827de63dd2916ae527d82b1922a",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"
@@ -205,8 +304,15 @@
       },
       "grades_sha256": "443a30726931f15833ca7fe8f92da5cb12992ed71c69875e545e219fe432f9f7",
       "repairs": {
+        "base": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
         "count": 110,
         "decode_s": 50.31,
+        "decoding": {
+          "max_tokens": 1536,
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        },
         "finish": {
           "length": 7,
           "stop": 103
@@ -215,6 +321,8 @@
           "NVIDIA H200, 143771 MiB"
         ],
         "inspection_sha256": "a77e1b9c4e91961c617c8121b4a170e8b7103d5ef590119de328c86243ef6ee1",
+        "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2",
+        "requests_sha256": "8c6bbca74aa2c27574c909caf598f10e2c129d3865a5c6f0eb5fa43c500be3c9",
         "responses_sha256": "755d47ebc974c02fe359377476460e77582827674a793b673eca19fc6df3e3fd",
         "template_sha256": [
           "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490"

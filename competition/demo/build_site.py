@@ -8,6 +8,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 from collections import Counter
 from html import escape
 from io import StringIO
@@ -18,6 +19,10 @@ from urllib.parse import urlsplit
 from markdown_it import MarkdownIt
 
 HERE = Path(__file__).resolve().parent
+if not __package__:
+    sys.path.insert(0, str(HERE.parents[1]))
+from competition.cad.prompt import build_messages  # noqa: E402
+
 SPACE = HERE / "space"
 RESULTS = HERE.parent / "results"
 MEDIA = (
@@ -254,6 +259,8 @@ def build_site(writeup, gallery, output, ui_url, embed=False):
     for name in set(media + images):
         copyfile(gallery / name, output / "gallery" / name)
     copyfile(RESULTS / "editability.json", output / "gallery/editability.json")
+    messages = build_messages(read_json(gallery / "bracket-proof.json"))
+    (output / "gallery/b1-messages.json").write_text(json.dumps(messages, ensure_ascii=False, indent=2) + "\n")
     for name in ("trials.csv", "summary.json", "editor.json", "controls.json"):
         copyfile(RESULTS / "study" / name, output / "gallery" / name)
     for name in ("README.md", "style.css", "viewer.js"):

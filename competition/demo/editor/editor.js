@@ -83,7 +83,8 @@ function inspection(result) {
   byId("roundtrip").hidden = result.metrics?.step_roundtrip !== true;
   const pick = result.selection;
   byId("selection").hidden = !pick;
-  if (pick) byId("selection").textContent = "Started with program "+pick.selected+" of "+pick.count+" based on partial checks." + (pick.limited ? " Request limit reached." : "");
+  if (pick) byId("selection").textContent = "Started with program "+pick.selected+" of "+pick.count+" based on partial checks." +
+    (pick.limited ? " Request limit reached." : pick.interrupted ? " Generation stopped early. Showing the best completed result." : "");
   const unused = result.unused_dimensions;
   const history = byId("history");
   history.hidden = result.origin !== "repaired" || !result.repair_note;
@@ -209,7 +210,27 @@ restore.onclick = () => {
   edit(true);
 };
 
+function showResult(result, text, archive) {
+  if (result.error) {
+    notice(result.error,"error",archive ? choose : null);
+    byId("origin").textContent = "Build failed";
+    byId("code").textContent = result.code || "";
+    byId("source").disabled = !result.code;
+    byId("program-title").textContent = "Python · Failed build";
+    inspection(result);
+    current = result;
+    return;
+  }
+  part(result,false);
+  base = result;
+  spec.textContent = result.spec || text;
+  byId("controls").hidden = !result.parameters?.length || !result.token;
+  if (!byId("controls").hidden) inputs = result.parameters.map(parameter);
+  restore.disabled = true;
+}
+
 async function load(path, body, text) {
+  const previous = path === "repair" && current;
   const id = invalidate();
   const archive = path === "example";
   base = null;
@@ -228,25 +249,17 @@ async function load(path, body, text) {
   try {
     const result = await request(path,body);
     if (id !== revision) return;
-    if (result.error) {
-      notice(result.error,"error",archive ? choose : null);
-      byId("origin").textContent = "Build failed";
-      byId("code").textContent = result.code || "";
-      byId("source").disabled = !result.code;
-      byId("program-title").textContent = "Python · Failed build";
-      inspection(result);
-      current = result;
-      return;
-    }
-    part(result,false);
-    base = result;
-    spec.textContent = result.spec || text;
-    byId("controls").hidden = !result.parameters?.length || !result.token;
-    if (!byId("controls").hidden) inputs = result.parameters.map(parameter);
-    restore.disabled = true;
+    if (previous && result.error && (!result.token || !previous.error)) throw new Error("Repair unavailable");
+    showResult(result,text,archive);
   } catch {
     if (id !== revision) return;
     clearOutput();
+    if (previous) {
+      parameters.replaceChildren();
+      showResult({...previous,can_repair:false},text,false);
+      notice("No repair received. Kept the original program. The request may have counted toward the daily limit.","error");
+      return;
+    }
     display(null);
     byId("origin").textContent = "Unavailable";
     notice(archive ? "Couldn’t open this example." : "No result received. The request may have counted toward the daily limit.","error",archive ? choose : null);

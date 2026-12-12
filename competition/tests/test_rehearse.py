@@ -36,6 +36,9 @@ def checkout(tmp_path, monkeypatch):
     monkeypatch.setenv("CAD_VLLM_BASE_URL", "https://example.invalid")
     monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
     monitor = tmp_path / "nvidia-smi"
+    # The Hopper image's shell startup queries nvidia-smi, which would recursively launch this stub.
+    monkeypatch.delenv("BASH_ENV", raising=False)
+    monkeypatch.delenv("ENV", raising=False)
     monitor.write_text("#!/bin/sh\necho 123\n")
     monitor.chmod(0o755)
     return code, manifest

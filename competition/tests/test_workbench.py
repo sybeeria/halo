@@ -223,3 +223,115 @@ def test_partial_batch_and_parameter_state():
         assert edit["changes"] == [{"name": "w", "before": 70, "after": 75, "unit": "mm"}]
         assert [check["status"] for check in edit["checks"]] == ["match"] * 3
     assert calls == [SPEC, SPEC]
+
+
+@pytest.mark.parametrize("auto", [False, True])
+def test_unavailable_repair_preserves_downloads_and_does_not_retry(auto):
+    calls = []
+    original = {"code": CODE, **_built(70)}
+
+    async def generate(spec, messages):
+        calls.append(messages)
+        if messages is not None:
+            raise TimeoutError("internal detail")
+        return original
+
+    async def build(code):
+        assert code == CODE
+        return _built(70)
+
+    with _client(Workbench(build, generate)) as client:
+        job = {"spec": SPEC, "auto_repair": auto}
+        ticket = client.post("/editor/generate", json=job, headers={"prefer": "respond-async"}).json()
+        response = client.post("/editor/poll", json=ticket)
+        if not auto:
+            ticket = client.post(
+                "/editor/repair", json={"token": response.json()["token"]}, headers={"prefer": "respond-async"}
+            ).json()
+            response = client.post("/editor/poll", json=ticket)
+        assert response.status_code == 200
+        part = response.json()
+        assert {k: part[k] for k in original} == original
+        assert part["can_repair"] is False
+        assert part["repair_note"] == "The repair service did not respond. Kept the original program."
+        assert client.post("/editor/repair", json={"token": part["token"]}).status_code == 409
+    assert len(calls) == 2
+
+
+def test_interrupted_sampling_uses_best_completed_program_when_available():
+    calls = []
+
+    async def generate(spec, messages):
+        calls.append(messages)
+        if len(calls) == 1:
+            return {"error": "no_code", "code": None}
+        if len(calls) == 2:
+            return {"code": CODE, **_built(70)}
+        raise RequestError(503, "Unavailable")
+
+    with _client(Workbench(None, generate)) as client:
+        response = client.post("/editor/generate", json={"spec": SPEC, "samples": 4, "auto_repair": True})
+        assert response.status_code == 200
+        result = response.json()
+        assert result["selection"] == {"selected": 2, "count": 2, "limited": False, "interrupted": True}
+        assert result["code"] == CODE and result["step"] == _built(70)["step"]
+        assert calls == [None] * 3
+        assert client.post("/editor/generate", json={"spec": SPEC, "samples": 4}).status_code == 503
+
+
+@pytest.mark.parametrize(
+    ("spec", "bbox"),
+    [
+        ("Plate 60 x 30 x 7 mm. Face off 2 mm from the top.", [60, 30, 5]),
+        ("Plate 30 x 60 x 5 mm. Rotate it 90 degrees about Z.", [60, 30, 5]),
+    ],
+)
+def test_initial_stock_is_not_assumed_to_be_the_finished_envelope(spec, bbox):
+    async def generate(text, messages):
+        assert messages is None
+        result = _built(60)
+        result["metrics"]["bbox"] = bbox
+        return {"code": CODE, **result}
+
+    with _client(Workbench(None, generate)) as client:
+        part = client.post("/editor/generate", json={"spec": spec, "auto_repair": True}).json()
+        assert part["can_repair"] is False
+        assert [(c["feature"], c["status"]) for c in part["checks"]] == [("Envelope", "unknown")]
+
+
+def test_multirow_pattern_does_not_measure_pitch_between_coincident_columns():
+    spec = "Drill four Ø4 through holes on a rectangle, X pitch 24 mm, Y = -5 and +5."
+    bores = [
+        {"axis": "Z", "center": [x, y, 0], "diameter": 4, "through": True, "depth": 7}
+        for x in (-12, 12)
+        for y in (-5, 5)
+    ]
+
+    async def generate(text, messages):
+        assert messages is None
+        result = _built(70)
+        result["metrics"]["bores"] = bores
+        return {"code": CODE, **result}
+
+    with _client(Workbench(None, generate)) as client:
+        part = client.post("/editor/generate", json={"spec": spec, "auto_repair": True}).json()
+        assert part["can_repair"] is False
+        statuses = {c["feature"]: c["status"] for c in part["checks"]}
+        assert statuses["Bore diameter"] == "match"
+        assert statuses["Bore pitch"] == "unknown"
+
+
+def test_counterbore_angle_does_not_hide_an_actual_stock_error():
+    spec = "Plate 75 x 35 x 7 mm. Countersink the two bores at a 90 degree included angle."
+
+    async def generate(text, messages):
+        return {"code": CODE, **_built(70)}
+
+    with _client(Workbench(None, generate)) as client:
+        part = client.post("/editor/generate", json={"spec": spec}).json()
+        assert part["can_repair"] is True
+        assert part["checks"][0] == {
+            "feature": "Envelope X",
+            "detail": "Expected 75 mm, measured 70 mm.",
+            "status": "mismatch",
+        }

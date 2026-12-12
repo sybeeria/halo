@@ -4,6 +4,9 @@ The model turns an English mechanical-part specification into a fenced build123d
 program that assigns one solid to `result`. The grader runs the candidate in a sandbox,
 aligns the solids by translation, and checks their geometry. Pass@1 is the primary metric.
 See the [generator and grader reference](../cad/README.md) for the split definitions and tolerances.
+Use the [training system message](../cad/prompt.py) with B1. The library examples and axis
+conventions matter for generation. The evaluator and editor include them automatically.
+The static build provides the original bracket request in `gallery/b1-messages.json`.
 
 ## Judge evaluation
 
