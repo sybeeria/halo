@@ -158,6 +158,9 @@ The hosted configuration downloads pinned public snapshots at image build, verif
 startup and requires a Modal secret named `halo-cad-demo` containing `HALO_CAD_DEMO_KEY`.
 The original Gradio interface, workbench and gateway share a daily inference counter. Each generation
 and each correction consumes a request. No inference is needed for numeric edits or downloads.
+The workbench keeps the current candidate if a replacement loses a measurement or a previously
+matched feature. This safeguard and the extra drawing checks are specific to the interactive editor.
+The supplementary study retains the frozen ranking and inspection policy described in its report.
 The deployment entry point is `competition/demo/modal_demo.py`. The preview commands above do not deploy it.
 
 ## Modal modes

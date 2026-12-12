@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id);
 const display = viewport(byId("model"), byId("reset"), byId("in"), byId("out"));
 const examples = byId("examples"), spec = byId("spec"), prompt = byId("prompt");
 const parameters = byId("parameters"), restore = byId("restore");
-let live = false, base, current, revision = 0, timer, inputs = [];
+let live = false, base, current, revision = 0, timer, inputs = [], loadedIndex = -1;
 
 async function request(path, body) {
   const send = (action,data) => fetch("./"+action, data && {
@@ -230,18 +230,20 @@ function showResult(result, text, archive) {
 }
 
 async function load(path, body, text) {
-  const previous = path === "repair" && current;
-  const id = invalidate();
+  const repair = path === "repair";
+  const previous = current || base, original = base;
+  const oldTitle = byId("title").textContent, oldSpec = spec.textContent;
   const archive = path === "example";
+  let message = archive ? "Couldn’t open this example." : "No result received. The request may have counted toward the daily limit.";
+  const id = invalidate();
   base = null;
   document.querySelector("aside").scrollTop = 0;
   display(null);
   inputs = [];
   parameters.replaceChildren();
   byId("controls").hidden = true;
-  byId("new").disabled = !archive;
-  examples.disabled = !archive;
-  byId("origin").textContent = archive ? "Archived example" : path === "repair" ? "AI repair" : "Generation";
+  byId("new").disabled = examples.disabled = true;
+  byId("origin").textContent = archive ? "Archived example" : repair ? "AI repair" : "Generation";
   byId("title").textContent = archive ? examples.selectedOptions[0].text : "Custom part";
   spec.textContent = text;
   byId("spec-toggle").setAttribute("aria-expanded","false");
@@ -249,20 +251,37 @@ async function load(path, body, text) {
   try {
     const result = await request(path,body);
     if (id !== revision) return;
-    if (previous && result.error && (!result.token || !previous.error)) throw new Error("Repair unavailable");
+    if (result.error && (!result.token || (repair && !previous?.error))) {
+      message = result.error;
+      throw new Error("Request unavailable");
+    }
     showResult(result,text,archive);
+    loadedIndex = examples.selectedIndex;
   } catch {
     if (id !== revision) return;
     clearOutput();
     if (previous) {
       parameters.replaceChildren();
-      showResult({...previous,can_repair:false},text,false);
-      notice("No repair received. Kept the original program. The request may have counted toward the daily limit.","error");
+      examples.selectedIndex = loadedIndex;
+      byId("title").textContent = oldTitle;
+      spec.textContent = oldSpec;
+      const saved = original || previous;
+      showResult(repair ? {...saved,can_repair:false} : saved,oldSpec,false);
+      if (previous.origin === "edited") {
+        for (const {control,sync} of inputs) {
+          const value = previous.parameters.find(p => p.name === control.name)?.value;
+          if (value != null) sync(String(value));
+        }
+        restore.disabled = false;
+        part(previous,true);
+      }
+      notice(repair ? "No repair received. Kept the original program. The request may have counted toward the daily limit." :
+        message+" Kept your previous part.","error");
       return;
     }
     display(null);
     byId("origin").textContent = "Unavailable";
-    notice(archive ? "Couldn’t open this example." : "No result received. The request may have counted toward the daily limit.","error",archive ? choose : null);
+    notice(message,"error",archive ? choose : null);
   } finally {
     if (id === revision) {
       examples.disabled = !examples.length;

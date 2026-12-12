@@ -15,7 +15,8 @@ _CUT = r"\b(?:pocket|recess|window|slot|aperture|opening)\b"
 _DRILL = r"\b(?:holes?|bores?|drill(?:ing|ed)?)\b"
 _STOCK_CHANGE = (
     r"\b(?:rotat\w*|mirror\w*|scal\w*|trim\w*|saw\w*|reduce\w*|remove\w*|shorten\w*|resize\w*|"
-    r"finish\w* to|machin\w* to|fac(?:e[ds]?|ing) (?:to|off|down)|mill\w* down|taper\w*|"
+    r"finish\w* to|(?:machin\w*|fac(?:e[ds]?|ing)|mill\w*|grind\w*|plan(?:e[ds]?|ing)|shav\w*) "
+    r"(?:to|off|down|\d+(?:\.\d+)? *(?:mm *)?(?:of (?:stock|material) )?(?:off|from))|taper\w*|"
     r"widen\w*|enlarge\w*|extrud\w*|bend\w*|weld\w*|join\w*)\b"
 )
 _UNCERTAIN = (

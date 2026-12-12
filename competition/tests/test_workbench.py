@@ -283,6 +283,9 @@ def test_interrupted_sampling_uses_best_completed_program_when_available():
     ("spec", "bbox"),
     [
         ("Plate 60 x 30 x 7 mm. Face off 2 mm from the top.", [60, 30, 5]),
+        ("Plate 60 x 30 x 7 mm. Mill 2 mm off the top.", [60, 30, 5]),
+        ("Plate 60 x 30 x 7 mm. Face 2 mm off the top.", [60, 30, 5]),
+        ("Plate 60 x 30 x 7 mm. Grind 1.5 mm from each side.", [57, 30, 7]),
         ("Plate 30 x 60 x 5 mm. Rotate it 90 degrees about Z.", [60, 30, 5]),
     ],
 )
@@ -335,3 +338,30 @@ def test_counterbore_angle_does_not_hide_an_actual_stock_error():
             "detail": "Expected 75 mm, measured 70 mm.",
             "status": "mismatch",
         }
+
+
+@pytest.mark.parametrize("samples", [1, 4])
+def test_an_unmeasurable_pitch_is_no_improvement_on_a_wrong_pitch(samples):
+    spec = "Plate 100 x 30 x 5 mm. Drill four Ø4 through holes along Z, X pitch 24 mm, all centered on Y = 0."
+    calls = []
+
+    async def generate(text, messages):
+        calls.append(messages)
+        first = len(calls) == 1
+        result = _built(100)
+        bores = [
+            {"axis": "Z", "center": [x, 0 if first else 5 * (-1) ** i, 0], "diameter": 4, "through": True, "depth": 5}
+            for i, x in enumerate((-30, -10, 10, 30))
+        ]
+        result["metrics"].update({"bbox": [100, 30, 5], "bores": bores})
+        return {"code": CODE if first else CODE + "\n# staggered", **result}
+
+    with _client(Workbench(None, generate)) as client:
+        part = client.post("/editor/generate", json={"spec": spec, "samples": samples, "auto_repair": True}).json()
+        assert part["origin"] == "generated" and part["code"] == CODE
+        assert part["can_repair"] is False
+        assert [c["feature"] for c in part["checks"] if c["status"] == "mismatch"] == ["Bore pitch"]
+        assert calls[:-1] == [None] * samples
+        assert "Bore pitch." in calls[-1][-1]["content"]
+        if samples == 4:
+            assert part["selection"] == {"count": 4, "selected": 1, "limited": False}

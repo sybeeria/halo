@@ -3,7 +3,7 @@
 import json
 import secrets
 import time
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +24,20 @@ MAX_SESSIONS = 128
 
 def assess(spec, code, build):
     return extend_report(spec, build.get("metrics"), review(spec, code, build))
+
+
+def _improves(candidate, previous):
+    if rank(candidate) <= rank(previous):
+        return False
+
+    # Losing a measurement is not evidence of fixing it. Keep the study's frozen rank unchanged.
+    def evidence(report):
+        checks = [row for row in report["checks"] if row["status"] != "unknown"]
+        return Counter(c["feature"] for c in checks), Counter(c["feature"] for c in checks if c["status"] == "match")
+
+    measured, matched = evidence(previous)
+    new_measured, new_matched = evidence(candidate)
+    return measured <= new_measured and matched <= new_matched
 
 
 class RequestError(Exception):
@@ -130,7 +144,7 @@ class Workbench:
             note = str(error) if job.repairable else "The repair service did not respond. Kept the original program."
             return self._result(token, first or await self._original(job), note=note)
         candidate = assess(job.spec, attempt.get("code"), attempt)
-        if rank(candidate) > rank(job.report):
+        if _improves(candidate, job.report):
             revised = self._save(job.spec, attempt.get("code"), attempt, "repaired", allow_repair=False)
             return self._result(
                 revised,
@@ -204,7 +218,11 @@ class Workbench:
                     raise
                 limited = isinstance(error, RequestError) and error.status == 429
                 break
-        index = max(range(len(programs)), key=lambda i: rank(assess(spec, programs[i].get("code"), programs[i])))
+        reports = [assess(spec, program.get("code"), program) for program in programs]
+        index = 0
+        for i in range(1, len(reports)):
+            if _improves(reports[i], reports[index]):
+                index = i
         output = programs[index]
         token = self._save(spec, output.get("code"), output, "generated")
         if auto and len(programs) == samples and self.sessions[token].repairable:
