@@ -1,0 +1,48 @@
+{
+  "files": {
+    "audit.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.1164021164021164,
+      "n": 11,
+      "sha256": "74071c20d528663cb51492acad89734b37be6ee3666a2b33ec729d0f1e1324b4"
+    },
+    "cadbench.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.0821256038647343,
+      "n": 35,
+      "sha256": "dfd2a477087507cc4d8348a3302a6d2293dda141719a1ecd4dda4547b7b5ce57"
+    },
+    "changes.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.12095032397408208,
+      "n": 10,
+      "sha256": "4e969c7fb23af6e2e634baa14344ae0288912fba35bca734f3ab13c4f0461301"
+    },
+    "shop.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.14534883720930233,
+      "n": 40,
+      "sha256": "aaf5e4aa3590e25c9f596157882e9205fb620aa7987e8349bd74a57117a2ba81"
+    },
+    "text2cad_bench.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.1164021164021164,
+      "n": 35,
+      "sha256": "ad071794b4186c99cb702c2fe4ccedde944b4265f269c2864e74f22cb4935793"
+    },
+    "underspecified.jsonl": {
+      "exact": 0,
+      "masked": 0,
+      "max_fivegram_jaccard": 0.06293706293706294,
+      "n": 5,
+      "sha256": "5b7784bd55575db9e3c37096e6ed1071c74eb4cf73062f9f1e4386497eb68d33"
+    }
+  },
+  "train_count": 7500,
+  "train_sha256": "2ad6bc1461ab5f0467f835584ddbd7fa79c48b858e7381bb80ade510decbfaa7"
+}

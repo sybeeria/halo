@@ -14,12 +14,13 @@ import secrets
 import signal
 import subprocess
 import sys
-import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 import modal
+
+from competition.venue.cad_worker import Rebuilder, inspection_image
 
 APP_NAME = "halo-cad-demo"
 BASE = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
@@ -37,7 +38,6 @@ IDLE_SECONDS = 120
 MODEL_NAME = "halo-cad-lora"
 VLLM_URL = "http://127.0.0.1:8765/v1"
 CODE = Path("/code")
-CAD_RUNTIME = "/opt/halo-cad"
 
 app = modal.App(APP_NAME)
 demo_secret = modal.Secret.from_name(APP_NAME, required_keys=["HALO_CAD_DEMO_KEY"])
@@ -111,13 +111,6 @@ if modal.is_local():
     ui_image = ui_image.pip_install_from_requirements(ROOT / "competition/demo/space/requirements.txt")
     for path in (protocol_path, "competition/demo/space/app.py", "competition/demo/space/examples.py"):
         ui_image = ui_image.add_local_file(ROOT / path, str(CODE / path))
-    cad_image = (
-        cad_image.add_local_dir(ROOT / "competition/cad", CODE / "competition/cad", ignore=["__pycache__"], copy=True)
-        .run_commands(
-            f"bash {CODE}/competition/cad/bootstrap.sh --target {CAD_RUNTIME} > {CAD_RUNTIME}.env",
-        )
-        .add_local_file(ROOT / "competition/demo/export_brep.py", str(CODE / "competition/demo/export_brep.py"))
-    )
     gpu_image = gpu_image.add_local_file(
         ROOT / "competition/eval/cad_eval.py", str(CODE / "competition/eval/cad_eval.py")
     ).add_local_file(ROOT / "competition/cad/prompt.py", str(CODE / "competition/cad/prompt.py"))
@@ -253,39 +246,16 @@ class Model:
         }
 
 
-@app.function(image=cad_image, cpu=1, memory=4608, max_containers=1, timeout=80, retries=0, block_network=True)
-def build_cad(code):
-    sys.path.insert(0, str(CODE))
-    from competition.cad.grade import _environment, _execute, _nobody, _runtime_paths  # noqa: PLC0415
-
-    for line in Path(f"{CAD_RUNTIME}.env").read_text().splitlines():
-        key, _, value = line.removeprefix("export ").partition("=")
-        os.environ[key] = value
-
-    outcome, brep = _execute(code, 60)
-    if outcome != "ok":
-        return {"error": outcome}
-    uid, gid = _nobody()
-    paths = _runtime_paths()
-    exporter = CODE / "competition/demo/export_brep.py"
-    command = [sys.executable, "-I", "-B", "-S", str(exporter), str(uid), str(gid), str(CODE), *paths]
-    with tempfile.TemporaryFile() as output:
-        try:
-            process = subprocess.run(
-                command,
-                input=brep,
-                stdout=output,
-                stderr=subprocess.DEVNULL,
-                env=_environment(paths),
-                timeout=17,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            return {"error": "timeout"}
-        if process.returncode:
-            return {"error": "export_failed"}
-        output.seek(0)
-        return json.load(output)
+Cad = app.cls(
+    image=inspection_image(cad_image),
+    cpu=1,
+    memory=4608,
+    max_containers=1,
+    timeout=95,
+    retries=0,
+    block_network=True,
+)(Rebuilder)
+build_cad = Cad().rebuild
 
 
 # One container with Modal's default of one input at a time owns all quota writes
