@@ -46,7 +46,11 @@ def compare_codes(pairs):
     return grade_many(pairs, workers=1)
 
 
-@app.function(image=serve_image, **{**resources, "timeout": 4200, "max_containers": 1})
+gpu = {**resources, "timeout": 4200}
+gpu.pop("retries")  # Modal streams do not accept this option, even when set to zero.
+
+
+@app.function(image=serve_image, **gpu)
 def sample(model, base, batches):
     sys.path.insert(0, str(CODE))
     from competition.eval.cad_eval import DECODING, decode, server  # noqa: PLC0415
