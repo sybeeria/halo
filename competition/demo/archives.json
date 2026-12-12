@@ -1,0 +1,30 @@
+[
+  {
+    "id": "l_bracket-ffe57362807b321b061d",
+    "label": "Right-angle bracket",
+    "spec": "Make a right-angle bracket 99 mm wide along X. The foot spans Y=0 to 44 mm and Z=0 to 6 mm. The upright rises to Z=48 mm at the Y=0 edge and occupies the first 6 mm along Y. Include all of the following machining and construction details: In the foot, drill 3 Z-through holes of diameter 4 mm at Y=20 mm, centred across X with 16 mm between neighbours. In the upright, drill 3 Y-through holes of diameter 4 mm at Z=24 mm, centred across X with 16 mm between neighbours.",
+    "code": "from build123d import *\n\nlength, foot_length, height, thickness = 99, 44, 48, 6\nhole_diameter, foot_y, upright_z, pitch = 4, 20, 24, 16\n\nwith BuildPart() as part:\n    with Locations((0, foot_length / 2, thickness / 2)):\n        Box(length, foot_length, thickness)\n    with Locations((0, thickness / 2, (height + thickness) / 2)):\n        Box(length, thickness, height - thickness)\n    with Locations((0, foot_y, thickness / 2)), GridLocations(pitch, 1, 3, 1):\n        Cylinder(hole_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\n    with Locations((0, thickness / 2, upright_z)), GridLocations(pitch, 1, 3, 1):\n        Cylinder(hole_diameter / 2, thickness + 2, rotation=(90, 0, 0), mode=Mode.SUBTRACT)\nresult = part.part\n",
+    "original_grade": "ok"
+  },
+  {
+    "id": "washer-bac60a222cee7eaf9637",
+    "label": "Rebated washer",
+    "spec": "Make a flat circular washer in XY, 67 mm outside diameter, 12 mm bore diameter and 5 mm axial thickness. Recess the bore to 22 mm diameter for the uppermost 2 mm of thickness.",
+    "code": "from build123d import *\n\ndiameter, bore_diameter, thickness, recess_diameter, recess_depth = 67, 12, 5, 22, 2\n\nwith BuildPart() as part:\n    with Locations((0, 0, thickness / 2)):\n        Cylinder(diameter / 2, thickness)\n    with Locations((0, 0, thickness / 2)):\n        Cylinder(bore_diameter / 2, thickness + 2, mode=Mode.SUBTRACT)\n    with Locations((0, 0, thickness - (recess_depth - 1) / 2)):\n        Cylinder(recess_diameter / 2, recess_depth + 1, mode=Mode.SUBTRACT)\nresult = part.part\n",
+    "original_grade": "ok"
+  },
+  {
+    "id": "heat_sink-97506cada4207c4d7dd0",
+    "label": "Six-fin heat sink",
+    "spec": "Make a heat sink with an XY base 64 mm along X, 43 mm along Y, and 6 mm thick. On top place 6 parallel fins running the full Y length, each 4 mm thick along X and 17 mm high above the base. Centre the array along X with 10 mm pitch.",
+    "code": "from build123d import *\n\nlength, width, thickness, fin_length = 64, 43, 6, 17\nfin_thickness, pitch = 4, 10\n\nwith BuildPart() as part:\n    with Locations((0, 0, thickness / 2)):\n        Box(length, width, thickness)\n    with Locations((0, 0, thickness + fin_length / 2)), GridLocations(pitch, 1, 6, 1):\n        Box(fin_thickness, width, fin_length)\nresult = part.part\n",
+    "original_grade": "ok"
+  },
+  {
+    "id": "pocket_block-570cd9d9a4940ef666bc",
+    "label": "Pocket block",
+    "spec": "Make a block 107 mm along X, 51 mm along Y and 21 mm thick along Z. Include all of the following machining and construction details: Mill one pocket at X=-16 mm and Y=0 relative to the block centre from +Z. Each rectangular pocket measures 13 mm along X by 13 mm along Y and is 9 mm deep, with square corners. Cut a rectangular Z-through slot 12 mm along X by 21 mm along Y, centred at X=16 mm and Y=0 relative to the block centre.",
+    "code": "from build123d import *\n\nlength, width, thickness, pocket_x = 107, 51, 21, -16\npocket_y, pocket_length, pocket_width, pocket_depth, slot_x = 0, 13, 13, 9, 16\nslot_y, slot_length, slot_width = 0, 12, 21\n\nwith BuildPart() as part:\n    with Locations((0, 0, thickness / 2)):\n        Box(length, width, thickness)\n    with Locations((0, 0, thickness - (pocket_depth - 1) / 2)):\n        Box(pocket_length, pocket_width, pocket_depth + 1, mode=Mode.SUBTRACT)\n    with BuildSketch(Plane.XY.offset(-1)):\n        Rectangle(slot_length, slot_width)\n    extrude(amount=thickness + 2, mode=Mode.SUBTRACT)\nresult = part.part\n",
+    "original_grade": "wrong_shape"
+  }
+]

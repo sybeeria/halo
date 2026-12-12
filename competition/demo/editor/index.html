@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Halo CAD · Workbench</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./editor.js"></script>
+</head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="m2 10 14-8 6 3.5-14 8v10l-6-3.5Z" fill="#138d82"/><path d="m8 13.5 14-8v10l-14 8Z" fill="#07584f"/><path d="m8 23.5 14-8 12 7-14 8Z" fill="#37b6a5"/><path d="m2 20 18 10.5 14-8v4L20 35 2 24.5Z" fill="#063e3a"/></svg>
+    Halo CAD <span>Workbench</span>
+  </h1>
+  <span id="mode"></span>
+  <button id="source" disabled aria-label="View Python">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6m-3-15-4 18"/></svg>
+    <span>View Python</span>
+  </button>
+  <button class="primary" id="step" disabled aria-label="Download STEP">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+    <span>Download</span> STEP
+  </button>
+</header>
+<main>
+  <section class="desk" aria-label="Part preview">
+    <div class="selection">
+      <div>
+        <p class="caption" id="origin">Opening workbench</p>
+        <label class="selector">
+          <span id="title"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+          <select aria-label="Choose an example" id="examples" disabled></select>
+        </label>
+      </div>
+      <button id="new" class="border" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+        New part
+      </button>
+    </div>
+    <div class="stage">
+      <canvas id="model" tabindex="0" role="img" aria-label="3D part. Drag or use arrow keys to rotate, plus or minus to zoom, Home to reset."></canvas>
+      <div id="notice" role="status" hidden><p id="status"></p><button id="retry" hidden>Retry</button></div>
+      <noscript>Enable JavaScript to load a part.</noscript>
+    </div>
+    <div class="tools">
+      <p id="hint">Drag to rotate <span>· &nbsp;Scroll to zoom</span></p>
+      <div class="border">
+        <button id="out" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="reset" title="Reset view (Home)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+          Reset view
+        </button>
+      </div>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <span id="dims"></span><span id="volume"></span><span id="solids"></span>
+      <button id="inspect" hidden>Inspection ↓</button>
+    </div>
+  </section>
+  <aside aria-label="Part details">
+    <section>
+      <h2><button id="spec-toggle" aria-expanded="false" aria-controls="spec">
+        Specification <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button></h2>
+      <p id="spec"></p>
+    </section>
+    <section id="controls">
+      <div class="row"><h2>Parameters</h2><button id="restore" disabled>Reset all</button></div>
+      <div id="parameters"></div>
+    </section>
+    <section id="inspection" tabindex="-1">
+      <div class="row"><h2>Inspection</h2><span id="summary"></span></div>
+      <p class="note">Partial checks against the original specification.</p>
+      <p id="changes" hidden></p>
+      <p id="roundtrip" class="note" hidden>STEP re-import matched the solid’s dimensions and volume.</p>
+      <p id="selection" class="note" hidden></p>
+      <p id="warning"></p>
+      <div id="fix" hidden>
+        <button id="repair" class="border">Try AI repair</button>
+        <span class="note">Uses one generation request.</span>
+      </div>
+      <ul id="checks"></ul>
+      <details id="features" hidden>
+        <summary>Measured features</summary>
+        <p class="note">Centers are X, Y, Z in mm from the bounding-box center. Some cuts cannot be identified.</p>
+        <div id="feature-list"></div>
+      </details>
+    </section>
+  </aside>
+</main>
+<dialog id="program" aria-labelledby="program-title">
+  <div class="row"><h2 id="program-title">Generated Python</h2><button class="close" aria-label="Close Python">×</button></div>
+  <pre tabindex="0"><code id="code"></code></pre>
+  <button id="python" class="primary">Download Python</button>
+</dialog>
+<dialog id="draft" aria-labelledby="draft-title">
+  <div class="row"><h2 id="draft-title">New part</h2><button class="close" aria-label="Close new part">×</button></div>
+  <form>
+    <label for="prompt">Describe one solid, with axes and dimensions in millimetres.</label>
+    <textarea id="prompt" rows="8" maxlength="2000" required autofocus></textarea>
+    <div class="row"><button id="reuse" type="button">Use current specification</button><span id="length"></span></div>
+    <p class="note">Ministral 3 8B can take several minutes to start. Each attempt uses one request from the shared daily budget.</p>
+    <label class="automatic"><input id="batch" type="checkbox"> Compare four programs <small>4 requests total</small></label>
+    <label class="automatic"><input id="auto" type="checkbox"> Try one repair if a check fails <small>+1 request</small></label>
+    <button class="primary" id="generate" disabled>Generate part</button>
+  </form>
+</dialog>
+</body>
+</html>

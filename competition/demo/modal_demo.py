@@ -109,8 +109,23 @@ if modal.is_local():
     worker_image = cpu_image.add_local_file(ROOT / protocol_path, str(CODE / protocol_path))
     gateway_image = gateway_image.add_local_file(ROOT / protocol_path, str(CODE / protocol_path))
     ui_image = ui_image.pip_install_from_requirements(ROOT / "competition/demo/space/requirements.txt")
-    for path in (protocol_path, "competition/demo/space/app.py", "competition/demo/space/examples.py"):
+    ui_image = ui_image.add_local_dir(ROOT / "competition/demo/editor", CODE / "competition/demo/editor")
+    for path in (
+        protocol_path,
+        "competition/demo/space/app.py",
+        "competition/demo/space/examples.py",
+        "competition/demo/workbench.py",
+        "competition/demo/revision.py",
+        "competition/demo/parameters.py",
+        "competition/demo/archives.json",
+        "competition/cad/inspection.py",
+        "competition/cad/drawing.py",
+        "competition/cad/prompt.py",
+    ):
         ui_image = ui_image.add_local_file(ROOT / path, str(CODE / path))
+    gpu_image = gpu_image.add_local_file(
+        ROOT / "competition/demo/generation.py", str(CODE / "competition/demo/generation.py")
+    )
     gpu_image = gpu_image.add_local_file(
         ROOT / "competition/eval/cad_eval.py", str(CODE / "competition/eval/cad_eval.py")
     ).add_local_file(ROOT / "competition/cad/prompt.py", str(CODE / "competition/cad/prompt.py"))
@@ -214,36 +229,11 @@ class Model:
             process.wait()
 
     @modal.method()
-    def complete(self, spec, seed):
-        from competition.cad.prompt import build_messages, extract_code  # noqa: PLC0415
-        from competition.eval.cad_eval import DECODING, request_json  # noqa: PLC0415
+    def complete(self, spec, seed, messages=None):
+        from competition.demo.generation import generate  # noqa: PLC0415
 
-        cold = self.requests == 0
         self.requests += 1
-        started = time.monotonic()
-        # Training programs are at most 270 tokens; the cap keeps a runaway reply inside the request timeout.
-        body = {
-            **DECODING,
-            "max_tokens": 1024,
-            "model": MODEL_NAME,
-            "messages": build_messages({"spec": spec}),
-            "chat_template_kwargs": {"enable_thinking": False},
-        }
-        if seed is not None:
-            body["seed"] = seed
-        response = request_json(f"{VLLM_URL}/chat/completions", None, body, timeout=100)
-        if response["model"] != MODEL_NAME:
-            raise RuntimeError("vLLM returned a completion from an unexpected model.")
-        reply = response["choices"][0]["message"]["content"] or ""
-        return {
-            "code": extract_code(reply),
-            "timing": {
-                "cold": cold,
-                "model_startup_s": round(self.startup_seconds, 3) if cold else 0,
-                "generation_s": round(time.monotonic() - started, 3),
-                "completion_tokens": response["usage"]["completion_tokens"],
-            },
-        }
+        return generate(VLLM_URL, MODEL_NAME, spec, seed, messages, self.requests == 1, self.startup_seconds)
 
 
 Cad = app.cls(
@@ -261,7 +251,7 @@ build_cad = Cad().rebuild
 # One container with Modal's default of one input at a time owns all quota writes
 # and serializes GPU plus CAD work across the scripted endpoint and Gradio.
 @app.function(image=worker_image, cpu=0.125, memory=256, max_containers=1, timeout=290, retries=0)
-def generate_part(payload):
+def generate_part(payload, correction=None):
     sys.path.insert(0, str(CODE))
     from competition.demo.protocol import reserve_request, unused_dimensions, validate_request  # noqa: PLC0415
 
@@ -272,7 +262,8 @@ def generate_part(payload):
 
     if not reserve_request(quota, datetime.now(UTC).date().isoformat()):
         return 429, {"error": "Daily limit reached. Watch the recorded example or try again after midnight UTC."}
-    result = Model().complete.remote(spec, seed)
+    complete = Model().complete.remote
+    result = complete(spec, seed) if correction is None else complete(spec, seed, correction)
     if result["code"] is None:
         return 200, {**result, "error": "no_code"}
     started = time.monotonic()
@@ -324,7 +315,7 @@ def gateway():
     return web
 
 
-@app.function(image=ui_image, cpu=0.25, memory=768, max_containers=1, timeout=295)
+@app.function(image=ui_image, cpu=0.25, memory=768, max_containers=1, timeout=590, scaledown_window=1200)
 @modal.concurrent(max_inputs=16)
 @modal.asgi_app()
 def ui():
@@ -334,12 +325,23 @@ def ui():
     sys.path.insert(0, str(CODE))
     from competition.demo.protocol import MAX_BODY_BYTES  # noqa: PLC0415
     from competition.demo.space.app import create_demo  # noqa: PLC0415
+    from competition.demo.workbench import RequestError, Workbench, mount_editor  # noqa: PLC0415
+
+    async def editor_generate(spec, correction):
+        status, result = await generate_part.remote.aio({"spec": spec}, correction)
+        if status != 200:
+            raise RequestError(status, result["error"])
+        return result
+
+    async def editor_build(code):
+        return await build_cad.remote.aio(code)
 
     async def request_part(spec, seed):
         _, result = await run_part({"spec": spec, "seed": seed})
         return result
 
     web = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    mount_editor(web, Workbench(editor_build, editor_generate))
     # Gradio uses separate HTTP requests for queue events, file downloads and assets.
     # Generation is serialized by the Gradio queue and the shared Modal worker.
     return gr.mount_gradio_app(
