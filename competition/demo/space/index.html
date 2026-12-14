@@ -14,7 +14,9 @@
     <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path d="m2 10 14-8 6 3.5-14 8v10l-6-3.5Z" fill="#138d82"/><path d="m8 13.5 14-8v10l-14 8Z" fill="#07584f"/><path d="m8 23.5 14-8 12 7-14 8Z" fill="#37b6a5"/><path d="m2 20 18 10.5 14-8v4L20 35 2 24.5Z" fill="#063e3a"/></svg>
     Halo CAD
   </a>
-  <nav aria-label="Main"><a href="#results">Results</a><a href="#methods">Methods</a><a class="live-link" href="@@URL@@" target="_blank" rel="noopener">Workbench <span>↗</span></a></nav>
+  <nav aria-label="Main"><a href="#results">Results</a><a href="#methods">Methods</a>@@RECORDING@@
+    <a class="live-link" href="#live">Recording <span>↓</span></a>
+  @@WORKBENCH@@<a class="live-link" href="@@URL@@" target="_blank" rel="noopener">Workbench <span>↗</span></a>@@END@@</nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="title">
@@ -26,7 +28,11 @@
   <figure id="drawing">
     <div class="view">
       <canvas tabindex="0" aria-label="Rotatable right-angle bracket with six through holes. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-      <noscript><img src="gallery/edit-height.png" alt="The 48 and 62 mm upright variants"></noscript>
+      <noscript>
+        <img src="gallery/live.jpg" alt="Right-angle bracket with three holes on each face">
+        <p>Download the verified STEP files for the <a href="gallery/bracket-48.step" download>48 mm original</a>
+        or the <a href="gallery/bracket-62.step" download>62 mm edit</a>.</p>
+      </noscript>
     </div>
     <figcaption><span class="hint">Drag to rotate</span><button id="reset" type="button">↺ &nbsp;Reset view</button></figcaption>
   </figure>
@@ -65,11 +71,17 @@
   </details>
   <section id="live" class="section split">
     <div>
-      <p class="eyebrow"><i></i> Workbench · Modal</p>
+      @@RECORDING@@
+      <p class="eyebrow"><i></i> Recorded walkthrough · 1:22</p>
+      <h2>Two holes on the wrong axis.</h2>
+      <p>Watch B1 correct the drilling direction on a block. Then see how changing one number raises the bracket from 48 to 62 mm before export to STEP.</p>
+      <p class="muted">The height control above switches between two saved versions. This page doesn’t generate new parts.</p>
+      <div class="downloads"><a class="primary" href="gallery/halo-cad-demo.mp4" download>Download video ↓</a></div>
+      @@WORKBENCH@@<p class="eyebrow"><i></i> Workbench · Modal</p>
       <h2>Try your own part.</h2>
       <p>Describe a single solid in millimetres. Inspect the holes, try one repair or change a dimension directly. Sliders rebuild the Python on a CPU without calling the model again.</p>
       <p class="muted">A cold GPU can take a few minutes. The hosted workbench shares 40 generation requests per UTC day. The examples, edits and recording use none.</p>
-      <div class="downloads"><a class="primary" href="@@URL@@" target="_blank" rel="noopener">Open workbench ↗</a>@@EMBED@@</div>
+      <div class="downloads"><a class="primary" href="@@URL@@" target="_blank" rel="noopener">Open workbench ↗</a>@@EMBED@@</div>@@END@@
     </div>
     <figure>
       <video controls playsinline preload="none" poster="gallery/live.jpg" src="gallery/halo-cad-demo.mp4" aria-label="Recorded B1 outputs. Repair the drilling axis on a block, then edit and export the bracket."></video>

@@ -27,7 +27,6 @@ SPACE = HERE / "space"
 RESULTS = HERE.parent / "results"
 MEDIA = (
     "pocket-block.png",
-    "edit-height.png",
     "live.jpg",
     "halo-cad-demo.mp4",
     "bracket-proof.json",
@@ -240,7 +239,8 @@ def bracket(gallery):
 
 
 def build_site(writeup, gallery, output, ui_url, embed=False):
-    ui_url = workbench_url(ui_url)
+    if ui_url is not None:
+        ui_url = workbench_url(ui_url)
     source = writeup.read_text(encoding="utf-8")
     bars, scores = benchmark()
     params = {
@@ -249,10 +249,16 @@ def build_site(writeup, gallery, output, ui_url, embed=False):
         "BARS": bars,
         "MARKS": edit_marks(),
         "ARTICLE": article(source),
-        "URL": escape(ui_url, quote=True),
+        "URL": escape(ui_url, quote=True) if ui_url is not None else "",
         "EMBED": '<button type="button" id="load" class="plain">Open below ↓</button>' if embed else "",
     }
-    page = re.sub(r"@@(\w+)@@", lambda hit: params[hit[1]], (SPACE / "index.html").read_text())
+    template = re.sub(
+        r"@@RECORDING@@(.*?)@@WORKBENCH@@(.*?)@@END@@",
+        r"\1" if ui_url is None else r"\2",
+        (SPACE / "index.html").read_text(),
+        flags=re.S,
+    )
+    page = re.sub(r"@@(\w+)@@", lambda hit: params[hit[1]], template)
     media = [*MEDIA, *(f"bracket-{h}.{ext}" for h in (48, 62) for ext in ("step", "py"))]
     images = re.findall(r"!\[.*?\]\(gallery/([\w.-]+\.png)\)", source)
     (output / "gallery").mkdir(parents=True, exist_ok=True)
@@ -275,9 +281,13 @@ def main():
     parser.add_argument("--writeup", type=Path, required=True)
     parser.add_argument("--gallery", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--ui-url", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--ui-url", help="Workbench HTTPS origin or /editor/ for local previews.")
+    mode.add_argument("--recording-only", action="store_true", help="Show the saved demo without a workbench.")
     parser.add_argument("--embed", action="store_true", help="Offer a click-to-load Modal frame.")
     args = parser.parse_args()
+    if args.recording_only and args.embed:
+        parser.error("--embed requires --ui-url and cannot be used with --recording-only")
     build_site(args.writeup, args.gallery, args.out, args.ui_url, args.embed)
 
 

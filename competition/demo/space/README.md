@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: gray
 sdk: static
 app_file: index.html
-short_description: Generate CAD, inspect a part, edit its dimensions and export STEP
+short_description: Edit a saved bracket, download STEP and watch a CAD repair
 fullWidth: true
 pinned: false
 models:
@@ -22,13 +22,15 @@ datasets:
 Team lead: @sybeeria
 
 Built with Halo for the White Circle Halo Competition, track ft-mistral.
-The bracket uses two verified STEP exports from the same program. You can
-rotate it and download either height without starting a GPU. The
-[report](writeup.md) covers the experiments, failures and reproduction commands.
-The workbench uses Modal for model inference and isolated CAD builds.
-A correction uses a second model call. Numeric edits run on CPU without inference.
-The [walkthrough](gallery/halo-cad-demo.mp4) replays a selected repair
-and a separate bracket edit. The [study](gallery/trials.csv) includes failures.
+Rotate the saved B1 bracket and switch the upright height from 48 to 62 mm.
+Each height has a matching Python program and a verified STEP file to download.
+The example runs in your browser without calling the model.
+
+The [82-second recording](gallery/halo-cad-demo.mp4) shows B1 correcting the
+drilling direction on a block, then a separate bracket edit and STEP export.
+It replays selected responses with waiting time removed. The [study](gallery/trials.csv)
+includes failures. The [report](writeup.md) covers the experiments and reproduction commands.
+
 When using B1 directly, keep the [full system instruction](gallery/b1-messages.json)
 and replace the second message with your part description.
 Treat generated Python as untrusted and verify the dimensions before use.

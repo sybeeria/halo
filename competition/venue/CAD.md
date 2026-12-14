@@ -153,6 +153,10 @@ uv run --script competition/demo/build_site.py --writeup "$CAD_DIR/writeup.md" \
 bash competition/demo/preview.sh --site "$CAD_DIR/site"
 ```
 
+For a standalone Space, replace `--embed --ui-url /editor/` with `--recording-only` and skip
+the preview command. The page includes the recording, both saved bracket heights and their
+STEP and Python downloads. It needs no running workbench.
+
 For a hosted build use the HTTPS UI origin as `--ui-url` after the workbench is available there.
 The hosted configuration downloads pinned public snapshots at image build, verifies the adapter at
 startup and requires a Modal secret named `halo-cad-demo` containing `HALO_CAD_DEMO_KEY`.
