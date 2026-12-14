@@ -12,10 +12,10 @@
   scroll-padding-top: 20px;
 }
 * { box-sizing: border-box; }
-body, p, h1, h2, h3, figure, fieldset, ul { margin: 0; }
+body, p, h1, h2, h3, figure, ul { margin: 0; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }
 a:hover, summary:hover, button:hover { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible + span, summary:focus-visible, canvas:focus-visible { outline: 3px solid #cb6c25; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 3px solid #cb6c25; outline-offset: 4px; }
 button { cursor: pointer; border: none; background: none; padding: 0; color: inherit; font: inherit; }
 header, footer, nav, .brand, .band, figcaption, .downloads, .primary, .resources, .eyebrow, .key li { display: flex; align-items: center; }
 header, footer, .band, figcaption { justify-content: space-between; }
@@ -55,15 +55,29 @@ canvas:active { cursor: grabbing; }
 #drawing figcaption { gap: 1.3rem; justify-content: center; padding-top: 8px; }
 figcaption, small { font-size: .75rem; color: var(--muted); }
 #reset { border-left: 1px solid var(--line); padding: 0 0 0 1.3rem; }
-.actions { grid-area: actions; margin-top: 32px; }
-fieldset { border: 0; padding: 0; min-width: 0; }
-legend { float: left; padding: 0; margin-right: 18px; line-height: 44px; font-size: .89rem; }
-.switch { display: inline-flex; border: 1px solid #94ada5; border-radius: 6px; padding: 3px; }
-.switch label { cursor: pointer; display: flex; }
-.switch span { min-width: 81px; font: 500 .86rem/36px var(--mono); text-align: center; border-radius: 4px; }
-.switch span:hover { background: #e3ece6; }
-.switch input, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.switch input:checked + span { color: white; background: var(--ink); }
+.actions { grid-area: actions; margin-top: 26px; }
+.height-control { display: grid; grid-template-columns: 1fr auto; align-items: center; max-width: 22rem; }
+.height-control:has(:focus-visible) { outline: 3px solid #cb6c25; outline-offset: 7px; border-radius: 3px; }
+.height-control:has(:focus-visible) input { outline: none; }
+.height-control label { font-size: .9rem; font-weight: 550; }
+.height-control output { font: 600 1rem var(--mono); color: var(--accent); }
+.height-control span { font: .72rem var(--mono); color: var(--muted); }
+.height-control span:last-child { text-align: right; }
+#height { grid-column: 1 / -1; width: 100%; height: 44px; margin: -3px 0 -5px; accent-color: var(--accent); cursor: pointer; }
+@media (forced-colors: none) {
+  #height {
+    appearance: none;
+    background: linear-gradient(to right,var(--accent) var(--fill),#bdcec6 var(--fill)) center / 100% 5px no-repeat;
+  }
+  #height::-webkit-slider-thumb {
+    appearance: none; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--paper);
+    background: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+  }
+  #height::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--paper);
+    background: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+  }
+}
 .downloads { margin-top: 25px; gap: 26px; font-size: .92rem; flex-wrap: wrap; }
 .primary { font-weight: 550; gap: 10px; background: var(--accent); color: white; padding: .87rem 1.18rem; border-radius: 6px; transition: background .15s; }
 .primary:hover { background: #005b50; color: white; }
@@ -186,11 +200,12 @@ footer a:hover { color: #84decb; }
   .primary { padding: .8rem .95rem; }
   .study table { font-size: .82rem; }
   .study th, .study td { padding: .65rem .25rem; }
-  .actions fieldset { display: flex; justify-content: space-between; align-items: center; }
-  .switch span { min-width: 74px; }
+  .height-control { max-width: none; }
 }
 @media (max-width: 365px) {
-  .downloads, .actions legend, nav { font-size: .8rem; }
+  #drawing figcaption { gap: .65rem; font-size: .66rem; }
+  #reset { padding-left: .65rem; }
+  .downloads, nav { font-size: .8rem; }
   nav { gap: 10px; }
   .primary { padding: .75rem .66rem; gap: 6px; }
   h1 { font-size: 11.3vw; }

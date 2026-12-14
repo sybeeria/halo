@@ -10,6 +10,7 @@ import json
 import re
 import sys
 from collections import Counter
+from hashlib import sha256
 from html import escape
 from io import StringIO
 from pathlib import Path
@@ -22,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 if not __package__:
     sys.path.insert(0, str(HERE.parents[1]))
 from competition.cad.prompt import build_messages  # noqa: E402
+from competition.demo.bracket import HEIGHTS, SOURCE_SHA256, at_height  # noqa: E402
 
 SPACE = HERE / "space"
 RESULTS = HERE.parent / "results"
@@ -225,17 +227,34 @@ def article(source):
 
 def bracket(gallery):
     proof = read_json(gallery / "bracket-proof.json")
-    if not proof["original"]["passed"] or not proof["edited"]["passed"] or proof["negative_control"]["passed"]:
+    checks = [proof["original"], proof["edited"], *proof["other_heights"]]
+    if proof["negative_control"]["passed"] or sorted(row["height_mm"] for row in checks) != list(HEIGHTS):
         raise ValueError("STEP verification failed")
-    mesh, edited = (read_json(gallery / f"bracket-{h}.json") for h in (48, 62))
-    lifted = [[x, y, 62 if z == 48 else z] for x, y, z in mesh["vertices"]]
-    if edited["vertices"] != lifted or mesh["faces"] != edited["faces"]:
-        raise ValueError("Viewer requires matching topology and an isolated top-edge edit")
-    programs = {h: (gallery / f"bracket-{h}.py").read_text() for h in (48, 62)}
-    if programs[48].replace("99, 44, 48, 6", "99, 44, 62, 6") != programs[62] or programs[48] == programs[62]:
-        raise ValueError("Expected one editable program")
+    mesh = read_json(gallery / "bracket-48.json")
+    original = (gallery / "bracket-48.py").read_text()
+    if sha256(original.encode()).hexdigest() != SOURCE_SHA256:
+        raise ValueError("Unexpected original bracket program")
+    programs = {}
+    for check in checks:
+        h = check["height_mm"]
+        step = gallery / f"bracket-{h}.step"
+        if not check["passed"] or sha256(step.read_bytes()).hexdigest() != check["step_sha256"]:
+            raise ValueError(f"Unverified STEP at {h} mm")
+        edited = read_json(gallery / f"bracket-{h}.json")
+        lifted = [[x, y, h if z == 48 else z] for x, y, z in mesh["vertices"]]
+        if edited["vertices"] != lifted or mesh["faces"] != edited["faces"]:
+            raise ValueError("Viewer requires matching topology and an isolated top-edge edit")
+        programs[h] = (gallery / f"bracket-{h}.py").read_text()
+        if programs[h] != at_height(original, h):
+            raise ValueError(f"Unexpected program edit at {h} mm")
     payload = json.dumps({**mesh, "programs": programs}, separators=(",", ":"), allow_nan=False)
-    return {"SPEC": escape(proof["spec"]), "PROGRAM": escape(programs[48]), "MESH": payload.replace("<", r"\u003c")}
+    return {
+        "SPEC": escape(proof["spec"]),
+        "PROGRAM": escape(original),
+        "MESH": payload.replace("<", r"\u003c"),
+        "MIN": str(min(HEIGHTS)),
+        "MAX": str(max(HEIGHTS)),
+    }
 
 
 def build_site(writeup, gallery, output, ui_url, embed=False):
@@ -259,7 +278,7 @@ def build_site(writeup, gallery, output, ui_url, embed=False):
         flags=re.S,
     )
     page = re.sub(r"@@(\w+)@@", lambda hit: params[hit[1]], template)
-    media = [*MEDIA, *(f"bracket-{h}.{ext}" for h in (48, 62) for ext in ("step", "py"))]
+    media = [*MEDIA, *(f"bracket-{h}.{ext}" for h in HEIGHTS for ext in ("step", "py"))]
     images = re.findall(r"!\[.*?\]\(gallery/([\w.-]+\.png)\)", source)
     (output / "gallery").mkdir(parents=True, exist_ok=True)
     for name in set(media + images):

@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: gray
 sdk: static
 app_file: index.html
-short_description: Edit a saved bracket, download STEP and watch a CAD repair
+short_description: Fine-tuning Ministral 3 8B to write editable CAD in Python
 fullWidth: true
 pinned: false
 models:
@@ -17,14 +17,18 @@ datasets:
 - AICAD/Text2CAD-Bench
 ---
 
-# From a sentence to an editable CAD part
+# Teaching Ministral 3 8B to write CAD
 
 Team lead: @sybeeria
 
-Built with Halo for the White Circle Halo Competition, track ft-mistral.
-Rotate the saved B1 bracket and switch the upright height from 48 to 62 mm.
-Each height has a matching Python program and a verified STEP file to download.
-The example runs in your browser without calling the model.
+For the White Circle Halo Competition (ft-mistral), we used Halo to fine-tune
+Ministral 3 8B on part descriptions and build123d programs. Our adapter, B1,
+matched the target geometry in 655 of 1,800 attempts on 600 synthetic designs.
+The base model matched once. We saw results on these designs during checkpoint selection.
+
+Slide the upright height from 40 to 80 mm. Each millimetre has a saved build,
+so the viewer works without calling the model.
+Download the Python to change the dimensions or the STEP file to open the solid in CAD.
 
 The [82-second recording](gallery/halo-cad-demo.mp4) shows B1 correcting the
 drilling direction on a block, then a separate bracket edit and STEP export.

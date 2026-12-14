@@ -154,8 +154,9 @@ bash competition/demo/preview.sh --site "$CAD_DIR/site"
 ```
 
 For a standalone Space, replace `--embed --ui-url /editor/` with `--recording-only` and skip
-the preview command. The page includes the recording, both saved bracket heights and their
-STEP and Python downloads. It needs no running workbench.
+the preview command. The recording and the 40–80 mm slider work without a running workbench.
+The bracket exporter verifies each millimetre against an independent solid after STEP re-import.
+The builder checks all 41 STEP hashes, programs and meshes before copying the downloads.
 
 For a hosted build use the HTTPS UI origin as `--ui-url` after the workbench is available there.
 The hosted configuration downloads pinned public snapshots at image build, verifies the adapter at

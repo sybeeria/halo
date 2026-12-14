@@ -8,7 +8,8 @@ const raster = document.createElement("canvas");
 const surface = raster.getContext("2d");
 const standard = {az: .62, el: .48};
 let {az, el} = standard;
-let height = 48, target = 48, frame, drag, pixels, depth;
+const slider = byId("height");
+let height = slider.valueAsNumber, frame, drag, pixels, depth;
 
 const unit = ([x, y, z]) => {
   const length = Math.hypot(x, y, z);
@@ -113,10 +114,10 @@ function render() {
   const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
   const eye = [sa*ce, ca*ce, se];
   const home = az === standard.az && el === standard.el;
-  const scale = Math.min(w/(home ? 131 : 125), h/(home ? 118 : 134));
+  const scale = Math.min(w/(home ? 131 : 125), h/(home ? 132 : 148));
   function project(x,y,z) {
     y -= 22;
-    z -= 28;
+    z -= height/2 + 2;
     const forward = x*sa+y*ca;
     return [w*.505 + (-x*ca+y*sa)*scale, h*.475 + (forward*se - z*ce)*scale, forward*ce + z*se];
   }
@@ -178,33 +179,24 @@ canvas.addEventListener("keydown", event => {
 });
 byId("reset").onclick = reset;
 
-function selectHeight(next) {
+function selectHeight() {
   cancelAnimationFrame(frame);
-  target = next;
-  byId("dims").textContent = "99 × 44 × " + target + " mm";
-  byId("feedback").textContent = "Upright " + target + " mm. STEP and Python updated.";
-  byId("step").href = "gallery/bracket-" + target + ".step";
-  byId("python").href = "gallery/bracket-" + target + ".py";
-  const code = programs[target], i = code.indexOf("99, 44, ") + 8;
+  height = slider.valueAsNumber;
+  const label = height + " mm";
+  byId("height-value").value = label;
+  slider.setAttribute("aria-valuetext", label);
+  slider.style.setProperty("--fill", 100*(height-slider.min)/(slider.max-slider.min) + "%");
+  byId("dims").textContent = "99 × 44 × " + label;
+  byId("step").href = "gallery/bracket-" + height + ".step";
+  byId("python").href = "gallery/bracket-" + height + ".py";
+  const code = programs[height], i = code.indexOf("99, 44, ") + 8;
   const mark = document.createElement("mark");
-  mark.textContent = code.slice(i,i+2);
-  byId("program").replaceChildren(code.slice(0,i),mark,code.slice(i+2));
-  const start = performance.now(), from = height;
-  function lift(now) {
-    const t = Math.max(0,Math.min(1,(now-start)/420));
-    height = from + (target-from)*t*t*(3-2*t);
-    render();
-    if (t<1) frame = requestAnimationFrame(lift);
-  }
-  if (target === height || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    height = target;
-    render();
-  } else frame = requestAnimationFrame(lift);
+  mark.textContent = String(height);
+  byId("program").replaceChildren(code.slice(0,i),mark,code.slice(i+mark.textContent.length));
+  frame = requestAnimationFrame(render);
 }
-document.querySelectorAll('input[name="height"]').forEach(input => {
-  input.onchange = () => selectHeight(Number(input.value));
-  if (input.checked) selectHeight(Number(input.value));
-});
+slider.addEventListener("input", selectHeight);
+selectHeight();
 new ResizeObserver(render).observe(canvas);
 byId("show").onclick = () => { byId("source").open = true; };
 if (location.hash === "#source") byId("source").open = true;

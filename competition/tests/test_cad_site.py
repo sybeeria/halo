@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 from collections import Counter
+from hashlib import sha256
 from html import unescape
 from xml.etree import ElementTree
 
@@ -101,26 +102,55 @@ def bracket_program(tmp_path):
         for line in evaluation["completions"].splitlines()
         if "l_bracket-ffe57362807b321b061d" in line
     )
+    checks = {}
+    for height in range(40, 81):
+        stem = tmp_path / f"bracket-{height}"
+        stem.with_suffix(".py").write_text(original.replace("99, 44, 48, 6", f"99, 44, {height}, 6"))
+        stem.with_suffix(".json").write_text(json.dumps({"vertices": [[0, 0, height]], "faces": []}))
+        step = f"STEP {height}".encode()
+        stem.with_suffix(".step").write_bytes(step)
+        checks[height] = {"height_mm": height, "passed": True, "step_sha256": sha256(step).hexdigest()}
     proof = {
         "spec": "X < Y",
-        "original": {"passed": True},
-        "edited": {"passed": True},
+        "original": checks.pop(48),
+        "edited": checks.pop(62),
+        "other_heights": list(checks.values()),
         "negative_control": {"passed": False},
     }
     (tmp_path / "bracket-proof.json").write_text(json.dumps(proof))
-    for height in (48, 62):
-        (tmp_path / f"bracket-{height}.py").write_text(original.replace("99, 44, 48, 6", f"99, 44, {height}, 6"))
-        (tmp_path / f"bracket-{height}.json").write_text(json.dumps({"vertices": [[0, 0, height]], "faces": []}))
     return original
 
 
-def test_bracket_embeds_both_programs_and_rejects_mismatched_edits(tmp_path, bracket_program):
+def test_bracket_embeds_every_height_and_rejects_mismatched_edits(tmp_path, bracket_program):
     payload = bracket(tmp_path)
     assert unescape(payload["PROGRAM"]) == bracket_program
     assert payload["SPEC"] == "X &lt; Y"
-    assert "99, 44, 62, 6" in json.loads(payload["MESH"])["programs"]["62"]
+    assert json.loads(payload["MESH"])["programs"] == {
+        str(h): bracket_program.replace("99, 44, 48, 6", f"99, 44, {h}, 6") for h in range(40, 81)
+    }
     (tmp_path / "bracket-62.json").write_text(json.dumps({"vertices": [[0, 1, 62]], "faces": []}))
     with pytest.raises(ValueError, match="topology"):
+        bracket(tmp_path)
+
+
+def test_bracket_rejects_wrong_step_or_edited_program(tmp_path, bracket_program):
+    step = tmp_path / "bracket-55.step"
+    correct = step.read_bytes()
+    step.write_bytes((tmp_path / "bracket-56.step").read_bytes())
+    with pytest.raises(ValueError, match="Unverified STEP at 55 mm"):
+        bracket(tmp_path)
+    step.write_bytes(correct)
+    (tmp_path / "bracket-55.py").write_text(bracket_program)
+    with pytest.raises(ValueError, match="Unexpected program edit at 55 mm"):
+        bracket(tmp_path)
+
+
+def test_bracket_rejects_incomplete_proof(tmp_path, bracket_program):
+    file = tmp_path / "bracket-proof.json"
+    proof = json.loads(file.read_text())
+    proof["other_heights"].pop()
+    file.write_text(json.dumps(proof))
+    with pytest.raises(ValueError, match="STEP verification"):
         bracket(tmp_path)
 
 
@@ -155,7 +185,7 @@ def test_site_cli_requires_one_mode(tmp_path, flags):
 )
 def test_site_cli_builds_gallery(tmp_path, bracket_program, flags, url):
     (tmp_path / "report.md").write_text("# CAD\nTeam lead: @sybeeria\n\n## Platforms used\nModal")
-    for name in (*build_site.MEDIA, "bracket-48.step", "bracket-62.step"):
+    for name in build_site.MEDIA:
         if name != "bracket-proof.json":
             (tmp_path / name).write_text(name)
     subprocess.run([*site_command(tmp_path), *flags], check=True)
@@ -166,10 +196,13 @@ def test_site_cli_builds_gallery(tmp_path, bracket_program, flags, url):
     assert 'src="gallery/halo-cad-demo.mp4"' in page
     assert (site / "gallery/halo-cad-demo.mp4").read_text() == "halo-cad-demo.mp4"
     assert (site / "gallery/bracket-48.py").read_text() == bracket_program
+    assert '<label for="height">Upright height</label>' in page
+    assert 'name="height" type="range" min="40" max="80" step="1" value="48"' in page
+    assert 'type="radio"' not in page
     fallback = page.split("<noscript>")[1].split("</noscript>")[0]
     for height in (48, 62):
-        assert f'name="height" value="{height}"' in page
         assert f'href="gallery/bracket-{height}.step" download' in fallback
+    for height in range(40, 81):
         for ext in ("step", "py"):
             name = f"bracket-{height}.{ext}"
             assert (site / "gallery" / name).read_bytes() == (tmp_path / name).read_bytes()

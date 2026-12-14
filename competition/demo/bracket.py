@@ -1,4 +1,4 @@
-"""Rebuild one shipped answer and its height edit with the competition CAD environment.
+"""Rebuild one shipped answer and every slider height with the competition CAD environment.
 
 From the checkout root, run python -m competition.demo.bracket --out /tmp/gallery
 """
@@ -10,12 +10,6 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from build123d import import_step
-from OCP.BRepTools import BRepTools
-from OCP.IFSelect import IFSelect_RetDone
-from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
-
-from competition.cad import _compare, grade
 from competition.cad.generate import generate
 from competition.cad.geometry import read_brep, single_solid, stats
 from competition.cad.prompt import extract_code
@@ -23,6 +17,7 @@ from competition.cad.prompt import extract_code
 ARCHIVE = Path("competition/results/shipped/b1-eval_final_600-seed1.json")
 ITEM_ID = "l_bracket-ffe57362807b321b061d"
 SOURCE_SHA256 = "6ebe211b1e70fc64fcad7c2520454b72d98a738bc3afe7b35225c896d632508c"
+HEIGHTS = range(40, 81)
 
 # Cut the angle from stock and locate each bore explicitly, independent of the generated grid.
 REFERENCE = """from build123d import Align, Box, Cylinder, Pos
@@ -64,7 +59,21 @@ def load_answer():
     return source, proof
 
 
+def at_height(source, height):
+    if height not in HEIGHTS or source.count("99, 44, 48, 6") != 1:
+        raise ValueError("Expected the original bracket and a supported upright height")
+    return source.replace("99, 44, 48, 6", f"99, 44, {height}, 6")
+
+
 def round_trip(source, height, step, *, expected="ok"):
+    # Keep the static site builder independent of the CAD environment.
+    from build123d import import_step  # noqa: PLC0415
+    from OCP.BRepTools import BRepTools  # noqa: PLC0415
+    from OCP.IFSelect import IFSelect_RetDone  # noqa: PLC0415
+    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer  # noqa: PLC0415
+
+    from competition.cad import _compare, grade  # noqa: PLC0415
+
     error, data = grade._execute(source, timeout=60)
     if error != "ok":
         raise RuntimeError(f"Sandbox failed with {error}")
@@ -88,7 +97,9 @@ def round_trip(source, height, step, *, expected="ok"):
 
 def export_example(source, height, out, original=None):
     stem = out / f"bracket-{height}"
-    solid, result = round_trip(source, height, stem.with_suffix(".step"))
+    step = stem.with_suffix(".step")
+    solid, result = round_trip(source, height, step)
+    result["step_sha256"] = sha256(step.read_bytes()).hexdigest()
     vertices, faces = solid.tessellate(0.02, 0.15)
     points = [[round(v, 6) for v in point] for point in vertices]
     if original:
@@ -109,10 +120,13 @@ def main():
     out = parser.parse_args().out
     source, proof = load_answer()
     out.mkdir(parents=True, exist_ok=True)
-    edited = source.replace("99, 44, 48, 6", "99, 44, 62, 6")
-    control = edited.replace("4, 20, 24, 16", "4, 20, 24, 15")
     mesh, proof["original"] = export_example(source, 48, out)
+    edited = at_height(source, 62)
     _, proof["edited"] = export_example(edited, 62, out, mesh)
+    proof["other_heights"] = [
+        export_example(at_height(source, height), height, out, mesh)[1] for height in HEIGHTS if height not in (48, 62)
+    ]
+    control = edited.replace("4, 20, 24, 16", "4, 20, 24, 15")
     with TemporaryDirectory() as temp:
         _, rejected = round_trip(control, 62, Path(temp) / "pitch-15.step", expected="wrong_shape")
     proof["negative_control"] = {"pitch_mm": 15, **rejected}
