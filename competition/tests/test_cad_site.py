@@ -180,6 +180,6 @@ def test_site_cli_builds_gallery(tmp_path, bracket_program, flags, url):
     else:
         assert 'href="#live">Recording' in page.partition("</header>")[0]
         assert '<section id="live"' in page
-        assert 'href="gallery/halo-cad-demo.mp4" download' in page
+        assert 'href="gallery/halo-cad-demo.mp4?download=true" download' in page
         for text in ("/editor/", "<iframe", 'id="load"', "Open workbench", "Try your own part", "requests per UTC"):
             assert text not in page
