@@ -33,6 +33,7 @@ of both re-imported STEP files with their respective targets. Edits run on CPU w
 On 40 new synthetic workshop requests, B1 passed 15/120 first attempts versus 0/120 for base.
 One conditional repair gave B1 18/120.
 
+[Launch post on X](https://x.com/sybeeriahaha/status/2132374345247056026) ·
 [Writeup and downloadable parts](https://huggingface.co/spaces/sybeeria/halo-cad) ·
 [Recorded repair and edit](https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4) · [Rerun evidence](results/release/README.md)
 
