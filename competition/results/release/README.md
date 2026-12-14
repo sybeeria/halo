@@ -15,6 +15,10 @@ sandbox self-check, replies, ordered grades and timing.
 | Original B1 | 221 | 218 | 216 | 655/1,800 | 439/900 | 216/900 |
 | Separate retrain | 185 | 178 | 188 | 551/1,800 | 328/900 | 223/900 |
 
+The base reached the 1,536-token limit 15, 26 and 28 times in the public rerun
+and 17, 26 and 17 times in the original run. B1 and the retrain finished all
+responses within the limit. Every attempt counts, including truncated replies.
+
 The rerun matched the pass totals. At fixed design ID and sampling seed,
 1,585 of 1,800 B1 answers matched as text. Nine previously correct attempts
 failed and nine previously incorrect attempts passed. A successful replay

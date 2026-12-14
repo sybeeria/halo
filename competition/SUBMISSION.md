@@ -31,11 +31,10 @@ On the original archive, **624/1,800** B1 attempts passed a 2 mm dimension edit 
 of both re-imported STEP files with their respective targets. Edits run on CPU without further inference.
 
 On 40 new synthetic workshop requests, B1 passed 15/120 first attempts versus 0/120 for base.
-One conditional repair gave B1 18/120. Our [supplementary study](results/study/README.md) credits
-CADForge for the benchmark pairing and reports build validity on CADBench and Text2CAD-Bench separately.
+One conditional repair gave B1 18/120.
 
 [Writeup and downloadable parts](https://huggingface.co/spaces/sybeeria/halo-cad) ·
-[Gradio demo](https://sybeeria--halo-cad-demo-ui.us-east.modal.run/) · [Rerun evidence](results/release/README.md)
+[Recorded repair and edit](https://huggingface.co/spaces/sybeeria/halo-cad/resolve/main/gallery/halo-cad-demo.mp4) · [Rerun evidence](results/release/README.md)
 
 ## How to reproduce
 
@@ -58,13 +57,22 @@ Run it in `halo:vllm-0.32.0-1.3.0`, for seeds 1, 2 and 3, with `MODEL` set to
 `mistralai/Ministral-3-8B-Instruct-2512-BF16@fb3313d27dd71163eb24636a1845883489b542f2` for the baseline and to
 `sybeeria/halo-cad-ministral3-8b-lora@1f0f0c54ced318eb021be5c35f878bbd27689a1f` for the adapter.
 
-## Sources and limits
+## What it builds on
 
-The [reproduction guide](venue/CAD.md) covers the training sources, data generation and grader.
+[CADForge](https://huggingface.co/spaces/PratikBuilds/cadforge-8b) inspired the benchmark pairing and
+candidate comparison in our [supplementary study](results/study/README.md). We measured build validity on
+descriptions from [CADBench](https://huggingface.co/datasets/FreedomIntelligence/CADBench/tree/62ab9da214eb305d41229a69c91df75b9d4f543e)
+and [Text2CAD-Bench](https://huggingface.co/datasets/AICAD/Text2CAD-Bench/tree/76428d5fe6efc3daa4ed93d4e8a3e5b8e32939c0).
+
+## Limits
+
+The [reproduction guide](venue/CAD.md) covers the training sources and grader. Evaluation needs network
+access to download the public data, weights and pinned CAD packages into an isolated directory.
 First-seed results on the headline designs were visible during the original selection. B1 scored zero on
 each seed of the blind bearing-housing set. The composition challenger did not clear the development
 gate. B1 passed 3/36 on the separately frozen six-family assessment after selection.
-General regression screens use small samples at one seed.
+General screens used small samples at one seed. Without a system message, ARC-Challenge fell from
+90% to 84%. Only aggregate counts survive for the four screens in that setting.
 
 ## Acknowledgment
 
